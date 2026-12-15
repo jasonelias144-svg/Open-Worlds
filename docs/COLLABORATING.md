@@ -1411,6 +1411,8 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_chem_rdkit.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_chem_reactions.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_chem_soup.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_civic_cycles.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_civic_names.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_collaborating_links.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_corridor.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_council.py
