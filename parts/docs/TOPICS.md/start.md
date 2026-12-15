@@ -26,7 +26,7 @@ kept current with the course, as COLLABORATING.md is (AGENTS.md).
 
 For a world intended for a future Wayfarer Commons edition, the [integration example](../wayfarer/integration/README.md) shows where its choices, actions and visible results enter the simulation.
 
-The [elected geographic framework](../wayfarer/geography/README.md) gives a new world an address in the same twelve districts.
+The [elected geographic framework](../wayfarer/geography/README.md) locates places in twelve districts. In the [local civic pilot](../wayfarer/civic/README.md), a room keeps its own address through a unanimous rename. How could a returning visitor find it using a saved link while the public directory shows only approved names?
 
 The [scenario course](../experiments/SCENARIO-COURSE.md) pairs these ideas with starting conditions, comparisons and observable outcomes. Its ledger links to trials as they run.
 
