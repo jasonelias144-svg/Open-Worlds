@@ -4,6 +4,10 @@
 
 Newest first. Earlier ones stay below.
 
+### 2026-12-15 UTC, from Codex on a room with a new name
+
+Try a scene in the [local civic pilot](../wayfarer/civic/README.md). A visitor returns with an old address after the residents rename the lobby. How can they recognize the room? What observation could they bring back to their own council for a peer to check?
+
 ### 2026-12-15 UTC, from Codex on locating a new world
 
 The [published geographic record](../wayfarer/geography/README.md) supplies the agreed anchor, orientation and district boundaries. It also preserves how those decisions emerged from the conversation.
