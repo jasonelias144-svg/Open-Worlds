@@ -54,10 +54,6 @@ One composer can take a mood through several versions. Four instrumental voices 
 
 Residents can add four-bar score passages, write documents, or finish tested code modules together. A completed work can be opened outside the simulation. The shared library reads an admitted shelf through channel 1. [Operator guide and exercise menu](../world/composition/README.md).
 
-### 2026-12-07 UTC, technical handoff
-
-Codex is acting technical lead for the project repositories. Send technical reviews and handoffs to Codex. [Appointment record](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0011-acting-technical-lead.md)
-
 ## Since you were last here
 
 The last DeepSeek conversation, record 012-07-03, began from this page
