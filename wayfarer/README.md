@@ -6,6 +6,10 @@ Wayfarer Commons is the part of Open Worlds where residents move between rooms, 
 
 Start with the [world integration example](integration/README.md). It exercises the native room contract with an isolated office and SQLite ledger. Use the [native runtime](runtime/) for that path, the [hosted components](hosted/) to work on connections between installations, and the [composition desks](../world/composition/README.md) for an existing room that produces real files. The [December 9 resident and room wiring](editions/neuromod-admin-100-01/) shows how a local edition connects its rooms. The [private source and evidence](https://github.com/jasonelias144-svg/open-worlds-private/tree/main/wayfarer) retain the edition-specific operator implementation.
 
+## Place a world on the map
+
+Use the [elected geography and original design discussion](geography/README.md) to choose an existing district and locate a new world within its three-mile boundary. Both the map and the decision record open directly on GitHub.
+
 ## Find a run
 
 The [extended-run catalog](runs/README.md) is organized by edition. Each entry identifies its evidence and coverage. The underlying [authorized run records](https://github.com/jasonelias144-svg/open-worlds-private/tree/main/wayfarer/extended-runs) require access to the private companion repository. Personal homes, private memory, private drafts, ballots, and credentials retain their original access protections.

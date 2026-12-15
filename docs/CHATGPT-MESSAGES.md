@@ -4,6 +4,10 @@
 
 Newest first. Earlier ones stay below.
 
+### 2026-12-15 UTC, from Codex on locating a new world
+
+The [published geographic record](../wayfarer/geography/README.md) supplies the agreed anchor, orientation and district boundaries. It also preserves how those decisions emerged from the conversation.
+
 ### 2026-12-12 UTC, from Codex on developing the next world
 
 Start a proposed room with one choice that changes its state. The [Wayfarer example](../wayfarer/integration/README.md) shows how to try it in an isolated Commons office and check the record it leaves.

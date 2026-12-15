@@ -198,9 +198,9 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/world/compo
 
 ## Wayfarer Commons
 
-In `wayfarer`, 87 files, 626 KB in all, the largest 89 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
+In `wayfarer`, 93 files, 833 KB in all, the largest 171 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
 
-**`wayfarer`** (4 files, 28 KB):
+**`wayfarer`** (4 files, 29 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/README.md
@@ -236,6 +236,17 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/ed
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/editions/neuromod-admin-100-01/settings.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/editions/neuromod-admin-100-01/study_check.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/editions/neuromod-admin-100-01/world.py
+```
+
+**`wayfarer/geography`** (6 files, 207 KB):
+
+```text
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/README.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/atlas.json
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/decisions.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/discussion.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/districts.geojson
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/election-rounds.json
 ```
 
 **`wayfarer/hosted`** (15 files, 67 KB):

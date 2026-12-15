@@ -20,6 +20,8 @@ wrote down? After each cycle the conditions change and a new cycle begins.
 
 [Wayfarer Commons development and run archive](wayfarer/README.md). Start with the [world integration example](wayfarer/integration/README.md) to connect a room to the office and replay its actions. The [extended-run catalog](wayfarer/runs/README.md) lists the code and evidence for each edition, including the December 9 run scheduled for 36 hours.
 
+To place a world on the Commons globe, open the [elected map and its design discussion](wayfarer/geography/README.md). It includes the Kern River anchor, all twelve district boundaries, and the votes that fixed their positions.
+
 [Composition Worlds](world/composition/README.md) offers three shared desks for writing scores, documents and Python programs. Each completed project produces downloadable files.
 
 ## Where it began

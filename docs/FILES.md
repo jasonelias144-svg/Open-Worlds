@@ -9,7 +9,7 @@ need links through this method.").
 
 COLLABORATING.md lists the files a reader works from: every page,
 all the code, the tests and the vectors. This page lists the rest,
-1182 files of record, best sent when a question needs them.
+1190 files of record, best sent when a question needs them.
 
 Written by `python3 docs/files.py`;
 `tests/test_collaborating_links.py` fails if a file is added, moved
@@ -1108,9 +1108,9 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/world/compo
 
 ## Wayfarer Commons
 
-In `wayfarer`, 87 files, 626 KB in all, the largest 89 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
+In `wayfarer`, 93 files, 833 KB in all, the largest 171 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
 
-**`wayfarer`** (4 files, 28 KB):
+**`wayfarer`** (4 files, 29 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/README.md
@@ -1146,6 +1146,17 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/ed
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/editions/neuromod-admin-100-01/settings.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/editions/neuromod-admin-100-01/study_check.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/editions/neuromod-admin-100-01/world.py
+```
+
+**`wayfarer/geography`** (6 files, 207 KB):
+
+```text
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/README.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/atlas.json
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/decisions.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/discussion.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/districts.geojson
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/geography/election-rounds.json
 ```
 
 **`wayfarer/hosted`** (15 files, 67 KB):
@@ -1242,16 +1253,16 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/guide/deliv
 
 ## The archive
 
-In `archive`, 22 files, 570 KB in all, the largest 101 KB: the older dated entries of STATUS.md and COLLABORATING.md, moved whole, a file for each page and day, with the catalogue (`archive/README.md`); `docs/archive.py` writes it.
+In `archive`, 24 files, 572 KB in all, the largest 101 KB: the older dated entries of STATUS.md and COLLABORATING.md, moved whole, a file for each page and day, with the catalogue (`archive/README.md`); `docs/archive.py` writes it.
 
-**`archive`** (2 files, 15 KB):
+**`archive`** (2 files, 16 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/catalog.json
 ```
 
-**`archive/COLLABORATING`** (8 files, 91 KB):
+**`archive/COLLABORATING`** (9 files, 91 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-11-15.md
@@ -1262,9 +1273,10 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COL
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-11-21.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-11-22.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-11-26.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-12-07.md
 ```
 
-**`archive/STATUS`** (12 files, 464 KB):
+**`archive/STATUS`** (13 files, 464 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-11-12.md
@@ -1279,6 +1291,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STA
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-11-22.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-11-23.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-11-26.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-12-07.md
 ```
 
 ## Experiment 001's run logs
