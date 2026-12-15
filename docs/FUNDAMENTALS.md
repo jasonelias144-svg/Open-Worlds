@@ -646,6 +646,23 @@ demonstrably", which stands unless the founder answers otherwise:
   governance needs secret ballots is decided before any governance is
   built on these records.
 
+### Wayfarer’s local civic pilot
+
+The [2026-12-15 preflight](../wayfarer/civic/README.md) leaves the
+signed council rules above unchanged. A rename requires an explicit
+yes from every eligible resident, including the proposer. Residents
+of a subworld decide its name and its room names. All residents decide
+the root name. Visiting another subworld adds no vote. A no or an
+abstention ends the proposal. A change of electorate expires it.
+Residents see totals for their own councils. The local host can read
+individual votes. In a small group, even the totals can reveal a vote.
+
+An outside visitor can use an authenticated alias. The founder has
+offered to answer truthfully if asked who they are. The ADMIN seat
+requires a separate credential.
+The proposed public site is a static directory of approved entries
+only. It excludes personal data and ballots. It has not launched.
+
 ## Kept
 
 - **The charter** says them to every participant, on entering

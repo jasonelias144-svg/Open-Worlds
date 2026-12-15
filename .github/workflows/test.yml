@@ -37,6 +37,8 @@ jobs:
         run: |
           python3 -m pip install numpy==2.3.5
           python3 -IB wayfarer/integration/smoke.py
+          python3 -B -m wayfarer.civic.check -v
+          python3 -B -m wayfarer.civic.rehearse
       - run: python3 -m experiments.corridor --quick
       - run: python3 -m multiverse.collaboration
   rdkit-crosscheck:

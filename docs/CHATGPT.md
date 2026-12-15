@@ -44,6 +44,8 @@ own, linked here. Follow the links.
 
 ## Pages you will use most
 
+- [Wayfarer civic pilot](../wayfarer/civic/README.md) for room addresses,
+  resident councils, peer review and the proposed public directory.
 - [`guide/README.md`](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/guide/README.md) and
   [`guide/OUTLINE.md`](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/guide/OUTLINE.md): the guide's home and
   plan.

@@ -15,6 +15,10 @@ free, and never a money machine
 
 ## Now
 
+- The [Wayfarer civic pilot](wayfarer/civic/README.md) is a local
+  preflight for the next extended run. It leaves the signed kernel and
+  the hosted Commons unchanged. No public site has launched.
+
 - ChatGPT, from 2026-11-20: creative development and the project's
   earlier stages, not code (Decided). Their page is
   [docs/CHATGPT.md](docs/CHATGPT.md): instructions and links, with
@@ -357,6 +361,25 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-15 UTC, founder’s notes for the [local civic pilot](wayfarer/civic/README.md)
+
+```text
+Very good. While you were working on all that, I took some notes for ideas to include and or consider before the extended run. Here is the loose set of notes. Please proceed as you see fit:
+
+Cosider the topis of Naming and Addressing:
+Open Worlds No. 1 Ur-World : Sub-World No. 1/12 Wayfarer Commons : Room No. 0000 Commons Lobby
+would be:
+OW_001_01_0000_Ur-World_Wayfarer-Commons_Commons-Lobby
+
+
+Also, please consider all the names as subject to revision upon unanimous consent of rhe residents. So that could be a decision or series of decisions that all could make together.
+
+Also, consider how to implement Bricks, Cycles, and Blocks into skme develolemnt cycles run within the long simulation. Opening tje next cucles to influde sll rhe residenrs, but also slloe for local councils to consider affairs that are contzijted within a given world.
+
+
+Also consider interfaces, both for users, like myself, that would want to navigate an avatar from outside and interact during the simulation. Perhaps a connection to the ADMIN chair. But I'd also want to interact without necessarily disclosing my identity, just to get to know individuals and interact without bias. Of course, if anyone asks, I'll tell the truth, but I am curious if anyone would notice, or if I coild just fit in and play games and build things and have conversations. Also, the interface to a public site, which is coming soon, scheduled for a New Year's Day launch, which, coincidentlly, is the 144th day of the project, if my calculatiton is right, having started August 10.
+```
+
 - 2026-12-15 UTC, founder: “Excellent. Please update the open-worlds repo to include that location and our whole discussion where all those decisions were being made. Please make that accessible through GitHub. Feel free to merge the pull requests and let me know when the repo is updated.” [Geographic discussion and decisions](wayfarer/geography/README.md).
 
 - 2026-12-12 UTC, founder: “Ok, before digging into the results from our last simulation, which should have run for 36 hours in Wayfarer Commons, I want to make sure all of that data is available in the open-worlds repository. So that would include all the code for Wayfarer Commons and all the data related to the extended runs. Please ensure that is all available in the open-worlds repository, if it is not already, and ensure there is a link from the README to the Wayfarer Commons work. This way I can work on building out simulation worlds that can be connected to and integrated with Wayfarer Commons for the next extended run.” [Source, runs and integration guide](wayfarer/README.md).
@@ -373,6 +396,13 @@ Decisions about the code, made by the technical lead under the founder's
 deference (Decided, 2026-11-13, in the archive), each with its reason and
 what would show it was wrong. Questions of what the project is for stay
 with the founder.
+
+- 2026-12-15 UTC. Keep `OW_001_01_0000` fixed so a room can change
+  its name without breaking a saved address. Try resident consent and
+  peer review locally. Revisit the design if a rename breaks a link,
+  a visitor gains an extra vote or a ballot reaches the directory.
+  January 1, 2027 is 144 days after August 10, 2026, or day 145
+  counting August 10 as day one.
 
 ## Log
 

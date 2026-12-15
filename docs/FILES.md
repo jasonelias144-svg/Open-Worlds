@@ -9,7 +9,7 @@ need links through this method.").
 
 COLLABORATING.md lists the files a reader works from: every page,
 all the code, the tests and the vectors. This page lists the rest,
-1190 files of record, best sent when a question needs them.
+1200 files of record, best sent when a question needs them.
 
 Written by `python3 docs/files.py`;
 `tests/test_collaborating_links.py` fails if a file is added, moved
@@ -1108,15 +1108,30 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/world/compo
 
 ## Wayfarer Commons
 
-In `wayfarer`, 93 files, 833 KB in all, the largest 171 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
+In `wayfarer`, 103 files, 920 KB in all, the largest 171 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
 
-**`wayfarer`** (4 files, 29 KB):
+**`wayfarer`** (4 files, 30 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/README.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/SHA256SUMS
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/runtime-source.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/verify_archive.py
+```
+
+**`wayfarer/civic`** (10 files, 86 KB):
+
+```text
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/README.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/check.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/cycles.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/desk.css
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/desk.js
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/desk.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/index.html
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/names.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/pilot.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/rehearse.py
 ```
 
 **`wayfarer/editions`** (24 files, 160 KB):

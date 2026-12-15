@@ -8,6 +8,8 @@ Every pull request merged after #129, newest first, one line each.
 The lines for #144 to #146 were missed when they merged, and are
 added with #147's.
 
+- 2026-12-15 UTC. The [local Wayfarer preflight](../wayfarer/civic/README.md) covers stable addresses, unanimous renaming, resident work and separate visitor, ADMIN and public views.
+
 - 2026-12-15 UTC. Added the [geographic discussion, election results and district map](../wayfarer/geography/README.md) for building worlds against the elected Commons globe.
 
 - 2026-12-12 UTC. [Wayfarer Commons](../wayfarer/README.md) now has a source guide, a tested room integration example, and an archive of extended-run evidence.
