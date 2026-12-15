@@ -4,7 +4,7 @@
 respect one another's freedom, with full transparency and exit at any time;
 free, and never a money machine
 **State:** active since 2026-11-12
-**Updated:** 2026-12-12 UTC by Codex
+**Updated:** 2026-12-15 UTC by Codex
 
 ## Live
 
@@ -356,6 +356,8 @@ of it is asked again until it is needed.
 ## Decided
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
+
+- 2026-12-15 UTC, founder: “Excellent. Please update the open-worlds repo to include that location and our whole discussion where all those decisions were being made. Please make that accessible through GitHub. Feel free to merge the pull requests and let me know when the repo is updated.” [Geographic discussion and decisions](wayfarer/geography/README.md).
 
 - 2026-12-12 UTC, founder: “Ok, before digging into the results from our last simulation, which should have run for 36 hours in Wayfarer Commons, I want to make sure all of that data is available in the open-worlds repository. So that would include all the code for Wayfarer Commons and all the data related to the extended runs. Please ensure that is all available in the open-worlds repository, if it is not already, and ensure there is a link from the README to the Wayfarer Commons work. This way I can work on building out simulation worlds that can be connected to and integrated with Wayfarer Commons for the next extended run.” [Source, runs and integration guide](wayfarer/README.md).
 
