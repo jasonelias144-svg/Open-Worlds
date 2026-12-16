@@ -44,6 +44,8 @@ own, linked here. Follow the links.
 
 ## Pages you will use most
 
+- [Wayfarer forms](../wayfarer/civic/README.md) and [a walk from a private house](../wayfarer/archipelago/README.md#silver-tide).
+
 - [Wayfarer Archipelago](../wayfarer/archipelago/README.md) for independent routes, observation and recovery.
 - [Wayfarer civic pilot](../wayfarer/civic/README.md) for room addresses,
   resident councils, peer review and the proposed public directory.

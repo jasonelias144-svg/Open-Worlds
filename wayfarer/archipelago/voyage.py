@@ -9,9 +9,29 @@ TITLE = "Islands Biosphere"
 CLOCK = "@clock"
 SECONDS = ocean.SLOTS * ocean.SLOT_SECONDS
 
+# The island's ordinary movement menu already connects the lagoon and jungle.
+PATHS = {island.LAGOON: ("home",), "jungle": ("home",),
+         "home": (island.LAGOON, "jungle", "passage"),
+         "passage": ("home", "caverns"), "caverns": ("passage",)}
+PLACES = {**{key: title for key, title, _ in island.ZONES},
+          "home": "Silver Tide", "passage": "Silver Passage", "caverns": "Crystal Caverns"}
+INTERIORS = {
+    "home": "Soft linen, golden light and the sound of the sea.",
+    "passage": "A stair for this house alone. The handrail catches the light.",
+    "caverns": "Every crystal on the water’s edge has its own voice.",
+}
+
 
 def fresh(roster, seed):
-    state = pilot.setup(roster)
+    civic = roster
+    if isinstance(roster, dict) and "retreat" in roster:
+        civic = roster.copy()
+        civic.pop("retreat")
+    state = pilot.setup(civic)
+    if "retreat" in roster:
+        if roster["retreat"] not in roster["visitors"]:
+            raise ValueError("Assign the optional retreat to one existing visitor seat.")
+        state["inside"] = {}
     if not roster["residents"] or len(roster["residents"]) + len(roster["visitors"]) > 256:
         raise ValueError("Supply a resident roster with at most 256 participants including guests.")
     names.add_room(state["book"], N3, TITLE)
@@ -40,6 +60,24 @@ def clock_command(state, start, at):
         _, sample = ocean.step(state["ocean"], slot)
         return {"op": "pulse", "slot": slot, "sample": sample}
     return None
+
+
+def _walk(state, roster, actor, cmd):
+    """Only the invitation bound to this seat at creation opens the private path."""
+    pilot.fields(cmd, "to")
+    cabin = state["cabin"]
+    if actor != roster.get("retreat") or cabin["presence"].get(actor) != PORT:
+        raise ValueError("Choose an available path.")
+    world = cabin["worlds"][PORT]
+    here = state["inside"].get(actor, world["state"]["positions"][actor])
+    target = cmd["to"]
+    if target not in PATHS.get(here, ()):
+        raise ValueError("Choose an available path.")
+    if target in INTERIORS:
+        state["inside"][actor] = target
+    else:
+        world["state"] = island.return_to_shore(world["state"], actor, target)
+        del state["inside"][actor]
 
 
 def advance(state, plan, actor, cmd, seq, at):
@@ -73,11 +111,17 @@ def advance(state, plan, actor, cmd, seq, at):
             if op == "withdraw":
                 cabin["presence"].pop(actor, None)
                 state["arrivals"].pop(actor, None)
+                state.get("inside", {}).pop(actor, None)
             state["consent"][actor] = "joined" if op == "join" else "withdrawn"
             names.reconcile(state["book"], active(state, roster)["residents"])
             return {}
         if consent != "joined":
             raise ValueError("Participation requires an explicit choice to join.")
+    if op == "walk":
+        _walk(state, roster, actor, cmd)
+        return {}
+    if actor in state.get("inside", {}) and op not in ("exit", "visit", "shift", "favorite", "hide-form"):
+        raise ValueError("Return to a shared space first.")
     if op == "participate" and cabin["presence"].get(actor) == PORT:
         pilot.fields(cmd, "choice", "text")
         slot = (at - start) // ocean.SLOT_SECONDS
@@ -86,6 +130,8 @@ def advance(state, plan, actor, cmd, seq, at):
         w.update(state=updated, last=actor, steps=w["steps"] + 1)
         return updated["last_event"]
     pilot.advance(state, active(state, roster), actor, cmd, seq)
+    if op in ("visit", "exit"):
+        state.get("inside", {}).pop(actor, None)
     if op == "say":
         # The journal keeps the entire record. The active desk shows 30 lines per room.
         wid = cabin["presence"][actor]
@@ -106,6 +152,7 @@ def observe(state, plan, actor, rev, now):
     end = start + SECONDS
     status = ("closed" if state["closed"] or now >= end
               else "waiting" if now < start else "open")
+    zone = None
     if consent in ("joined", "operator") and status == "open":
         def summarize(world):
             if world["kind"] != island.KIND:
@@ -114,8 +161,13 @@ def observe(state, plan, actor, rev, now):
             return dict(rule=world["rule"], last=world["last"],
                         exhibit=island.exhibit(scene, actor)["caption"],
                         menu=island.options(scene, actor))
+        zones = None
+        if state["cabin"]["presence"].get(actor) == PORT:
+            # A private visitor remains in N3 but shares neither shore's view.
+            zones = state["cabin"]["worlds"][PORT]["state"]["positions"] | state.get("inside", {})
+            zone = zones[actor]
         view = pilot.observe(state, active(state, plan["roster"]), actor, rev,
-                             summarize=summarize)
+                             summarize=summarize, zones=zones, private_caption=INTERIORS.get(zone))
     else:
         view = dict(alias=actor, role=role, rev=rev, room=None, chair=False,
                     rooms=[], proposals=[], cycles=[], scopes=[], targets=[],
@@ -125,12 +177,14 @@ def observe(state, plan, actor, rev, now):
                f"Glion · synthetic N3 current {sample['current_speed_ms']} m/s · "
                f"surface {sample['sst_c']} °C · waves {sample['wave_height_m']} m · "
                f"vent flux {sample['vent_flux_mw']} MW · N4 relay")
-    zone = None
-    if view["room"] == N3:
-        zone = state["cabin"]["worlds"][PORT]["state"]["positions"][actor]
     elapsed = min(ocean.SLOTS, max(0, (now - start) // ocean.SLOT_SECONDS))
     view["voyage"] = dict(edition=plan["edition"], mode=plan["mode"], status=status, start=start, end=end,
                           observed=state["observed"], last=state["last"], consent=consent,
                           gaps=max(elapsed, state["slot"] + 1) - state["observed"],
                           island=N3, zone=zone, ocean=current)
+    if actor == plan["roster"].get("retreat") and zone in PATHS:
+        view["voyage"]["retreat"] = dict(
+            title=PLACES["home"], address="1 Silver Tide Lane, N3", id=N3 + "/Silver-Tide/1",
+            place=zone, label=PLACES[zone], private=zone in INTERIORS,
+            paths=[dict(id=target, title=PLACES[target]) for target in PATHS[zone]])
     return view

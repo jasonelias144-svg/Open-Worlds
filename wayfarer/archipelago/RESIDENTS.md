@@ -5,6 +5,11 @@ Archipelago desk. The operator supplies a local model service and one invitation
 per test seat. The desk owns the clock and checks every command. A seat may rest,
 decline at the outset, or leave later. There is no fallback player.
 
+After joining, a model may choose to show a form, hide it or save a favorite.
+It receives counts for other visible forms in its room or island zone. Form
+choices use a decision opportunity and leave island counters unchanged. A
+visitor's private home invitation stays outside the resident driver.
+
 ## Try it with a disposable desk
 
 Use a trusted computer with Python 3.12 and an isolated user account. Keep a

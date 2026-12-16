@@ -115,6 +115,29 @@ class ResidentCheck(unittest.TestCase):
             self.assertEqual(self.turn(slot), "model-error")
         self.assertEqual(self.view["rev"], 0)
 
+    def test_optional_forms_only_after_join_and_only_by_offered_label(self):
+        self.view["avatar"] = dict(main="sphere", current="sphere", visible=False,
+                                   choices=["sphere", "sea turtle"])
+        self.view["place"]["forms"] = [dict(alias="Finch", form="owl")]
+        self.reply = dict(choice="shift1")
+        self.assertEqual(self.turn(), "model-error")
+        self.assertNotIn(b"sea turtle", self.model.calls[0][2])
+        self.voyage["consent"] = "joined"
+        self.assertEqual(self.turn(1), "shift")
+        self.view["avatar"].update(current="sea turtle", visible=True)
+        self.reply = dict(choice="favorite1")
+        self.assertEqual(self.turn(2), "favorite")
+        body = self.model.calls[-1][2]
+        scene = json.loads(json.loads(body)["messages"][1]["content"])["scene"]
+        self.assertEqual(scene["avatar"]["current"], "sea turtle")
+        self.assertEqual(scene["forms_here"], {"owl": 1})
+        self.assertNotIn(b"Finch", body)
+        self.reply = dict(choice="hide")
+        self.assertEqual(self.turn(3), "hide-form")
+        commands = [json.loads(body)["command"] for path, _, body in self.desk.calls if path == "/api/act"]
+        self.assertEqual(commands, [dict(op="shift", form="sea turtle"),
+                                    dict(op="favorite", form="sea turtle"), dict(op="hide-form")])
+
     def test_no_inference_for_wrong_seat_clock_or_exposed_secret(self):
         self.view["alias"] = "Other"
         self.assertEqual(self.turn(), "view-error")

@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   const panel = $("panel"), join = $("join"), token = $("token");
   const voyage = $("voyage");
+  const changeForm = $("change-form"), forms = $("forms");
   let invitation = "", view = null, page = "Room", pending = null, timer;
   // Keep unfinished fields in this tab only, until travel or disconnect.
   const drafts = new Map();
@@ -46,6 +47,7 @@
     invitation = token.value = "";
     page = "Room";
     drafts.clear();
+    appearance();
     panel.replaceChildren();
     voyage.replaceChildren();
     voyage.hidden = true;
@@ -95,10 +97,11 @@
         || next.voyage?.status !== view?.voyage?.status;
       if (moved) {
         drafts.clear();
+        forms.hidden = true;
         page = "Room";
       }
       view = next;
-      draw();
+      draw(stale ? null : command?.op);
       tell(stale ? "The Commons changed. Refreshed without submitting. Check the new state and choose again."
         : entering ? "" : command ? "Action recorded." : "Up to date.", stale);
       if (entering || moved) window.scrollTo(0, 0);
@@ -114,6 +117,8 @@
         pending = null;
         $("desk").inert = join.inert = false;
         if (entering) (view ? $("alias") : token).focus();
+        else if (!forms.hidden && ["shift", "favorite", "hide-form"].includes(command?.op))
+          forms.querySelector("input:checked").focus({ preventScroll: true });
       }
     }
   }
@@ -161,6 +166,82 @@
     add(box, "h2", title);
     return box;
   }
+  function portrait(name) {
+    const svg = icon("form-" + name.replaceAll(" ", "-"));
+    svg.setAttribute("class", "portrait");
+    return svg;
+  }
+  function appearance(avatar, op) {
+    // A preview stays in this tab. Only an explicit action changes the host's record.
+    const preview = forms.querySelector("input:checked")?.value;
+    forms.replaceChildren();
+    changeForm.replaceChildren();
+    changeForm.hidden = !avatar;
+    if (!avatar) forms.hidden = true;
+    changeForm.setAttribute("aria-expanded", String(!forms.hidden));
+    if (!avatar) return;
+    const { current, main, visible, choices } = avatar;
+    const admin = view.role === "operator";
+    const away = view.voyage?.retreat?.private;
+    changeForm.append(portrait(current));
+    const name = add(changeForm, "span");
+    add(name, "strong", current);
+    add(name, "span", !visible ? "Hidden" : away ? "On return" : "Sharing on", "meta");
+    add(changeForm, "span", forms.hidden ? "Change form" : "Close forms", "toggle");
+    if (forms.hidden) return;
+
+    const head = add(forms, "div", "", "actions");
+    const summary = add(head, "div");
+    add(summary, "h2", "Your form");
+    add(summary, "p", "Current · " + current + " / Main · " + main, "meta");
+    if (visible) action(head, "Hide my form", { op: "hide-form" }, "quiet");
+    const verb = admin ? "Use " : "Show ";
+    if (current !== main)
+      action(head, verb + "favorite · " + main, { op: "shift", form: main }, "quiet");
+    const sharing = admin ? "Only you see your form at the ADMIN desk."
+      : "Choose Show to share your form and alias in your room" +
+        (view.voyage ? " (at N3, only in your zone)" : "") + ". Sharing stays on until you hide the form, even after disconnecting.";
+    add(forms, "p", sharing + " Your alias, home and role stay the same.", "hint");
+    const grid = add(forms, "div", "", "shapes");
+    grid.setAttribute("role", "radiogroup");
+    grid.setAttribute("aria-label", "Preview a form");
+    const controls = add(forms, "div", "", "actions");
+    const use = button(controls, "", null, "");
+    const favorite = button(controls, "Set as favorite", null);
+    button(controls, "Done", () => changeForm.click(), "quiet done");
+    function select(form) {
+      use.textContent = verb + form;
+      use.disabled = form === current && (visible || admin);
+      use.onclick = () => update({ op: "shift", form });
+      favorite.disabled = form === main;
+      favorite.onclick = () => update({ op: "favorite", form });
+    }
+    const selected = op === "shift" || !choices.includes(preview) ? current : preview;
+    for (const form of choices) {
+      const label = add(grid, "label");
+      const radio = add(label, "input");
+      radio.type = "radio";
+      radio.name = "appearance";
+      radio.value = form;
+      radio.checked = form === selected;
+      radio.onchange = () => select(form);
+      label.append(portrait(form));
+      add(label, "span", form);
+      if (form === main) add(label, "span", "★", "star").setAttribute("aria-hidden", "true");
+    }
+    select(selected);
+    add(forms, "p", "Your favorite is your main form. Saving it leaves your current appearance and visibility unchanged.", "hint");
+  }
+  changeForm.onclick = () => {
+    forms.hidden = !forms.hidden;
+    appearance(view.avatar);
+    if (forms.hidden) changeForm.focus();
+    else forms.querySelector("input:checked").focus();
+  };
+  forms.onkeydown = event => {
+    if (event.key === "Escape") changeForm.click();
+  };
+
   // Only the server knows the edition clock. A refresh reads it without taking a turn.
   function voyageDesk(v) {
     const utc = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "medium", timeZone: "UTC" });
@@ -233,6 +314,22 @@
         : "Guests can talk and play. Voting and the workbench are for residents."));
     directory(box);
   }
+  function retreat(parent, route) {
+    const box = add(parent, "div", "", "route");
+    const sign = add(box, "div");
+    sign.append(icon("lock"));
+    const address = add(sign, "div");
+    add(address, "strong", route.title);
+    add(address, "p", route.address);
+    add(address, "p", route.id, "address");
+    const note = route.private
+      ? "Room chat and shared forms pause here. If sharing is on, your form shows again when you return."
+      : "Only you have this path. Your host keeps each step for replay.";
+    add(box, "p", note, "hint");
+    const paths = add(box, "div", "", "actions");
+    for (const path of route.paths)
+      action(paths, "Walk to " + path.title, { op: "walk", to: path.id }).append(icon("arrow"));
+  }
   function island(play, v, menu) {
     const report = add(play, "div", "", "soundings");
     add(report, "p", "Simulated ocean", "eyebrow");
@@ -251,6 +348,13 @@
   }
   function room() {
     const { place } = view;
+    const route = view.voyage?.retreat;
+    if (route?.private) {
+      const visit = card(panel, route.label, "Private path · N3");
+      add(visit, "p", place.caption);
+      retreat(visit, route);
+      return;
+    }
     const columns = add(panel, "div", "", "split");
     const play = card(columns, view.rooms.find(r => r.id === view.room).title, "Your room");
     add(play, "p", place.caption);
@@ -259,6 +363,7 @@
       for (const line of place.lines) add(poem, "li", line);
     }
     if (view.room === view.voyage?.island) {
+      if (route) retreat(play, route);
       island(play, view.voyage, place.menu);
     } else if (view.room.endsWith("0000")) {
       button(play, "Explore rooms", () => switchTo("Travel"));
@@ -274,6 +379,16 @@
     }
 
     const talk = card(columns, "Room conversation");
+    if (place.forms?.length) {
+      const nearby = add(talk, "div");
+      add(nearby, "p", "Forms shared here", "eyebrow");
+      const list = add(nearby, "ul", "", "nearby");
+      for (const { alias, form } of place.forms) {
+        const item = add(list, "li");
+        item.append(portrait(form));
+        add(item, "span", alias + " · " + form);
+      }
+    }
     if (place.chat.length) {
       const chat = add(talk, "ol", "", "messages");
       for (const entry of place.chat) {
@@ -392,7 +507,7 @@
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
-  function draw() {
+  function draw(op) {
     $("welcome").hidden = $("private").hidden = true;
     $("desk").hidden = $("disconnect").hidden = false;
     $("banner").prepend($("landscape"));
@@ -401,12 +516,13 @@
     $("where").textContent = view.role === "operator" ? "Private pilot" :
       view.room ? nameOf(view.rooms, view.room) : "Outside the rooms";
     if (view.voyage?.zone && view.room === view.voyage.island)
-      $("where").textContent += " · " + view.voyage.zone.replaceAll("_", " ");
+      $("where").textContent += " · " + (view.voyage.retreat?.label || view.voyage.zone.replaceAll("_", " "));
     $("exit").hidden = !view.room || view.role === "operator";
     $("tabs").replaceChildren();
     panel.replaceChildren();
     voyage.replaceChildren();
     voyage.hidden = !view.voyage;
+    appearance(view.avatar, op);
     if (view.voyage && !voyageDesk(view.voyage)) return;
     if (view.role === "operator") return operator();
     if (!view.room) return lobby();

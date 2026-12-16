@@ -15,6 +15,10 @@ free, and never a money machine
 
 ## Now
 
+- [Change form at the desk](wayfarer/civic/README.md) or follow a
+  [private route on N3](wayfarer/archipelago/README.md#silver-tide).
+  Available to new local editions. No changes to earlier runs.
+
 - The [Archipelago rehearsal](wayfarer/archipelago/README.md) connects
   Glion to the desk at N3. Model invitations, backups and replay have
   separate checks. No live start is scheduled.
@@ -369,6 +373,9 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-16 UTC, founder: “Very good. A few more things: let's make sure that avatars can be swtiched at will, to accomodate an environment, or just for fun. Everyone can be a shape-shifter. This way form is a choice and manner of expression, not a limitation from a single decision. I think this is already in place, but I just wanted to be sure.”
+- The founder also requested a beach house for a guest, with a permanent address, a map, a choice of starting avatar, a guide, walks to the beach and jungle and a dedicated underground route from the house to the crystal caverns. Personal details and the invitation stay private.
+
 - 2026-12-16 UTC, founder: “Very good. So what would be the next steps before starting the clock?”
 
 - 2026-12-16 UTC, founder: “Perfect. Let’s begin with the integration of Glion and Wayfarer Commons, and then get the continuity and recovery infrastructure in place. Let’s get everything ready for a 72 hour run. Please proceed as you see fit: ➡️”
@@ -404,6 +411,12 @@ Decisions about the code, made by the technical lead under the founder's
 deference (Decided, 2026-11-13, in the archive), each with its reason and
 what would show it was wrong. Questions of what the project is for stay
 with the founder.
+
+- 2026-12-16 UTC. Keep an avatar’s current appearance, local visibility
+  and favorite separate so experimenting can leave a main form intact.
+  Assign the Silver Tide path to a single invitation at initialization.
+  Revisit if changing form changes a seat’s rights, entering the house
+  exposes someone to the shore, or returning loses the seat’s choices.
 
 - 2026-12-16 UTC. Prepare 72 hours in place of the proposed 48.
   Keep Glion readings separate from resident choices so an idle room

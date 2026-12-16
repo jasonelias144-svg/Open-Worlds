@@ -2,13 +2,14 @@
 
 from contextlib import closing
 from pathlib import Path
+import json
 import os
 import signal
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from . import host, ledger, ocean, recovery, voyage
+from . import host, ledger, ocean, recovery, report, voyage
 from ..civic import pilot
 
 BASE = 1900000000
@@ -31,6 +32,147 @@ class EditionTests(unittest.TestCase):
 
     def do(self, alias, op, **fields):
         return self.j.act(alias, self.j.rev, f"k{self.j.rev}", dict(op=op, **fields))
+
+    def enable_retreat(self):
+        self.dir = self.root / "scoped"
+        self.path = self.dir / ledger.DB
+        roster = dict(pilot.DEFAULT, visitors=["Finch", "Silver-Tide"], retreat="Finch")
+        self.plan = recovery.initialize(self.dir, roster, BASE, mode="rehearsal")
+        self.open()
+
+    def test_retreat_needs_one_assigned_visitor_and_cannot_be_claimed(self):
+        for assignment in (None, [], ["Finch"], "Reed", pilot.ADMIN, "Unknown", "finch"):
+            with self.assertRaises(ValueError):
+                voyage.fresh(dict(pilot.DEFAULT, retreat=assignment), 17)
+        self.do("Finch", "join")
+        ordinary = self.do("Finch", "visit", room=voyage.N3)
+        self.assertNotIn("retreat", ordinary["voyage"])
+        with self.assertRaises(ValueError):
+            self.do("Finch", "walk", to="home")
+        self.enable_retreat()
+        for alias in ("Silver-Tide", "Reed", pilot.ADMIN):
+            if alias != pilot.ADMIN:
+                self.do(alias, "join")
+                self.do(alias, "visit", room=voyage.N3)
+            view = self.do(alias, "shift", form="dolphin")
+            self.assertNotIn("retreat", view["voyage"])
+            for cmd in (dict(op="walk", to="home"), dict(op="walk", to="passage"),
+                        dict(op="walk", to="home", retreat="Finch"),
+                        dict(op="visit", room=voyage.N3 + "/Silver-Tide/1")):
+                with self.assertRaises(ValueError):
+                    self.j.act(alias, self.j.rev, "bad", cmd)
+
+    def test_private_walk_replays_without_public_activity(self):
+        self.enable_retreat()
+        for alias in ("Reed", "Finch"):
+            self.do(alias, "join")
+            self.do(alias, "visit", room=voyage.N3)
+            self.do(alias, "shift", form="dolphin")
+        self.do("Reed", "say", text="At the lagoon")
+        self.assertTrue(self.j.view("Reed")["place"]["forms"])
+        with self.assertRaises(ValueError):
+            self.do("Finch", "walk", to="passage")
+        for target in ("home", "passage", "caverns"):
+            view = self.do("Finch", "walk", to=target)
+            retreat = view["voyage"]["retreat"]
+            self.assertTrue(retreat["private"])
+            self.assertEqual(retreat["place"], target)
+            self.assertEqual(retreat["id"], voyage.N3 + "/Silver-Tide/1")
+            for key in ("forms", "menu", "chat", "lines"):
+                self.assertFalse(view["place"][key])
+            for alias in ("Reed", "Silver-Tide", pilot.ADMIN):
+                other = self.j.view(alias)
+                for private in ("Finch", "retreat", "Silver Tide", "passage", "caverns"):
+                    self.assertNotIn(private, json.dumps(other))
+        for cmd in (dict(op="say", text="Outside"), dict(op="walk", to="home"),
+                    dict(op="participate", choice="Survey local wildlife", text="")):
+            with self.assertRaises(ValueError):
+                self.j.act("Finch", self.j.rev, "bad", cmd)
+        self.do("Finch", "shift", form="fox")
+        self.assertFalse(self.j.view("Reed")["place"]["forms"])
+        saved = recovery.snapshot(self.dir, self.dest)
+        copy = ledger.Journal(saved, rehearsal_clock=lambda: self.now)
+        self.assertEqual(copy.view("Finch"), self.j.view("Finch"))
+        for target in ("passage", "home", "jungle", "home", "beach_lagoon"):
+            after = self.do("Finch", "walk", to=target)
+            self.assertEqual(after["voyage"]["zone"], target)
+        self.assertFalse(after["voyage"]["retreat"]["private"])
+        self.assertEqual(after["place"]["chat"][0]["text"], "At the lagoon")
+        self.assertEqual(self.j.view("Reed")["place"]["forms"], [dict(alias="Finch", form="fox")])
+        summary = report.verify(self.path, now=self.now)
+        visitor = summary["roles"]["visitor"]
+        self.assertEqual(visitor["operations"]["walk"], 8)
+        self.assertEqual((visitor["actions"], visitor["island_events"]), (0, {"entry": 1}))
+        for private in ("Finch", "retreat", "Silver Tide", "passage", "caverns"):
+            self.assertNotIn(private, json.dumps(summary))
+
+    def test_private_walk_requires_a_connected_shore_and_allows_leave(self):
+        self.enable_retreat()
+        self.do("Finch", "join")
+        with self.assertRaises(ValueError):
+            self.do("Finch", "walk", to="home")
+        self.do("Finch", "visit", room=voyage.N3)
+        reef = self.do("Finch", "participate", choice="Descend to Subtropical Coral Reef", text="")
+        self.assertNotIn("retreat", reef["voyage"])
+        with self.assertRaises(ValueError):
+            self.do("Finch", "walk", to="home")
+        self.do("Finch", "participate", choice="Ascend to Tidal Beach Lagoon", text="")
+        for op in ("exit", "visit", "withdraw"):
+            self.do("Finch", "walk", to="home")
+            self.do("Finch", "walk", to="passage")
+            fields = dict(room=pilot.LOBBY) if op == "visit" else {}
+            after = self.j.act("Finch", self.j.rev if fields else 0, op, dict(op=op, **fields))
+            self.assertNotIn("retreat", after["voyage"])
+            if op != "withdraw":
+                entry = self.do("Finch", "visit", room=voyage.N3)
+                self.assertEqual(entry["voyage"]["zone"], "beach_lagoon")
+        self.open()
+        with self.assertRaises(ValueError):
+            self.do("Finch", "walk", to="home")
+
+    def test_forms_require_an_open_seat_and_stop_at_withdrawal(self):
+        for alias in ("Moss", "Finch"):
+            self.assertNotIn("avatar", self.j.view(alias))
+            with self.assertRaises(ValueError):
+                self.do(alias, "shift", form="dolphin")
+            self.do(alias, "join")
+            self.do(alias, "shift", form="dolphin")
+            self.do(alias, "visit", room=voyage.N3)
+        self.assertTrue(self.j.view("Moss")["place"]["forms"])
+        self.assertNotIn("avatar", self.do("Finch", "withdraw"))
+        self.assertFalse(self.j.view("Moss")["place"]["forms"])
+        with self.assertRaises(ValueError):
+            self.do("Finch", "favorite", form="orchid")
+        self.assertFalse(self.do(pilot.ADMIN, "shift", form="human")["avatar"]["visible"])
+        self.now += voyage.SECONDS
+        for alias in (pilot.ADMIN, "Moss"):
+            self.assertNotIn("avatar", self.j.view(alias))
+            with self.assertRaises(ValueError):
+                self.do(alias, "shift", form="butterfly")
+
+    def test_shift_respects_zone_and_preserves_reading_on_replay(self):
+        for alias in ("Moss", "Reed"):
+            self.do(alias, "join")
+            self.do(alias, "visit", room=voyage.N3)
+        self.do("Reed", "favorite", form="manta")
+        self.do("Reed", "shift", form="leopard")
+        self.assertEqual(self.j.view("Moss")["place"]["forms"], [dict(alias="Reed", form="leopard")])
+        reef = "Descend to Subtropical Coral Reef"
+        self.do("Moss", "participate", choice=reef, text="")
+        self.assertFalse(self.j.view("Moss")["place"]["forms"])
+        self.do("Moss", "participate", choice="Plant a spore beacon", text="Coral arches")
+        self.do("Reed", "participate", choice=reef, text="")
+        before = self.do("Reed", "participate", choice="Inspect beacon #2", text="")
+        after = self.do("Reed", "shift", form="sea turtle")
+        self.assertIn("Coral arches", after["place"]["caption"])
+        self.assertEqual(before["place"], after["place"])
+        self.assertEqual(before["voyage"], after["voyage"])
+        self.assertEqual(after["avatar"]["main"], "manta")
+        self.open()
+        self.assertEqual(self.j.view("Reed"), after)
+        self.assertEqual(self.j.view("Moss")["place"]["forms"], [dict(alias="Reed", form="sea turtle")])
+        self.j.act("Reed", 0, "hide", {"op": "hide-form"})
+        self.assertFalse(self.j.view("Moss")["place"]["forms"])
 
     def test_new_seat_can_find_beacon_after_reopen(self):
         a, b = "Reed", "Moss"

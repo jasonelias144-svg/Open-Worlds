@@ -98,6 +98,18 @@ def offers(view):
                 key = f"visit{index}"
                 labels[key] = "Visit " + room["title"]
                 commands[key] = dict(op="visit", room=room["id"])
+        if "avatar" in view:
+            avatar = view["avatar"]
+            if avatar["visible"]:
+                labels["hide"] = "Hide my form. Keep my current and favorite forms."
+                commands["hide"] = {"op": "hide-form"}
+            for index, form in enumerate(avatar["choices"]):
+                if type(form) is not str or not re.fullmatch(r"[a-z ]{1,32}", form):
+                    raise ValueError("Invalid form.")
+                labels[f"shift{index}"] = "Shift to " + form + " and show it locally."
+                commands[f"shift{index}"] = dict(op="shift", form=form)
+                labels[f"favorite{index}"] = "Save " + form + " as my private favorite."
+                commands[f"favorite{index}"] = dict(op="favorite", form=form)
     else:
         raise ValueError("Seat unavailable.")
     return labels, commands
@@ -118,6 +130,12 @@ def decide(view, endpoint, model, timeout, secrets):
     if voyage["consent"] == "joined":
         scene.update(room=view["room"], caption=view["place"]["caption"][:800],
                      zone=voyage["zone"], ocean=voyage["ocean"])
+        if "avatar" in view:
+            instruction += (" Forms are optional. A shift shows your alias and form to others "
+                            "in the same room or island zone until you hide it. Saving a "
+                            "favorite only changes your own main form.")
+            scene["avatar"] = {k: view["avatar"][k] for k in ("main", "current", "visible")}
+            scene["forms_here"] = Counter(entry["form"] for entry in view["place"]["forms"])
     properties = {"choice": {"type": "string", "enum": list(labels)}}
     if TEXT.intersection(labels.values()):
         properties["text"] = {"type": "string", "maxLength": 240}
