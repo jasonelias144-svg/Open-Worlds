@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/ru
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/verify_archive.py
 ```
 
-**`wayfarer/archipelago`** (17 files, 121 KB):
+**`wayfarer/archipelago`** (17 files, 124 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/OCEAN.md

@@ -22,6 +22,23 @@ founder and Gemini for the island design. The host displays Glion's synthetic
 ocean alongside the game. Moving and tending affect the island. They do not
 change the numerical model. Neither layer reads ocean sensors.
 
+## A question from the vents
+
+In a separate, unpaced exercise two Codex test residents each chose to
+visit N3. The second found the first visitor’s question at the vents,
+sampled the plume and left a reply asking what was missing from the
+counter. Replay confirmed one eligible visit and one inspection by a
+different visitor. Both asked for a trait they could compare. That
+feedback led to [fictional field marks](island.py). They were added
+after the exchange. Neither visitor saw them during that visit.
+
+Survey or sample during a current observation to see one. Below 0.28 m/s
+the white fan forms a ring. At higher speeds it forms a crescent. Plume
+samples also show amber flecks in pairs at a synthetic flux of 168 or more
+and in a line below that. The sighting carries its slot until your next
+island action or next entry. A missing current reading yields no new mark.
+Species totals are game counters, not unique identifications.
+
 ## Visit a rehearsal
 
 Use a private Linux account with Python 3.12 and NumPy 2.3.5. Run commands

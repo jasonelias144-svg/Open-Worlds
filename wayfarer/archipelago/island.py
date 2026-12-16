@@ -42,7 +42,7 @@ def fresh(seed):
     if type(seed) is not int:
         raise ValueError("Use an integer seed.")
     return {
-        "turn": 0, "positions": {}, "reading": {},
+        "turn": 0, "positions": {}, "reading": {}, "sightings": {},
         "weather": WEATHER_CYCLE[abs(seed) % len(WEATHER_CYCLE)],
         "vitality": 92, "species_logged": 3 + abs(seed) % 3,
         "beacons": [], "notes": [], "last_event": {},
@@ -62,6 +62,7 @@ def _place(state, actor, zone):
     # Another visitor's action must not erase this visitor's inspection
     # before their next observation. Only keep the selected public ID.
     state["reading"].pop(actor, None)
+    state["sightings"].pop(actor, None)
 
 
 def _event(state, actor, kind, **details):
@@ -139,7 +140,18 @@ def _plant(state, actor, zone, text):
     state["beacons"] = beacons[-MAX_BEACONS:]
 
 
-def apply(state, choice, words, actor):
+# A sketchable field mark in each zone. These are fictional observations
+# selected by the numerical model, not species records or a scientific claim.
+MARKS = {
+    "sky_atoll": ("A moth folds its blue hindwings.", "A pale moth fans two blue eyespots."),
+    "jungle": ("A copper beetle clings to a leaf.", "A beetle opens two copper wing cases."),
+    "beach_lagoon": ("A crab trails one white claw.", "A crab raises its white claw."),
+    "coral_reef": ("A striped fish circles a fan.", "A striped fish shelters behind a fan."),
+    "abyssal_vents": ("A white fan opens in a ring.", "A white fan bends into a crescent."),
+}
+
+
+def apply(state, choice, words, actor, *, sample=None):
     """Resolve labels against this visitor's menu, including the exact beacon ID."""
     actions = _actions(state, actor)
     if type(choice) is not str or choice not in actions:
@@ -158,6 +170,13 @@ def apply(state, choice, words, actor):
     new["species_logged"] = min(999, state["species_logged"] + species)
 
     details = {}
+    if sample is not None and kind in ("survey", "sample"):
+        marker = MARKS[zone][sample["current_speed_ms"] >= 0.28]
+        if kind == "sample":
+            marker += (" Amber flecks drift in pairs." if sample["vent_flux_mw"] >= 168
+                       else " Amber flecks form a thin line.")
+        details["sighting"] = {"slot": sample["bin_index"], "mark": marker}
+        new["sightings"][actor] = dict(details["sighting"])
     if kind == "move":
         details["from_zone"] = zone
     elif kind == "plant":
@@ -193,6 +212,9 @@ def exhibit(state, actor):
                f"Weather {state['weather'].replace('_', ' ')}.")
     # A resident's display may have a character limit. Put their reading
     # ahead of the index so the text they chose is visible in full.
+    if actor in state["sightings"]:
+        seen = state["sightings"][actor]
+        caption += f" Fictional sighting, slot {seen['slot']}. {seen['mark']}"
     if inspection:
         caption += f" Beacon #{inspection['id']} by {inspection['by']} reads “{inspection['tag']}”."
     elif notes:

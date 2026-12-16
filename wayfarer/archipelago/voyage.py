@@ -80,7 +80,9 @@ def advance(state, plan, actor, cmd, seq, at):
             raise ValueError("Participation requires an explicit choice to join.")
     if op == "participate" and cabin["presence"].get(actor) == PORT:
         pilot.fields(cmd, "choice", "text")
-        updated = island.apply(w["state"], cmd["choice"], cmd["text"], actor)
+        slot = (at - start) // ocean.SLOT_SECONDS
+        sample = state["sample"] if slot == state["slot"] else None
+        updated = island.apply(w["state"], cmd["choice"], cmd["text"], actor, sample=sample)
         w.update(state=updated, last=actor, steps=w["steps"] + 1)
         return updated["last_event"]
     pilot.advance(state, active(state, roster), actor, cmd, seq)
@@ -119,7 +121,7 @@ def observe(state, plan, actor, rev, now):
                     rooms=[], proposals=[], cycles=[], scopes=[], targets=[],
                     place=dict(caption="", menu=[], chat=[], lines=[]))
     sample = state["sample"]
-    current = ("No observation yet." if sample is None else
+    current = ("No current observation." if sample is None or state["slot"] != (now - start) // ocean.SLOT_SECONDS else
                f"Glion · synthetic N3 current {sample['current_speed_ms']} m/s · "
                f"surface {sample['sst_c']} °C · waves {sample['wave_height_m']} m · "
                f"vent flux {sample['vent_flux_mw']} MW · N4 relay")

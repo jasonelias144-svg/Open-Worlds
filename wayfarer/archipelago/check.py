@@ -134,6 +134,26 @@ class EditionTests(unittest.TestCase):
         self.assertEqual(self.j.rev, 0)
         self.assertFalse(list(self.dest.iterdir()))
 
+    def test_sightings_need_a_current_reading(self):
+        self.j.pulse()
+        self.do("Reed", "join")
+        self.do("Reed", "visit", room=voyage.N3)
+        def play(choice):
+            return self.do("Reed", "participate", choice=choice, text="")["place"]["caption"]
+        play("Descend to Subtropical Coral Reef")
+        play("Descend to East Pacific Rise Vents")
+        first = play("Sample hydrothermal plume")
+        self.assertIn("Fictional sighting, slot 0", first)
+        self.assertIn("Amber flecks", first)
+        self.open()
+        self.assertEqual(self.j.view("Reed")["place"]["caption"], first)
+        self.now += ocean.SLOT_SECONDS * 75
+        self.assertNotIn("sighting", play("Sample hydrothermal plume"))
+        self.j.pulse()
+        second = play("Sample hydrothermal plume")
+        self.assertIn("slot 75", second)
+        self.assertNotEqual(first.split("white fan")[1], second.split("white fan")[1])
+
     def test_source_and_invitation_binding(self):
         with patch.object(ledger, "sources", return_value="different"), self.assertRaises(ValueError):
             self.open()
