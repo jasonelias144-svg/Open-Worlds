@@ -3,6 +3,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const panel = $("panel"), join = $("join"), token = $("token");
+  const voyage = $("voyage");
   let invitation = "", view = null, page = "Room", pending = null, timer;
   // Keep unfinished fields in this tab only, until travel or disconnect.
   const drafts = new Map();
@@ -46,6 +47,8 @@
     page = "Room";
     drafts.clear();
     panel.replaceChildren();
+    voyage.replaceChildren();
+    voyage.hidden = true;
     $("tabs").replaceChildren();
     for (const id of ["alias", "role", "where"]) $(id).textContent = "";
     $("welcome").prepend($("landscape"));
@@ -88,7 +91,8 @@
       }
       if (pending !== ctrl) return;
       if (!stale) drafts.delete(formKey);
-      const moved = next.room !== view?.room;
+      const moved = next.room !== view?.room || next.voyage?.consent !== view?.voyage?.consent
+        || next.voyage?.status !== view?.voyage?.status;
       if (moved) {
         drafts.clear();
         page = "Room";
@@ -157,6 +161,52 @@
     add(box, "h2", title);
     return box;
   }
+  // Only the server knows the edition clock. A refresh reads it without taking a turn.
+  function voyageDesk(v) {
+    const utc = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "medium", timeZone: "UTC" });
+    const schedule = add(voyage, "div", "", "schedule");
+    add(schedule, "p", "Archipelago · 72 hours", "eyebrow");
+    const windowState = { waiting: "Waiting", open: "Open", closed: "Closed" };
+    add(schedule, "strong", (v.mode === "rehearsal" ? "Rehearsal" : "Live edition") + " · " + windowState[v.status]);
+    add(schedule, "p", utc.formatRange(v.start * 1000, v.end * 1000) + " UTC", "meta");
+    const checks = add(voyage, "div", "", "checks");
+    const gaps = v.gaps + (v.gaps === 1 ? " gap" : " gaps");
+    add(checks, "strong", `5-min checks · ${v.observed} of 864 · ${gaps}`);
+    const bar = add(checks, "progress");
+    bar.max = 864;
+    bar.value = v.observed;
+    bar.setAttribute("aria-label", "Observed intervals");
+    add(checks, "p", v.last == null ? "No observation yet" : "Last observed " + utc.format(v.last * 1000) + " UTC", "meta");
+
+    if (v.status === "open" && view.role === "operator") return true;
+    const consequence = "Withdrawing ends your participation for this edition. Earlier actions stay on record.";
+    if (v.status === "open" && v.consent === "joined") {
+      const leave = add(voyage, "details", "", "withdraw");
+      add(leave, "summary", "Withdraw");
+      add(leave, "p", "Use Exit room if you want to return later. " + consequence);
+      action(leave, "Withdraw permanently", { op: "withdraw" }, "quiet");
+      return true;
+    }
+    $("exit").hidden = true;
+    $("where").textContent = v.consent === "withdrawn" ? "Withdrawn" : "Archipelago";
+    if (v.status === "open" && v.consent === "pending") {
+      const box = card(panel, "Choose whether to join", "Your invitation");
+      add(box, "p", "Visit any room, explore the simulated ocean at N3 or sit out. Exit room lets you return later. Disconnect closes this tab’s connection.");
+      add(box, "p", "Other visitors can read what you share. The host keeps actions and votes under your alias for replay. Leave out personal details.");
+      add(box, "p", consequence);
+      const controls = add(box, "div", "", "actions");
+      action(controls, "Join the voyage", { op: "join" });
+      action(controls, "Withdraw permanently", { op: "withdraw" }, "quiet");
+    } else {
+      const withdrawn = v.consent === "withdrawn";
+      const waiting = v.status === "waiting";
+      const title = withdrawn ? "You’ve withdrawn" : waiting ? "The voyage hasn’t started" : "The voyage has ended";
+      const box = card(panel, title, "Read only");
+      add(box, "p", withdrawn ? "Your invitation is closed for this edition. Earlier actions stay on record."
+        : waiting ? "Refresh at the opening time to check again." : "The clock above shows the last recorded observations.");
+    }
+    return false;
+  }
   function directory(parent) {
     if (view.role !== "operator") {
       const byAddress = add(parent, "div", "", "by-address");
@@ -183,6 +233,22 @@
         : "Guests can talk and play. Voting and the workbench are for residents."));
     directory(box);
   }
+  function island(play, v, menu) {
+    const report = add(play, "div", "", "soundings");
+    add(report, "p", "Simulated ocean", "eyebrow");
+    add(report, "p", v.ocean || "No reading yet.");
+    add(play, "p", "You move independently of other visitors. Use Travel to visit another room. Each return starts at the lagoon.", "hint");
+    const actions = add(play, "div", "", "actions");
+    const writing = [];
+    for (const choice of menu) {
+      if (choice === "Plant a spore beacon" || choice === "Leave a field note")
+        writing.push([choice, { choice }]);
+      else
+        action(actions, choice, { op: "participate", choice, text: "" }, "quiet");
+    }
+    if (writing.length) form(play, "island", { op: "participate" },
+      [["text", "Beacon or field note · 1–240 characters", 240]], writing);
+  }
   function room() {
     const { place } = view;
     const columns = add(panel, "div", "", "split");
@@ -192,7 +258,9 @@
       const poem = add(play, "ol", "", "lines");
       for (const line of place.lines) add(poem, "li", line);
     }
-    if (view.room.endsWith("0000")) {
+    if (view.room === view.voyage?.island) {
+      island(play, view.voyage, place.menu);
+    } else if (view.room.endsWith("0000")) {
       button(play, "Explore rooms", () => switchTo("Travel"));
     } else if (!place.menu.length) {
       add(play, "p", "No move available. On a relay, wait for another person to play, then refresh.", "hint");
@@ -307,7 +375,8 @@
     const controls = add(box, "div", "", "actions");
     if (view.chair) {
       action(controls, "Stand down", { op: "stand" }, "quiet");
-      if (view.rooms.length === 7) action(controls, "Open carillon room", { op: "found" });
+      if (!view.rooms.some(room => room.id === "OW_001_01_0007"))
+        action(controls, "Open carillon room", { op: "found" });
     } else action(controls, "Take the chair", { op: "take" });
     add(box, "p", "Stand down before disconnecting to release the chair. Use a separate invitation to visit as a participant.", "hint");
     const link = add(box, "a", "Preview the approved baseline directory (local JSON)");
@@ -331,9 +400,14 @@
     $("alias").textContent = view.alias;
     $("where").textContent = view.role === "operator" ? "Private pilot" :
       view.room ? nameOf(view.rooms, view.room) : "Outside the rooms";
+    if (view.voyage?.zone && view.room === view.voyage.island)
+      $("where").textContent += " · " + view.voyage.zone.replaceAll("_", " ");
     $("exit").hidden = !view.room || view.role === "operator";
     $("tabs").replaceChildren();
     panel.replaceChildren();
+    voyage.replaceChildren();
+    voyage.hidden = !view.voyage;
+    if (view.voyage && !voyageDesk(view.voyage)) return;
     if (view.role === "operator") return operator();
     if (!view.room) return lobby();
 

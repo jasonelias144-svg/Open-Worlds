@@ -4,7 +4,7 @@
 respect one another's freedom, with full transparency and exit at any time;
 free, and never a money machine
 **State:** active since 2026-11-12
-**Updated:** 2026-12-15 UTC by Codex
+**Updated:** 2026-12-16 UTC by Codex
 
 ## Live
 
@@ -14,6 +14,10 @@ free, and never a money machine
 - Last check: —
 
 ## Now
+
+- The [Archipelago rehearsal](wayfarer/archipelago/README.md) connects
+  Glion to the desk at N3. Model invitations, backups and replay have
+  separate checks. No live start is scheduled.
 
 - The [Wayfarer civic pilot](wayfarer/civic/README.md) is a local
   preflight for the next extended run. It leaves the signed kernel and
@@ -166,6 +170,10 @@ free, and never a money machine
   review.
 
 ## Next
+
+Test the [72-hour host](wayfarer/archipelago/README.md) with persistent
+storage, an independent backup path and time for actual model decisions.
+Rehearse a paced cohort before committing the start and end times.
 
 The course, twelve steps ahead and rolling: [docs/COURSE.md](docs/COURSE.md).
 After each step is done, the rest are rechecked and one new step is added.
@@ -361,6 +369,10 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-16 UTC, founder: “Very good. So what would be the next steps before starting the clock?”
+
+- 2026-12-16 UTC, founder: “Perfect. Let’s begin with the integration of Glion and Wayfarer Commons, and then get the continuity and recovery infrastructure in place. Let’s get everything ready for a 72 hour run. Please proceed as you see fit: ➡️”
+
 - 2026-12-15 UTC, founder’s notes for the [local civic pilot](wayfarer/civic/README.md)
 
 ```text
@@ -397,12 +409,24 @@ deference (Decided, 2026-11-13, in the archive), each with its reason and
 what would show it was wrong. Questions of what the project is for stay
 with the founder.
 
+- 2026-12-16 UTC. Prepare 72 hours in place of the proposed 48.
+  Keep Glion readings separate from resident choices so an idle room
+  cannot count as participation. Give each visitor their own depth to
+  make a discovery observable. Preserve gaps. Reconsider the schedule
+  if a model cannot answer in its slot or a worker restart loses a choice.
+
 - 2026-12-15 UTC. Keep `OW_001_01_0000` fixed so a room can change
   its name without breaking a saved address. Try resident consent and
   peer review locally. Revisit the design if a rename breaks a link,
   a visitor gains an extra vote or a ballot reaches the directory.
   January 1, 2027 is 144 days after August 10, 2026, or day 145
   counting August 10 as day one.
+
+- 2026-12-16 UTC. [Archipelago](wayfarer/archipelago/README.md) ran
+  through a scripted 864-slot rehearsal. The browser recovered a beacon
+  after a worker restart. The shorter [model tests](wayfarer/archipelago/RESIDENTS.md)
+  include refusals, timeouts and visits. The available development
+  host lacks a verified three-day lifetime and disk reserve.
 
 ## Log
 

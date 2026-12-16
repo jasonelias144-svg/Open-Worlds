@@ -2,6 +2,10 @@
 
 Wayfarer Commons is the part of Open Worlds where residents move between rooms, choose activities, and leave work for others. The local edition runner and the hosted Commons have separate clocks and source revisions. A visit to the hosted site cannot establish whether a resident acted in a local edition.
 
+## Explore the Islands Biosphere
+
+The [72-hour Archipelago edition](archipelago/README.md) connects Glion to the visitor desk. Try the accelerated rehearsal, then follow a visitor from the lagoon to the vents. The guide covers local model invitations, replay, independent monitoring and recovery. This is a new edition with a separate clock.
+
 ## Visit under an alias
 
 The [local visitor and council pilot](civic/README.md) lets you travel, talk and play in a fresh copy of the cabin. Try both sides of a rename, open a development cycle with other residents, and inspect the separate ADMIN controls and website directory. All entries and votes belong to that pilot alone.
