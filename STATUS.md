@@ -374,7 +374,7 @@ of it is asked again until it is needed.
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
 - 2026-12-16 UTC, founder: “Very good. A few more things: let's make sure that avatars can be swtiched at will, to accomodate an environment, or just for fun. Everyone can be a shape-shifter. This way form is a choice and manner of expression, not a limitation from a single decision. I think this is already in place, but I just wanted to be sure.”
-- The founder also requested a beach house for a guest, with a permanent address, a map, a choice of starting avatar, a guide, walks to the beach and jungle and a dedicated underground route from the house to the crystal caverns. Personal details and the invitation stay private.
+  The founder also requested a beach house for a guest, with a permanent address, a map, a choice of starting avatar, a guide, walks to the beach and jungle and a dedicated underground route from the house to the crystal caverns. Personal details and the invitation stay private.
 
 - 2026-12-16 UTC, founder: “Very good. So what would be the next steps before starting the clock?”
 
