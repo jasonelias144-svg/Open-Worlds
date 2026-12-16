@@ -9,7 +9,7 @@ need links through this method.").
 
 COLLABORATING.md lists the files a reader works from: every page,
 all the code, the tests and the vectors. This page lists the rest,
-1200 files of record, best sent when a question needs them.
+1219 files of record, best sent when a question needs them.
 
 Written by `python3 docs/files.py`;
 `tests/test_collaborating_links.py` fails if a file is added, moved
@@ -1108,9 +1108,9 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/world/compo
 
 ## Wayfarer Commons
 
-In `wayfarer`, 103 files, 920 KB in all, the largest 171 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
+In `wayfarer`, 120 files, 1.0 MB in all, the largest 171 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
 
-**`wayfarer`** (4 files, 30 KB):
+**`wayfarer`** (4 files, 32 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/README.md
@@ -1119,7 +1119,29 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/ru
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/verify_archive.py
 ```
 
-**`wayfarer/civic`** (10 files, 86 KB):
+**`wayfarer/archipelago`** (17 files, 121 KB):
+
+```text
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/OCEAN.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/README.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/RESIDENTS.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/__init__.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/check.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/host.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/island.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/ledger.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/ocean.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/recovery.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/rehearse.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/report.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/report_check.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/resident_check.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/residents.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/supervise.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/voyage.py
+```
+
+**`wayfarer/civic`** (10 files, 92 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/README.md
@@ -1268,16 +1290,16 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/guide/deliv
 
 ## The archive
 
-In `archive`, 24 files, 572 KB in all, the largest 101 KB: the older dated entries of STATUS.md and COLLABORATING.md, moved whole, a file for each page and day, with the catalogue (`archive/README.md`); `docs/archive.py` writes it.
+In `archive`, 26 files, 576 KB in all, the largest 101 KB: the older dated entries of STATUS.md and COLLABORATING.md, moved whole, a file for each page and day, with the catalogue (`archive/README.md`); `docs/archive.py` writes it.
 
-**`archive`** (2 files, 16 KB):
+**`archive`** (2 files, 18 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/catalog.json
 ```
 
-**`archive/COLLABORATING`** (9 files, 91 KB):
+**`archive/COLLABORATING`** (10 files, 92 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-11-15.md
@@ -1289,9 +1311,10 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COL
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-11-22.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-11-26.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-12-07.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/COLLABORATING/2026-12-09.md
 ```
 
-**`archive/STATUS`** (13 files, 464 KB):
+**`archive/STATUS`** (14 files, 467 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-11-12.md
@@ -1307,6 +1330,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STA
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-11-23.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-11-26.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-12-07.md
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/STATUS/2026-12-09.md
 ```
 
 ## Experiment 001's run logs
