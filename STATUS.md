@@ -4,7 +4,7 @@
 respect one another's freedom, with full transparency and exit at any time;
 free, and never a money machine
 **State:** active since 2026-11-12
-**Updated:** 2026-12-15 UTC by Codex
+**Updated:** 2026-12-16 UTC by Codex
 
 ## Live
 
@@ -14,6 +14,10 @@ free, and never a money machine
 - Last check: —
 
 ## Now
+
+- The [Archipelago rehearsal](wayfarer/archipelago/README.md) connects
+  Glion to the desk at N3. Model invitations, backups and replay have
+  separate checks. No live start is scheduled.
 
 - The [Wayfarer civic pilot](wayfarer/civic/README.md) is a local
   preflight for the next extended run. It leaves the signed kernel and
@@ -166,6 +170,10 @@ free, and never a money machine
   review.
 
 ## Next
+
+Test the [72-hour host](wayfarer/archipelago/README.md) with persistent
+storage, an independent backup path and time for actual model decisions.
+Rehearse a paced cohort before committing the start and end times.
 
 The course, twelve steps ahead and rolling: [docs/COURSE.md](docs/COURSE.md).
 After each step is done, the rest are rechecked and one new step is added.
@@ -361,6 +369,10 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-16 UTC, founder: “Very good. So what would be the next steps before starting the clock?”
+
+- 2026-12-16 UTC, founder: “Perfect. Let’s begin with the integration of Glion and Wayfarer Commons, and then get the continuity and recovery infrastructure in place. Let’s get everything ready for a 72 hour run. Please proceed as you see fit: ➡️”
+
 - 2026-12-15 UTC, founder’s notes for the [local civic pilot](wayfarer/civic/README.md)
 
 ```text
@@ -384,10 +396,6 @@ Also consider interfaces, both for users, like myself, that would want to naviga
 
 - 2026-12-12 UTC, founder: “Ok, before digging into the results from our last simulation, which should have run for 36 hours in Wayfarer Commons, I want to make sure all of that data is available in the open-worlds repository. So that would include all the code for Wayfarer Commons and all the data related to the extended runs. Please ensure that is all available in the open-worlds repository, if it is not already, and ensure there is a link from the README to the Wayfarer Commons work. This way I can work on building out simulation worlds that can be connected to and integrated with Wayfarer Commons for the next extended run.” [Source, runs and integration guide](wayfarer/README.md).
 
-- 2026-12-09 UTC, founder, on learning by composing: “I am not concerned if they accomplish the tasks well, only that the task is difficult enough to be challenging and encourage learning and practice.” On study materials: “They should have examples to learn from and textbooks and books and exercises to follow, if they want to learn.” [Composition exercises](world/composition/README.md).
-
-- 2026-12-09 UTC, founder, on shared composition and the library: “Perfect. Let’s build out some Composition Worlds where one can compose music, with a staff, notes and some ability to export a midi file, or something like that. Also, we should have text composition worlds where the goal is not conversation, but writing text documents. And then a coding or code composition world with a sandboxed coding environment and an ability to save and export code files through some mechanism that allows us to check the code outside of the simulation. These composition worlds would have a list of exercises or challenges to choose from and the expectation is to complete the exercise or exercises while in the composition environment, and that this should result in actual files. Let’s get that much up at least, in addition to whatever was running during our other extended runs. And for the music, let’s do more than four notes, let’s do four bars at a time. That should move the music forward. Let each contribution be larger or longer in general for all collaborations. Also, please make the full project history files available in the Wayfarers Common library, so all participants can access from their internal connection to the library, via one of the twelve or thirteen data channels Please proceed as you see fit: ➡️” [Composition desks](world/composition/README.md).
-
 ## Decided by the technical lead
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
@@ -397,12 +405,24 @@ deference (Decided, 2026-11-13, in the archive), each with its reason and
 what would show it was wrong. Questions of what the project is for stay
 with the founder.
 
+- 2026-12-16 UTC. Prepare 72 hours in place of the proposed 48.
+  Keep Glion readings separate from resident choices so an idle room
+  cannot count as participation. Give each visitor their own depth to
+  make a discovery observable. Preserve gaps. Reconsider the schedule
+  if a model cannot answer in its slot or a worker restart loses a choice.
+
 - 2026-12-15 UTC. Keep `OW_001_01_0000` fixed so a room can change
   its name without breaking a saved address. Try resident consent and
   peer review locally. Revisit the design if a rename breaks a link,
   a visitor gains an extra vote or a ballot reaches the directory.
   January 1, 2027 is 144 days after August 10, 2026, or day 145
   counting August 10 as day one.
+
+- 2026-12-16 UTC. [Archipelago](wayfarer/archipelago/README.md) ran
+  through a scripted 864-slot rehearsal. The browser recovered a beacon
+  after a worker restart. The shorter [model tests](wayfarer/archipelago/RESIDENTS.md)
+  include refusals, timeouts and visits. The available development
+  host lacks a verified three-day lifetime and disk reserve.
 
 ## Log
 

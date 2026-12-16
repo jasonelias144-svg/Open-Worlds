@@ -44,6 +44,7 @@ own, linked here. Follow the links.
 
 ## Pages you will use most
 
+- [Wayfarer Archipelago](../wayfarer/archipelago/README.md) for independent routes, observation and recovery.
 - [Wayfarer civic pilot](../wayfarer/civic/README.md) for room addresses,
   resident councils, peer review and the proposed public directory.
 - [`guide/README.md`](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/guide/README.md) and

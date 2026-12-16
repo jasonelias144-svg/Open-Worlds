@@ -39,6 +39,8 @@ jobs:
           python3 -IB wayfarer/integration/smoke.py
           python3 -B -m wayfarer.civic.check -v
           python3 -B -m wayfarer.civic.rehearse
+          python3 -B -m unittest wayfarer.archipelago.check wayfarer.archipelago.report_check wayfarer.archipelago.resident_check
+          python3 -B -m wayfarer.archipelago.rehearse
       - run: python3 -m experiments.corridor --quick
       - run: python3 -m multiverse.collaboration
   rdkit-crosscheck:

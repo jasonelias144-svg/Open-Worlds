@@ -8,6 +8,8 @@ Every pull request merged after #129, newest first, one line each.
 The lines for #144 to #146 were missed when they merged, and are
 added with #147's.
 
+- 2026-12-16 UTC. Added the [Glion island, 72-hour clock, resident driver and recovery exercise](../wayfarer/archipelago/README.md). The official run has yet to open.
+
 - 2026-12-15 UTC. The [local Wayfarer preflight](../wayfarer/civic/README.md) covers stable addresses, unanimous renaming, resident work and separate visitor, ADMIN and public views.
 
 - 2026-12-15 UTC. Added the [geographic discussion, election results and district map](../wayfarer/geography/README.md) for building worlds against the elected Commons globe.

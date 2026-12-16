@@ -139,7 +139,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/map/ind
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/plant/index.html
 ```
 
-**Tests in Python**, with the two checks for the web pages (47):
+**Tests in Python**, with the two checks for the web pages (49):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/__init__.py
@@ -151,6 +151,8 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_chem_rdkit.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_chem_reactions.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_chem_soup.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_archipelago_island.py
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_archipelago_ocean.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_civic_cycles.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_civic_names.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_collaborating_links.py

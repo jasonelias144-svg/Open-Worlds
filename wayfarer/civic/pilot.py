@@ -161,7 +161,7 @@ def sign(book, room, arrival):
     return f"{current} · Marked {old[0]} on older maps. "
 
 
-def observe(state, roster, alias, rev):
+def observe(state, roster, alias, rev, *, summarize=office.summary):
     role = role_of(roster, alias)
     book, cabin = state["book"], state["cabin"]
     members = roster["residents"]
@@ -169,7 +169,7 @@ def observe(state, roster, alias, rev):
     room = next((rid for rid, w in state["links"].items() if w == wid), None)
     place = {"caption": "", "lines": [], "chat": [], "menu": []}
     if wid:
-        w = office.summary(cabin["worlds"][wid])
+        w = summarize(cabin["worlds"][wid])
         lines = w["poem"] + w["lines"] if wid == "poetry" else []
         place.update(caption=sign(book, room, state["arrivals"][alias]) + w["exhibit"],
                      lines=[f"{a} · {t}" for a, t in lines],

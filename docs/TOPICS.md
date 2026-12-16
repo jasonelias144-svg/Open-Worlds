@@ -18,6 +18,8 @@ kept current with the course, as COLLABORATING.md is (AGENTS.md).
 
 For a world intended for a future Wayfarer Commons edition, the [integration example](../wayfarer/integration/README.md) shows where its choices, actions and visible results enter the simulation.
 
+At [the island](../wayfarer/archipelago/README.md), how can we tell that a second visitor found an earlier marker? How would we test whether reading it changed a later decision?
+
 The [elected geographic framework](../wayfarer/geography/README.md) locates places in twelve districts. In the [local civic pilot](../wayfarer/civic/README.md), a room keeps its own address through a unanimous rename. How could a returning visitor find it using a saved link while the public directory shows only approved names?
 
 The [scenario course](../experiments/SCENARIO-COURSE.md) pairs these ideas with starting conditions, comparisons and observable outcomes. Its ledger links to trials as they run.
