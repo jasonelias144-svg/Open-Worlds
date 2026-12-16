@@ -118,5 +118,5 @@ Exact choices can vary. SHA-256 identifies the GGUF files below.
 
 The model exercises used `residents.py` at SHA-256
 `43094aa0be8802e27700285f6b389184a973817e7dece736b530cbeb5268568a`.
-Thirteen loopback tests cover the current version, including the subsequent
+Fourteen tests cover the current driver, including form choices, the
 local hold for malformed withdrawal messages and a lost acknowledgement.
