@@ -8,6 +8,20 @@ OW_001_01_0000_Ur-World_Wayfarer-Commons_Commons-Lobby
 
 Open the desk below and visit as a guest, a resident or the operator. The pilot uses the [Wayfarer cabin](../runtime/admin_cabin/office.py) in a fresh local edition. It leaves earlier editions, the signed kernel, the hosted Commons and the public website alone.
 
+## Change form at any time
+
+In the appearance controls, pick a form to preview. Showing it changes your
+current form and shares it with nearby participants under your public alias.
+You can hide it again. A favorite is a private shortcut. Changing your favorite
+keeps your current appearance intact. The operator’s form stays hidden.
+
+Every seat starts with a hidden sphere. The other choices are egret, sea turtle,
+butterfly, dolphin, manta, leopard, human, fox, owl, orchid and comet. Changing
+form preserves your seat, location, drafts, invitation and voting rights. In
+the [Archipelago](../archipelago/README.md), you can also change inside the
+house. Sharing resumes on returning to public space if still enabled.
+A fresh edition has its own preferences.
+
 ## Try it locally
 
 From the repository root with Python 3.12 and NumPy installed (tested with 2.3.5), pick a new private directory outside the checkout. Use a trusted computer and a private user account.

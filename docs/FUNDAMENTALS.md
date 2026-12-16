@@ -663,6 +663,20 @@ requires a separate credential.
 The proposed public site is a static directory of approved entries
 only. It excludes personal data and ballots. It has not launched.
 
+### Forms and a guest house
+
+The civic desk starts with a hidden sphere. Saving a favorite is private
+to the seat on the desk. Showing a form lets people there see a public
+alias and form in the same room or island zone. The model driver sends
+counts of other forms to local models. Hiding a form takes effect even
+from a stale page. Others may remember what they saw.
+
+Only an assigned visitor can take the [Silver Tide route](../wayfarer/archipelago/README.md#silver-tide).
+While inside, the desk suppresses public appearance and conversation.
+The raw journal and backups retain commands and destinations for replay.
+The host can read them. Use aliases and keep these files private. This
+exercise does not provide an encrypted diary.
+
 ## Kept
 
 - **The charter** says them to every participant, on entering

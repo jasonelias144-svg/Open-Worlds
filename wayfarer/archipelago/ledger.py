@@ -125,7 +125,7 @@ class Journal:
                 if previous != (alias, body):
                     raise pilot.Conflict("Request key already used.")
                 return
-            if rev != self.rev and cmd not in ({"op": "exit"}, {"op": "withdraw"}):
+            if rev != self.rev and cmd not in ({"op": "exit"}, {"op": "withdraw"}, {"op": "hide-form"}):
                 raise pilot.Conflict("The room changed. Refresh and decide again.")
             if at < self.at:
                 raise ValueError("Host clock moved backwards.")

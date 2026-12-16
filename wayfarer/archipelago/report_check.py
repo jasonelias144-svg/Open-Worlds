@@ -151,6 +151,20 @@ class Reports(unittest.TestCase):
         self.assertEqual(tally, dict(eligible_visits=3, discovery_visits=2, unique_inspectors=1,
                                      distinct_beacons_inspected=2, sample_visits=0))
 
+    def test_forms_are_separate_receipts_without_room_activity_or_disclosure(self):
+        self.act("Moss", "join")
+        self.enter("Moss")
+        self.act("Moss", "favorite", form="comet")
+        self.act("Moss", "shift", form="owl")
+        self.act("Moss", "hide-form")
+        summary = self.check()
+        counts = summary["roles"]["resident"]
+        self.assertEqual(counts["operations"], {"join": 1, "visit": 1, "favorite": 1,
+                                                "shift": 1, "hide-form": 1})
+        self.assertEqual((counts["visits"], counts["actions"], counts["island_events"]), (1, 0, {"entry": 1}))
+        for private in ("Moss", "comet", "owl"):
+            self.assertNotIn(private, json.dumps(summary))
+
     def test_sampling_is_separate_and_does_not_identify_a_beacon(self):
         for actor in ("Finch", "Moss"):
             self.act(actor, "join")

@@ -88,6 +88,15 @@ def on_entry(state, actor):
     return new
 
 
+def return_to_shore(state, actor, zone):
+    """Rejoin the public trail without a new island visit, weather step or beacon event."""
+    if zone not in (LAGOON, "jungle") or state["positions"].get(actor) not in (LAGOON, "jungle"):
+        raise ValueError("Choose an available path.")
+    new = deepcopy(state)
+    _place(new, actor, zone)
+    return new
+
+
 def _actions(state, actor):
     zone = _zone(state, actor)
     if state["turn"] >= MAX_TURN:

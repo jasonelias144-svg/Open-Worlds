@@ -28,6 +28,74 @@ class Journey(unittest.TestCase):
     def act(self, alias, op, **args):
         return self.p.act(alias, self.p.rev, f"key-{self.p.rev}", {"op": op, **args})
 
+    def test_forms_are_optional_private_and_local(self):
+        self.act("Reed", "visit", room=LOBBY)
+        guest = self.act("Finch", "visit", room=LOBBY)
+        self.assertFalse(guest["place"]["forms"])
+        self.assertNotIn("avatars", self.p.state)
+        self.assertEqual(guest, Pilot(self.path, DEFAULT, self.edition).view("Finch"))
+        self.assertFalse(guest["avatar"]["visible"])
+        self.assertEqual(guest["avatar"]["current"], "sphere")
+        saved = self.act("Finch", "favorite", form="sea turtle")["avatar"]
+        self.assertEqual((saved["main"], saved["current"]), ("sea turtle", "sphere"))
+        self.assertFalse(self.p.view("Reed")["place"]["forms"])
+        self.act("Finch", "shift", form="sphere")
+        seen = self.p.view("Reed")["place"]["forms"]
+        self.assertEqual(seen, [dict(alias="Finch", form="sphere")])
+        seen[0]["form"] = "owl"
+        saved["choices"].clear()
+        self.assertEqual(self.p.view("Finch")["avatar"]["current"], "sphere")
+        self.assertEqual(len(self.p.view("Finch")["avatar"]["choices"]), 12)
+        self.assertFalse(self.p.view(ADMIN)["place"]["forms"])
+        self.assertFalse(self.act("Moss", "visit", room=HOME + "_0001")["place"]["forms"])
+        hidden = self.p.act("Finch", 0, "hide", {"op": "hide-form"})["avatar"]
+        self.assertFalse(hidden["visible"])
+        self.assertEqual(hidden["main"], "sea turtle")
+        self.assertFalse(self.p.view("Reed")["place"]["forms"])
+        self.act("Finch", "shift", form=hidden["main"])
+        self.act("Finch", "exit")
+        self.assertFalse(self.p.view("Reed")["place"]["forms"])
+        self.assertEqual(self.p.view("Finch")["avatar"]["current"], "sea turtle")
+        self.assertNotIn("Finch", json.dumps(website()))
+        self.assertEqual(self.p.state, Pilot(self.path, DEFAULT, self.edition).state)
+
+    def test_every_seat_can_shift_without_changing_authority_or_world(self):
+        self.act(ADMIN, "take")
+        self.act("Reed", "visit", room=LOBBY)
+        self.act("Reed", "propose", target=LOBBY, title="Quay Lantern")
+        self.act("Finch", "visit", room=HOME + "_0001")
+        self.act("Finch", "participate", choice="Write a line", text="The tide watches")
+        for alias in (ADMIN, "Reed", "Finch"):
+            self.act(alias, "favorite", form="fox")
+            before = {k: v for k, v in self.p.state.items() if k != "avatars"}
+            for form in self.p.view(alias)["avatar"]["choices"]:
+                view = self.act(alias, "shift", form=form)
+                avatar = view["avatar"]
+                self.assertEqual((avatar["current"], avatar["main"]), (form, "fox"))
+                self.assertEqual(avatar["visible"], alias != ADMIN)
+                self.assertEqual(view["alias"], alias)
+                self.assertEqual(before, {k: v for k, v in self.p.state.items() if k != "avatars"})
+        self.assertTrue(self.p.view(ADMIN)["chair"])
+        self.assertTrue(self.p.view("Reed")["proposals"][0]["can_vote"])
+        self.assertFalse(self.p.view("Finch")["place"]["menu"])
+        with self.assertRaises(ValueError):
+            self.act("Finch", "participate", choice="Write a line", text="An encore")
+        with self.assertRaises(ValueError):
+            self.act("Finch", "vote", proposal=3, vote="yes")
+
+    def test_no_forged_form_choice_or_stale_disclosure(self):
+        self.act("Reed", "shift", form="egret")
+        for cmd in (dict(op="shift"), dict(op="favorite", form=None),
+                    dict(op="shift", form="ADMIN"), dict(op="shift", form=["owl"]),
+                    dict(op="shift", form="owl", alias="Reed"),
+                    dict(op="favorite", form="fox", visible=True), dict(op="hide-form", form="fox")):
+            with self.assertRaises(ValueError):
+                self.p.act("Finch", self.p.rev, "bad", cmd)
+        with self.assertRaises(Conflict):
+            self.p.act("Reed", 0, "stale", dict(op="shift", form="egret"))
+        self.assertEqual(self.p.rev, 1)
+        self.assertEqual(self.p.view("Reed")["avatar"]["current"], "egret")
+
     def test_alias_speech_relay_and_free_exit(self):
         with self.assertRaises(ValueError):
             self.act("Finch", "say", text="from outside")

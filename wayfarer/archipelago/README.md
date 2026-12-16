@@ -22,6 +22,31 @@ founder and Gemini for the island design. The host displays Glion's synthetic
 ocean alongside the game. Moving and tending affect the island. They do not
 change the numerical model. Neither layer reads ocean sensors.
 
+## Silver Tide
+
+**1 Silver Tide Lane, N3** has the stable subaddress
+`OW_001_01_0008/Silver-Tide/1`. Enable it when preparing a new edition by
+setting `retreat` to one existing visitor in the private roster. For example,
+use these fictional seats for a rehearsal with `host init "$RUN" --roster "$ROSTER"`.
+
+```json
+{"residents":{"Reed":"OW_001_01"},"visitors":["Finch","Fern"],"retreat":"Finch"}
+```
+
+Join as Finch and visit the island. Walk to Silver Tide from the Tidal Beach
+Lagoon or Volcanic Jungle. The only way to the Crystal Caverns is down the
+Silver Passage inside the house. Return by the same stair and walk out onto
+either shore. You may also leave the room or withdraw. A visit with Fern's
+invitation offers no house route, even if both visitors choose the same form.
+Omit the optional field to disable the path.
+
+A [change of form](../civic/README.md) takes no island step. Inside the house,
+public chat and play are unavailable and other visitors cannot see the guest's
+form. The host's private journal still records the steps. Keep rosters,
+invitations, backups and logs private. The independent illustrated visit uses
+the same map and forms with browser-local preferences. Its link grants no seat
+in an edition.
+
 ## A question from the vents
 
 In a separate, unpaced exercise two Codex test residents each chose to

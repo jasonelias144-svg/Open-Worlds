@@ -5,6 +5,11 @@ Archipelago desk. The operator supplies a local model service and one invitation
 per test seat. The desk owns the clock and checks every command. A seat may rest,
 decline at the outset, or leave later. There is no fallback player.
 
+After joining, a model may choose to show a form, hide it or save a favorite.
+It receives counts for other visible forms in its room or island zone. Form
+choices use a decision opportunity and leave island counters unchanged. A
+visitor's private home invitation stays outside the resident driver.
+
 ## Try it with a disposable desk
 
 Use a trusted computer with Python 3.12 and an isolated user account. Keep a
@@ -113,5 +118,5 @@ Exact choices can vary. SHA-256 identifies the GGUF files below.
 
 The model exercises used `residents.py` at SHA-256
 `43094aa0be8802e27700285f6b389184a973817e7dece736b530cbeb5268568a`.
-Thirteen loopback tests cover the current version, including the subsequent
+Fourteen tests cover the current driver, including form choices, the
 local hold for malformed withdrawal messages and a lost acknowledgement.

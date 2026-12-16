@@ -25,6 +25,8 @@ HOME = "OW_001_01"
 LOBBY = HOME + "_0000"
 BELLS = HOME + "_0007"
 ADMIN = "ADMIN"
+FORMS = ("sphere", "egret", "sea turtle", "butterfly", "dolphin", "manta",
+         "leopard", "human", "fox", "owl", "orchid", "comet")
 DEFAULT = {"residents": {"Reed": HOME, "Moss": HOME}, "visitors": ["Finch"]}
 ROOMS = ("hub", "poetry", "garden", "shadow", "post", "foley", "charge")
 TITLES = ("Commons Lobby", "The Poetry Rooms", "Fractal Garden", "Shadow Foundry",
@@ -94,6 +96,29 @@ def fields(cmd, *keys):
         raise ValueError("Unexpected command fields.")
 
 
+def _avatar(state, alias):
+    """A private fallback, never an inferred choice or a public attendance record."""
+    saved = state.get("avatars", {}).get(alias)
+    return saved.copy() if saved else dict(current="sphere", main="sphere", visible=False)
+
+
+def _change_form(state, alias, cmd):
+    avatar = _avatar(state, alias)
+    if cmd["op"] == "hide-form":
+        fields(cmd)
+        avatar["visible"] = False
+    else:
+        fields(cmd, "form")
+        if type(cmd["form"]) is not str or cmd["form"] not in FORMS:
+            raise ValueError("Choose an available form.")
+        if cmd["op"] == "favorite":
+            avatar["main"] = cmd["form"]
+        else:
+            avatar.update(current=cmd["form"], visible=alias != ADMIN)
+    # Old receipts and anyone who skips forms need no avatar entry.
+    state.setdefault("avatars", {})[alias] = avatar
+
+
 def advance(state, roster, alias, cmd, seq):
     """The host authenticates alias. Role, location and electorate never come from commands."""
     role = role_of(roster, alias)
@@ -106,7 +131,9 @@ def advance(state, roster, alias, cmd, seq):
     cabin, book = state["cabin"], state["book"]
     members = roster["residents"]
     wid = cabin["presence"].get(alias)
-    if role == "operator":
+    if op in ("shift", "favorite", "hide-form"):
+        _change_form(state, alias, cmd)
+    elif role == "operator":
         fields(cmd)
         if op == "take":
             office.apply(cabin, ADMIN, cmd, seq)
@@ -161,14 +188,19 @@ def sign(book, room, arrival):
     return f"{current} · Marked {old[0]} on older maps. "
 
 
-def observe(state, roster, alias, rev, *, summarize=office.summary):
+def observe(state, roster, alias, rev, *, summarize=office.summary, zones=None, private_caption=None):
     role = role_of(roster, alias)
     book, cabin = state["book"], state["cabin"]
     members = roster["residents"]
     wid = cabin["presence"].get(alias)
     room = next((rid for rid, w in state["links"].items() if w == wid), None)
-    place = {"caption": "", "lines": [], "chat": [], "menu": []}
-    if wid:
+    place = {"caption": private_caption or "", "lines": [], "chat": [], "menu": [], "forms": []}
+    if wid and private_caption is None:
+        place["forms"] = [
+            dict(alias=other, form=avatar["current"])
+            for other, avatar in state.get("avatars", {}).items()
+            if other != alias and avatar["visible"] and cabin["presence"].get(other) == wid
+            and (zones is None or zones[other] == zones[alias])]
         w = summarize(cabin["worlds"][wid])
         lines = w["poem"] + w["lines"] if wid == "poetry" else []
         place.update(caption=sign(book, room, state["arrivals"][alias]) + w["exhibit"],
@@ -195,6 +227,7 @@ def observe(state, roster, alias, rev, *, summarize=office.summary):
                                   yes=list(p["votes"].values()).count("yes"),
                                   can_vote=p["status"] == "open" and alias not in p["votes"]))
     return dict(alias=alias, role=role, rev=rev, room=room, place=place, rooms=directory(book),
+                avatar=dict(_avatar(state, alias), choices=list(FORMS)),
                 proposals=votes, targets=targets, scopes=scopes,
                 cycles=cycles.view(state["work"], alias, members) if scopes else [],
                 chair=role == "operator" and cabin["holder"] == alias)
@@ -264,7 +297,7 @@ class Pilot:
                 if old != (alias, body):
                     raise Conflict("Request key already used.")
                 return self.view(alias)
-            if rev != self.rev and command != {"op": "exit"}:
+            if rev != self.rev and command not in ({"op": "exit"}, {"op": "hide-form"}):
                 raise Conflict("The room changed. Refresh and choose again.")
             seq = self.rev + 1
             proposed = deepcopy(self.state)
