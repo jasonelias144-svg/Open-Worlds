@@ -142,8 +142,8 @@
       const draft = drafts.get(key)?.[name];
       if (draft !== undefined) el.value = draft;
     }
-    const values = () => Object.fromEntries(
-      Object.entries(inputs).map(([name, el]) => [name, el.value.trim()]));
+    const values = (trim = false) => Object.fromEntries(
+      Object.entries(inputs).map(([name, el]) => [name, trim ? el.value.trim() : el.value]));
     root.oninput = () => drafts.set(key, values());
     const buttons = add(root, "div", "", "actions");
     const choices = typeof submit === "string" ? [[submit, {}]] : submit;
@@ -154,7 +154,7 @@
     }
     root.onsubmit = event => {
       event.preventDefault();
-      const data = values();
+      const data = values(true);
       if (Object.values(data).some(v => !v)) return tell("Fill in each field first.", true);
       update({ ...command, ...data, ...event.submitter?.extra }, key);
     };
