@@ -1108,7 +1108,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/world/compo
 
 ## Wayfarer Commons
 
-In `wayfarer`, 120 files, 1.0 MB in all, the largest 171 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
+In `wayfarer`, 120 files, 1.1 MB in all, the largest 171 KB: the runnable world example, native and hosted source, edition wiring, and extended-run records.
 
 **`wayfarer`** (4 files, 32 KB):
 
@@ -1119,7 +1119,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/ru
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/verify_archive.py
 ```
 
-**`wayfarer/archipelago`** (17 files, 124 KB):
+**`wayfarer/archipelago`** (17 files, 140 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/OCEAN.md
@@ -1141,7 +1141,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/ar
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/archipelago/voyage.py
 ```
 
-**`wayfarer/civic`** (10 files, 92 KB):
+**`wayfarer/civic`** (10 files, 110 KB):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/wayfarer/civic/README.md
