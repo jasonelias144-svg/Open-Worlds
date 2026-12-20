@@ -13,7 +13,9 @@
 - 2026-12-20 UTC, founder, excerpt: “Also, we need a repo for the days from the extended runs. The Wayfarer Commons runs and the Wayfarer Island Archipelago code should all be together. Much is probably in the Open-Worlds repo, or just in the Google Drive. I created a Wayfarer-Commons repo to house that code as separate from Open-Worlds.” [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons).
 
 - 2026-12-20 UTC, founder, excerpt (a clause about funding is left out: the funder is not named in public records): “Sounds good. And you can leave only the family visit information private. But since this is intended to be a publicly inhabited space eventually, I told my mom she had the first residence there, so the Silver Tide Lane material should all stay and be public, so that it is recorded as the first official residence for a human that is not a project collaborator […] Everything else, just proceed as you see fit”
-  This updates the entry of 2026-12-16 below, “Personal details and the invitation stay private”: the Silver Tide Cove music, book, offline island and invitation are now public, as [Silver Tide Cove](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-cove/README.md), and the founder's own notes for the family visit stay private. The founder was told of the change (the newest word wins).
+
+- 2026-12-20 UTC, founder, the same day: “Yes, I should have drawn a distinction between Silver Tide Cove and Silver Tide Lane. The Silver Tide Lane was made first for my mom and should be public. After that, and building on it, there is an app that I plan to share with the my family during my Christmas visit with them. So that was made for that effort and should be kept separate. It was always meant as a placeholder to fine tune before sharing, so lists keep the family app material private, but the Silver Tide Lane residence work public.”
+  So [Silver Tide Lane](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-lane/README.md), the residence, is public, and the Silver Tide Cove family app stays private. The entry of 2026-12-16 below, “Personal details and the invitation stay private”, still holds for the family material.
 
 - 2026-12-20 UTC, director, excerpt from the [handback](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md) request
   “let’s switch the technical lead position back to Claude, and return to our previous working dynamic.”
@@ -92,7 +94,7 @@ with the founder.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
-- 2026-12-20 UTC. Claude moved Wayfarer Commons' development to [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons) (its pull requests #1 to #3). The copy in `wayfarer/` here stays unchanged. Silver Tide Cove, the first residence, is public there; the run records are private in the project Drive.
+- 2026-12-20 UTC. Claude moved Wayfarer Commons' development to [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons) (its pull requests #1 to #3). The copy in `wayfarer/` here stays unchanged. Silver Tide Lane, the first residence, is recorded there; the Silver Tide Cove family app and the run records are private, in the project Drive.
 
 - 2026-12-20 UTC. Codex updated [review routing](https://github.com/jasonelias144-svg/policy-handbook/blob/main/GOVERNANCE.md#roles) and the collaboration pages. Claude resumes technical leadership. Codex contributes research, code and experiments.
 
