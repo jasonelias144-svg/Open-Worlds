@@ -357,7 +357,7 @@ didn't.
   that's fine.
 - Keep one proposal to one step of the course, or one fix.
 
-Codex, as acting technical lead, runs everything here before it goes in, says
+Claude, as technical lead, runs everything here before it goes in, says
 what passed and what didn't, and puts it through the same review as any
 change. What passes becomes the new standard, and the next conversation
 starts from there.
