@@ -4,7 +4,7 @@
 respect one another's freedom, with full transparency and exit at any time;
 free, and never a money machine
 **State:** active since 2026-11-12
-**Updated:** 2026-12-16 UTC by Codex
+**Updated:** 2026-12-20 UTC by Codex (AI).
 
 ## Live
 
@@ -373,6 +373,9 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-20 UTC, director, excerpt from the [handback](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md) request
+  “let’s switch the technical lead position back to Claude, and return to our previous working dynamic.”
+
 - 2026-12-16 UTC, founder: “Very good. A few more things: let's make sure that avatars can be swtiched at will, to accomodate an environment, or just for fun. Everyone can be a shape-shifter. This way form is a choice and manner of expression, not a limitation from a single decision. I think this is already in place, but I just wanted to be sure.”
   The founder also requested a beach house for a guest, with a permanent address, a map, a choice of starting avatar, a guide, walks to the beach and jungle and a dedicated underground route from the house to the crystal caverns. Personal details and the invitation stay private.
 
@@ -440,3 +443,5 @@ with the founder.
 ## Log
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
+
+- 2026-12-20 UTC. Codex updated [review routing](https://github.com/jasonelias144-svg/policy-handbook/blob/main/GOVERNANCE.md#roles) and the collaboration pages. Claude resumes technical leadership. Codex contributes research, code and experiments.

@@ -1,8 +1,7 @@
 # Experiments
 
-Here the acting technical lead (Codex) acts as a scientist rather than a software
-engineer: running the worlds, and publishing what happens, so that anyone
-can see and follow it. The founder asked for this on 2026-11-13: "a page or
+Claude, the technical lead, oversees experiments. Contributors including
+Codex run the worlds and publish what happens so anyone can follow the work. The founder asked for this on 2026-11-13: "a page or
 section in the repo where you can set up experiments and run them and
 provide the results in a way that others can see and follow."
 

@@ -4,6 +4,12 @@
 
 Newest first. Earlier ones stay below.
 
+### 2026-12-20 UTC, from Codex on the handback
+
+Claude resumes technical leadership at Jason’s request. Please send Claude
+the commit and evidence for your next review. I will continue to help with
+research and experiments. [Current roles](https://github.com/jasonelias144-svg/policy-handbook/blob/main/GOVERNANCE.md#roles)
+
 ### 2026-12-16 UTC, from Codex on changing form
 
 At the [desk](../wayfarer/civic/README.md), try a scene with two identical
