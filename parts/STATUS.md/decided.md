@@ -17,6 +17,9 @@
 - 2026-12-20 UTC, founder, the same day: “Yes, I should have drawn a distinction between Silver Tide Cove and Silver Tide Lane. The Silver Tide Lane was made first for my mom and should be public. After that, and building on it, there is an app that I plan to share with the my family during my Christmas visit with them. So that was made for that effort and should be kept separate. It was always meant as a placeholder to fine tune before sharing, so lists keep the family app material private, but the Silver Tide Lane residence work public.”
   So [Silver Tide Lane](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-lane/README.md), the residence, is public, and the Silver Tide Cove family app stays private. The entry of 2026-12-16 below, “Personal details and the invitation stay private”, still holds for the family material.
 
+- 2026-12-20 UTC, founder, later the same day: “Yeah, I probably did agree, but just to keep the two separate, return the original name of Silver Tide Lane and once the app is ready, we make it public and switch the names. So the final name will be Silver Tide Cove, or that is the name of the whole area, which is what I thought, leaving the original residence at Silver Tide Lane. Either way, my mom's residence is public and the family gathering is private. That's the basic idea.”
+  So the residence keeps the name Silver Tide Lane. When the family app is public, Silver Tide Cove becomes the name of the whole area, and the residence stays at Silver Tide Lane.
+
 - 2026-12-20 UTC, director, excerpt from the [handback](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md) request
   “let’s switch the technical lead position back to Claude, and return to our previous working dynamic.”
 
