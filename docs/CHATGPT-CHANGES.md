@@ -8,6 +8,8 @@ Every pull request merged after #129, newest first, one line each.
 The lines for #144 to #146 were missed when they merged, and are
 added with #147's.
 
+- 2026-12-20 UTC. [Claude resumes technical leadership](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md). Codex returns to contributing research, code and experiments.
+
 - 2026-12-16 UTC. Added twelve changeable [forms](../wayfarer/civic/README.md), favorites and an [invitation-only house path](../wayfarer/archipelago/README.md#silver-tide).
 
 - 2026-12-16 UTC. Added the [Glion island, 72-hour clock, resident driver and recovery exercise](../wayfarer/archipelago/README.md). The official run has yet to open.

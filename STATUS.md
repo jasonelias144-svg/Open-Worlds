@@ -4,7 +4,7 @@
 respect one another's freedom, with full transparency and exit at any time;
 free, and never a money machine
 **State:** active since 2026-11-12
-**Updated:** 2026-12-16 UTC by Codex
+**Updated:** 2026-12-20 UTC by Codex (AI).
 
 ## Live
 
@@ -373,6 +373,9 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-20 UTC, director, excerpt from the [handback](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md) request
+  “let’s switch the technical lead position back to Claude, and return to our previous working dynamic.”
+
 - 2026-12-16 UTC, founder: “Very good. A few more things: let's make sure that avatars can be swtiched at will, to accomodate an environment, or just for fun. Everyone can be a shape-shifter. This way form is a choice and manner of expression, not a limitation from a single decision. I think this is already in place, but I just wanted to be sure.”
   The founder also requested a beach house for a guest, with a permanent address, a map, a choice of starting avatar, a guide, walks to the beach and jungle and a dedicated underground route from the house to the crystal caverns. Personal details and the invitation stay private.
 
@@ -400,8 +403,6 @@ Also consider interfaces, both for users, like myself, that would want to naviga
 ```
 
 - 2026-12-15 UTC, founder: “Excellent. Please update the open-worlds repo to include that location and our whole discussion where all those decisions were being made. Please make that accessible through GitHub. Feel free to merge the pull requests and let me know when the repo is updated.” [Geographic discussion and decisions](wayfarer/geography/README.md).
-
-- 2026-12-12 UTC, founder: “Ok, before digging into the results from our last simulation, which should have run for 36 hours in Wayfarer Commons, I want to make sure all of that data is available in the open-worlds repository. So that would include all the code for Wayfarer Commons and all the data related to the extended runs. Please ensure that is all available in the open-worlds repository, if it is not already, and ensure there is a link from the README to the Wayfarer Commons work. This way I can work on building out simulation worlds that can be connected to and integrated with Wayfarer Commons for the next extended run.” [Source, runs and integration guide](wayfarer/README.md).
 
 ## Decided by the technical lead
 
@@ -440,3 +441,5 @@ with the founder.
 ## Log
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
+
+- 2026-12-20 UTC. Codex updated [review routing](https://github.com/jasonelias144-svg/policy-handbook/blob/main/GOVERNANCE.md#roles) and the collaboration pages. Claude resumes technical leadership. Codex contributes research, code and experiments.
