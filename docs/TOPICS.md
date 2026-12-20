@@ -16,7 +16,7 @@ comes back is run and reviewed here like any change
 ([COLLABORATING.md](COLLABORATING.md), "Sending a proposal"). This page is
 kept current with the course, as COLLABORATING.md is (AGENTS.md).
 
-For a world intended for a future Wayfarer Commons edition, the [integration example](../wayfarer/integration/README.md) shows where its choices, actions and visible results enter the simulation.
+For a world intended for a future Wayfarer Commons edition (now developed in [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons)), the [integration example](../wayfarer/integration/README.md) shows where its choices, actions and visible results enter the simulation.
 
 What could two people in identical [forms](../wayfarer/civic/README.md) do to recognize each other without disclosing their real names?
 

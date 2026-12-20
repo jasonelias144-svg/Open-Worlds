@@ -4,11 +4,11 @@
 respect one another's freedom, with full transparency and exit at any time;
 free, and never a money machine
 **State:** active since 2026-11-12
-**Updated:** 2026-12-20 UTC by Codex (AI).
+**Updated:** 2026-12-20 UTC by Claude (AI).
 
 ## Live
 
-- Wayfarer Commons: owner-private hosted application and separately operated local editions. [Source and run records](wayfarer/README.md).
+- Wayfarer Commons: moved on 2026-12-20 to its own repository, [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons), where it is developed. `wayfarer/` here is kept unchanged as it was then (08fdf67). The run records are private, in the project Drive (`Wayfarer-Commons/Private-Records/`).
 - Core public kernel: local development
 - Version: —
 - Last check: —
@@ -373,6 +373,11 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-20 UTC, founder, excerpt: “Also, we need a repo for the days from the extended runs. The Wayfarer Commons runs and the Wayfarer Island Archipelago code should all be together. Much is probably in the Open-Worlds repo, or just in the Google Drive. I created a Wayfarer-Commons repo to house that code as separate from Open-Worlds.” [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons).
+
+- 2026-12-20 UTC, founder, excerpt (a clause about funding is left out: the funder is not named in public records): “Sounds good. And you can leave only the family visit information private. But since this is intended to be a publicly inhabited space eventually, I told my mom she had the first residence there, so the Silver Tide Lane material should all stay and be public, so that it is recorded as the first official residence for a human that is not a project collaborator […] Everything else, just proceed as you see fit”
+  This updates the entry of 2026-12-16 below, “Personal details and the invitation stay private”: the Silver Tide Cove music, book, offline island and invitation are now public, as [Silver Tide Cove](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-cove/README.md), and the founder's own notes for the family visit stay private. The founder was told of the change (the newest word wins).
+
 - 2026-12-20 UTC, director, excerpt from the [handback](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md) request
   “let’s switch the technical lead position back to Claude, and return to our previous working dynamic.”
 
@@ -413,6 +418,14 @@ deference (Decided, 2026-11-13, in the archive), each with its reason and
 what would show it was wrong. Questions of what the project is for stay
 with the founder.
 
+- 2026-12-20 UTC. Keep `wayfarer/` here unchanged rather than delete
+  it, now that Wayfarer Commons is developed in its own repository.
+  It holds run records as well as code; public records here are never
+  edited, and deleting one goes to the founder; and this repository's
+  pages and logs link into it. Every file was copied byte for byte to
+  Wayfarer-Commons (its `PROVENANCE.json`). Revisit if the two copies
+  are mistaken for each other, or if a change is made to the copy here.
+
 - 2026-12-16 UTC. Keep an avatar’s current appearance, local visibility
   and favorite separate so experimenting can leave a main form intact.
   Assign the Silver Tide path to a single invitation at initialization.
@@ -441,5 +454,7 @@ with the founder.
 ## Log
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
+
+- 2026-12-20 UTC. Claude moved Wayfarer Commons' development to [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons) (its pull requests #1 to #3). The copy in `wayfarer/` here stays unchanged. Silver Tide Cove, the first residence, is public there; the run records are private in the project Drive.
 
 - 2026-12-20 UTC. Codex updated [review routing](https://github.com/jasonelias144-svg/policy-handbook/blob/main/GOVERNANCE.md#roles) and the collaboration pages. Claude resumes technical leadership. Codex contributes research, code and experiments.
