@@ -18,7 +18,7 @@ wrote down? After each cycle the conditions change and a new cycle begins.
 
 ## Wayfarer Commons
 
-Wayfarer Commons now has a repository of its own, [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons), where its development continues. Its first residence, [Silver Tide Cove](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-cove/README.md), is there. The copy in `wayfarer/` here is kept unchanged, as it was on 2026-12-20 (08fdf67), for the records and links that point to it.
+Wayfarer Commons now has a repository of its own, [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons), where its development continues. Its first residence, [Silver Tide Lane](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-lane/README.md), is recorded there. The copy in `wayfarer/` here is kept unchanged, as it was on 2026-12-20 (08fdf67), for the records and links that point to it.
 
 [Rehearse the 72-hour Archipelago edition](wayfarer/archipelago/README.md) with Glion, independent dives at N3, resident choices and recovery checks.
 

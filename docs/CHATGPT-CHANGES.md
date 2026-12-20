@@ -8,7 +8,7 @@ Every pull request merged after #129, newest first, one line each.
 The lines for #144 to #146 were missed when they merged, and are
 added with #147's.
 
-- 2026-12-20 UTC. Wayfarer Commons moved to [its own repository](https://github.com/jasonelias144-svg/Wayfarer-Commons); `wayfarer/` here stays unchanged. Its first residence, [Silver Tide Cove](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-cove/README.md), is public.
+- 2026-12-20 UTC. Wayfarer Commons moved to [its own repository](https://github.com/jasonelias144-svg/Wayfarer-Commons); `wayfarer/` here stays unchanged. Its first residence, [Silver Tide Lane](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-lane/README.md), is recorded there.
 
 - 2026-12-20 UTC. [Claude resumes technical leadership](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md). Codex returns to contributing research, code and experiments.
 
