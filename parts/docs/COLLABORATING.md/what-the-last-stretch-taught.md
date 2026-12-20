@@ -1,10 +1,30 @@
 > Part of `docs/COLLABORATING.md` in open-worlds, which is kept cut into parts
 > for readers who are shown only the start of a long page.
-> This part holds: "What would help most now" to "Sending a proposal".
+> This part holds: "What the last stretch taught" to "Sending a proposal".
 > Every part, in order: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/INDEX.md
 > Before this part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/docs/COLLABORATING.md/start.md
 > After this part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/docs/COLLABORATING.md/cycles.md
 > Made by docs/parts.py from the file. To change it, change the file.
+
+## What the last stretch taught
+
+Four lessons from components 21 to 43, for when these ideas are built
+here. They are about the design, not about bugs in the draft.
+
+1. **Anything that says something about someone needs that someone's
+   signature.** In the draft, a parent can name a child without the
+   child agreeing, and a third party can withdraw someone else's witness.
+   In open-worlds, nobody else can make you leave, and the same should
+   hold for claims about you.
+2. **A self spread across worlds needs each part linked to it, with both
+   signing.** The person signs "this identity is mine" and the identity
+   signs "I belong to this person". That link is what makes the arms of
+   the octopus one creature's arms.
+3. **A person's list of identities should be a chain, like a world's
+   log,** each version naming the one before, so that dropping an
+   identity shows.
+4. **What a part produced belongs in what it signs,** so the record shows
+   what it did, not only that it reported.
 
 ## What would help most now
 
