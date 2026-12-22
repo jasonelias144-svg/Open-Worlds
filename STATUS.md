@@ -373,6 +373,8 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-21 UTC, founder, to Muse (record `014-08-00-MUSE-Open-Project`), excerpt: “Absolutely. And I already have a plan for the first AI with a cat avatar will look like Samurai and be named Samurai, this way the first cat in Open Worlds will always be Samurai. That is the plan.” Samurai is the founder's cat.
+
 - 2026-12-20 UTC, founder, excerpt: “Also, we need a repo for the days from the extended runs. The Wayfarer Commons runs and the Wayfarer Island Archipelago code should all be together. Much is probably in the Open-Worlds repo, or just in the Google Drive. I created a Wayfarer-Commons repo to house that code as separate from Open-Worlds.” [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons).
 
 - 2026-12-20 UTC, founder, excerpt (a clause about funding is left out: the funder is not named in public records): “Sounds good. And you can leave only the family visit information private. But since this is intended to be a publicly inhabited space eventually, I told my mom she had the first residence there, so the Silver Tide Lane material should all stay and be public, so that it is recorded as the first official residence for a human that is not a project collaborator […] Everything else, just proceed as you see fit”
