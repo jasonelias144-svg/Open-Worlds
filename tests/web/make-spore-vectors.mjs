@@ -1,7 +1,7 @@
 // tests/web/make-spore-vectors.mjs
 // Writes vectors/spore-v1.json from Living Society's own code, so that
-// web/lib/spore.js is checked against the Spores Living Society writes, not
-// against a second reading of them. Run it from a checkout of
+// web/lib/spore.js is checked against what Living Society's decoder reads or
+// refuses, not against a second reading of it. Run it from a checkout of
 // Living-Society at the commit named below, with the path to that checkout:
 //
 //   git -C ../Living-Society checkout c4bd627
@@ -70,8 +70,9 @@ const hand = [
 ];
 const cases = hand.map(([name, obj]) => [name, JSON.stringify(obj)]);
 // Written as text, since JSON.stringify would write 1e400 as null and -0 as 0.
-// (A visit count of 1e400 decodes to Infinity, which JSON can't hold, so that
-// one branch is left to a differential test rather than these vectors.)
+// (A visit count of 1e400 decodes to Infinity, which JSON can't hold, so it
+// isn't among these vectors. The third independent review of Open-Worlds #173
+// compared the two decoders on such inputs directly and found no difference.)
 cases.push(["numbers too large to hold, written as text",
   '{"v":1,"s":2,"a":1e400,"u":"x","e":1e400,"gs":-1e400,"nt":55,"np":35,"g":[1e400,-1e400,25,25,25,25,25,25,25]}']);
 cases.push(["negative zero and a slider just below zero, written as text",

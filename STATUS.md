@@ -409,8 +409,9 @@ with the founder.
     Society's decoder field for field instead of loading its file, so
     the map loads nothing from another repository and its CSP stays
     `'self'`; `vectors/spore-v1.json`, each case read or refused by
-    Living Society's own decoder, keeps the two in step. Wrong if they drift: the vectors then
-    fail, and a new version of the format is the time to look again.
+    Living Society's own decoder, keeps the two in step. Wrong if they
+    drift: the vectors then fail, and a new version of the format is
+    the time to look again.
   - **Reading depth only.** Of all a Spore holds, the map uses only how
     much the visitor likes to read, the one value a card can honour
     without guessing at what the rest means for a world. Wrong if
