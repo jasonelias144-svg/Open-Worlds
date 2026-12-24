@@ -27,7 +27,7 @@
 //      that knows strings, doesn't spell the Spore, the field or the reader in
 //      any of the ways listed, and listens only on its houses and pickers.
 // The reader and the block are also checked as text: one name to each
-// declaration, each a const (the block's visit a let), no template or regular expression, no / but the reader's
+// top-level declaration, each a const (the block's visit a let), no template or regular expression, no / but the reader's
 // divisions by 100, and no globalThis. What is checked is listed in each
 // test. These checks are meant to catch ordinary mistakes. Code written to
 // get round them (a name the rest of the page computes as it runs, a regular
@@ -136,6 +136,17 @@ function closureBody(code) {
   for (; i < code.length && depth > 0; i++) { if (code[i] === "{") depth++; else if (code[i] === "}") depth--; }
   return code.slice(at, i - 1);
 }
+// A const holding a frozen function, rewritten as the function declared on
+// its own: the opening becomes `replacement`, and the "});" that closes it
+// becomes "}".
+function asDeclared(code, opening, replacement) {
+  const at = code.indexOf(opening);
+  assert.ok(at >= 0, opening);
+  let depth = 1, i = at + opening.length;
+  for (; i < code.length && depth > 0; i++) { if (code[i] === "{") depth++; else if (code[i] === "}") depth--; }
+  assert.equal(code.slice(i, i + 2), ");", "the function's closing is followed by );");
+  return code.slice(0, at) + replacement + code.slice(at + opening.length, i) + code.slice(i + 2);
+}
 function declaresOnly(code, names, what, lets = []) {
   // var reaches out of blocks to the closure's level, so none is allowed.
   assert.doesNotMatch(code, /(?<![\w$.])var(?![\w$])/, what + " uses var");
@@ -181,7 +192,9 @@ async function keptNames(fns) {
 // sandbox lead back to (a stand-in's constructor is this file's Function,
 // say): nothing may be hung on them either.
 const HERE = [Object, Object.prototype, Function, Function.prototype, Array, Array.prototype, String.prototype,
-  Number.prototype, Boolean.prototype, Error.prototype, JSON, Math, Reflect];
+  Number.prototype, Boolean.prototype, Error.prototype, JSON, Math, Reflect,
+  // An error from the real atob, which the reader's catch receives, is one of these.
+  DOMException, DOMException.prototype];
 const hereNames = () => JSON.stringify([globalThis, ...HERE].map(o => Reflect.ownKeys(o).map(String).sort()));
 // Taken once, before any test runs the reader or the block.
 const HERE_AT_START = hereNames();
@@ -327,10 +340,12 @@ test("the declaration check catches what it says it does", () => {
     assert.throws(() => declaresOnly(body + extra, ["MAX", "VERSION", "VOICES", "clamp", "decode", "meet"], what), assert.AssertionError, what);
   }
   // A function declared, not held in a const, could be rebound later.
-  const asFunction = codeOnly(source).replace("const decode = Object.freeze(function decode(code) {", "function decode(code) {");
+  const asFunction = asDeclared(codeOnly(source), "const decode = Object.freeze(function decode(code) {", "function decode(code) {");
   assert.notEqual(asFunction, codeOnly(source));
   assert.throws(() => declaresOnly(closureBody(asFunction), ["MAX", "VERSION", "VOICES", "clamp", "decode", "meet"], "decode as a function"), assert.AssertionError);
-  const blockAsFunction = codeOnly(block).replace("const applyVisit = Object.freeze(function applyVisit() {", "function applyVisit() {");
+  const blockAsFunction = asDeclared(codeOnly(block), "const applyVisit = Object.freeze(function applyVisit() {", "function applyVisit() {");
+  // The rewritten code still parses, so the check fails on the declaration, not on a stray bracket.
+  for (const code of [asFunction, blockAsFunction]) assert.doesNotThrow(() => new Function(code), "the rewrite parses");
   assert.notEqual(blockAsFunction, codeOnly(block));
   assert.throws(() => declaresOnly(blockAsFunction, ["READS", "applyVisit", "forgetSpore", "sporeStatus", "visit"], "applyVisit as a function", ["visit"]), assert.AssertionError);
   // What the scanner can't read reliably is refused outright.
