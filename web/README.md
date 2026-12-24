@@ -68,11 +68,28 @@ The plan is in [../docs/FRACTALS.md](../docs/FRACTALS.md).
 
   It reads `vectors/ur-garden-log.json`, `ur-garden-head.json` and
   `ur-garden-hosted.json`, which the Rust garden writes.
+  - **A Spore, if the visitor offers one** (decisions 0028 and 0029;
+    [../docs/FUNDAMENTALS.md](../docs/FUNDAMENTALS.md), privacy, item
+    20): the short code the project's Living Society layer gives its
+    visitors. The map reads it only when the visitor pastes it and
+    presses "Use it for this visit", and uses only how much they like
+    to read: concise hides each card's facts, deep opens what the page
+    checked, balanced leaves the cards as they are. It is held in the
+    page's memory only: never in the address, never stored, never
+    sent, and leaving the page forgets it. Nothing else a Spore holds
+    is used yet.
 - **[`lib/checks.js`](lib/checks.js), the checks the pages share:** the
   log format's hashes, keys, and records signed the standard way, read
   field for field, and how Plant Watch words a log against its world
   grown again (`grownAgain`). One file, so the pages check the same way,
   and `tests/web/` runs it in Node against the shared vectors, in CI.
+- **[`lib/spore.js`](lib/spore.js), the Spore reader:** Living
+  Society's `decodeSpore` and its reading-depth rule, field for field,
+  as a pure function: it stores nothing, sends nothing and holds no
+  state between calls. `tests/web/spore.test.mjs` runs it in Node
+  against `vectors/spore-v1.json`, which Living Society's own code
+  wrote, with every storage, network and page name made a trap that
+  fails the test if touched.
 - **[`lib/wasi.js`](lib/wasi.js), the WASI shim:** runs a WebAssembly
   command, such as the plant world's, giving it the five calls it uses
   (standard input and output, an empty environment, exit) and nothing

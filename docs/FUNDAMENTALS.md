@@ -439,6 +439,30 @@ A moderator audition in two synthetic Commons rooms tested what reaches the mode
     whose law hides how many are in it gives no look: who wrote what
     would show how many (the founder, 2026-11-22, on the technical
     lead's recommendation; change 27 in the sketch crate).
+20. **A Spore is used for one visit, and nothing of it is kept.** A
+    Spore is the short code that the project's Living Society layer
+    gives a visitor: how they like to read, and which parts of the
+    project they open most, learned in their own browser. Asked on
+    2026-12-23 whether a world may read one, the founder answered:
+    "Yes, when the visitor offers it". The technical lead's reading,
+    that a world uses an offered Spore for that visit only, keeps
+    nothing, and that the rule covers the worlds the project serves
+    from code it has reviewed, whoever built them, the founder confirmed
+    the same day: "Yeah, I confirm." ([decision 0028](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0028-a-world-reads-an-offered-spore.md),
+    [decision 0029](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0029-the-reading-of-0028-confirmed.md)).
+    So a world reads a Spore only when the visitor pastes it in, never
+    the layer's own storage, even where the two share a site; and it
+    keeps nothing: nothing in storage of its own, nothing sent to a
+    server, nothing shown to anyone else, nothing in its log. A world
+    run by someone else, such as a neighbor joined by federation, can't
+    be checked to keep nothing, and isn't covered. Built: the World Map
+    reads an offered Spore ([web/map/](../web/map/index.html), with
+    [web/lib/spore.js](../web/lib/spore.js)) and uses only how much the
+    visitor likes to read, to show each card with fewer facts or with
+    its checks open; leaving or reloading the page forgets it.
+    `tests/web/spore.test.mjs` checks that the reader touches no
+    storage, network or page at all, and reads every Spore exactly as
+    Living Society's own code does.
 
 ## Transparency, beside privacy
 

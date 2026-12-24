@@ -730,6 +730,13 @@ flag on a room with many in it and nothing said. Wanted: which
 numbers, and a rule for the flag that does not fire on a quiet room
 for being quiet.
 
+**Built, 2026-12-24:** the map meets a visitor who offers their Living
+Society Spore, for that visit only, showing each card with fewer facts
+or with its checks open, as they like to read; it keeps nothing
+([FUNDAMENTALS.md](FUNDAMENTALS.md), privacy, item 20). What else a
+Spore holds, the parts of the project a visitor opens most, isn't used
+yet: how a map might use it, and still keep nothing, is open.
+
 **Send back:** what a card and a lobby are, for three different kinds of
 world; how a map nests; what the brochure says, as text a mind can read;
 designs or sketches of the map page itself. Prose and pictures are as

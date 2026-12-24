@@ -1,0 +1,372 @@
+{
+ "about": "spore-v1 vectors made by Living Society's own code (src/spore-store.js encodeSpore and decodeSpore, src/organisms.js defaultDirectivesFor), so that Open Worlds' reader (web/lib/spore.js) reads a Spore exactly as Living Society writes it. Written by tests/web/make-spore-vectors.mjs.",
+ "source": {
+  "repository": "jasonelias144-svg/Living-Society",
+  "commit": "c4bd627",
+  "files": {
+   "src/spore-store.js": "bce1930045900218105a3afa380cd3a4b136c7cd71ac3adc91757d05c50ccfe9",
+   "src/organisms.js": "cbdc08e61ccde4716a231f475765d89e6209aee90cd530a8c639b7b3aab7c3c7"
+  }
+ },
+ "valid": [
+  {
+   "name": "baseline",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6MzAsImdzIjoyNSwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "deep reader (slow glia high)",
+   "code": "eyJ2IjoxLCJzIjo3LCJhIjoyMCwidSI6MCwiZSI6NDAsImdzIjo3MCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 7,
+    "axis": 20,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.4,
+    "gSlow": 0.7,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "concise reader (fast glia high)",
+   "code": "eyJ2IjoxLCJzIjozLCJhIjo4MCwidSI6MCwiZSI6NzUsImdzIjozMCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 3,
+    "axis": 80,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.75,
+    "gSlow": 0.3,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "both high: deep wins",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6OTAsImdzIjo5MCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.9,
+    "gSlow": 0.9,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "boundary: gSlow exactly 0.58",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6MjAsImdzIjo1OCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.2,
+    "gSlow": 0.58,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "boundary: eFast exactly 0.68",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6NjgsImdzIjozMCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.68,
+    "gSlow": 0.3,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "just below both boundaries",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6NjcsImdzIjo1NywibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.67,
+    "gSlow": 0.57,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "explore (phasic above tonic)",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6NDIsImUiOjMwLCJncyI6MjUsIm50IjozMCwibnAiOjgwLCJnIjpbOTAsMjAsMzAsNDAsNTAsNjAsNzAsODAsMTBdfQ==",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.9,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.1
+    ],
+    "shuttleU": 0.42,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.3,
+    "phasic": 0.8
+   },
+   "density": "balanced",
+   "explore": true
+  },
+  {
+   "name": "out of range everywhere",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjoxMDAsInUiOi0xMDAsImUiOjk4LCJncyI6MTIsIm50Ijo5NSwibnAiOjM1LCJnIjpbOTksMTAsNTAsNTAsNTAsNTAsNTAsNTAsNTBdfQ==",
+   "decoded": {
+    "sessions": 1,
+    "axis": 100,
+    "conductance": [
+     0.99,
+     0.1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "shuttleU": -1,
+    "eFast": 0.98,
+    "gSlow": 0.12,
+    "tonic": 0.95,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "as JSON text",
+   "code": "{\"v\":1,\"s\":7,\"a\":20,\"u\":0,\"e\":40,\"gs\":70,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 7,
+    "axis": 20,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.4,
+    "gSlow": 0.7,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "with spaces and a newline around it",
+   "code": "  eyJ2IjoxLCJzIjozLCJhIjo4MCwidSI6MCwiZSI6NzUsImdzIjozMCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19\n",
+   "decoded": {
+    "sessions": 3,
+    "axis": 80,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.75,
+    "gSlow": 0.3,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "zeros, written by hand",
+   "code": "{\"v\":1,\"s\":2,\"a\":0,\"u\":0,\"e\":0,\"gs\":0,\"nt\":0,\"np\":0,\"g\":[0,0,0,0,0,0,0,0,0]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 0,
+    "conductance": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  }
+ ],
+ "invalid": [
+  {
+   "name": "empty",
+   "code": "",
+   "rejected": true
+  },
+  {
+   "name": "only spaces",
+   "code": "   ",
+   "rejected": true
+  },
+  {
+   "name": "too long (1,025 characters)",
+   "code": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "rejected": true
+  },
+  {
+   "name": "not base64 or JSON",
+   "code": "%%%not a spore%%%",
+   "rejected": true
+  },
+  {
+   "name": "JSON, but not an object",
+   "code": "[1,2,3]",
+   "rejected": true
+  },
+  {
+   "name": "version 2",
+   "code": "{\"v\":2,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "rejected": true
+  },
+  {
+   "name": "eight voices",
+   "code": "{\"v\":1,\"g\":[25,25,25,25,25,25,25,25]}",
+   "rejected": true
+  },
+  {
+   "name": "no voices",
+   "code": "{\"v\":1}",
+   "rejected": true
+  },
+  {
+   "name": "null",
+   "code": "null",
+   "rejected": true
+  }
+ ]
+}
