@@ -6,12 +6,71 @@ Before this part: https://raw.githubusercontent.com/jasonelias144-svg/open-world
 After this part: nothing; this is the last part.
 Made by docs/parts.py from the file. To change it, change the file.
 ------------------------------------------------------------------------
+function runBlock() {
+  const fake = fakePage();
+  const r = reader();
+  const s = sandbox({ document: fake.document, window: fake.window, $: fake.$, OpenWorldsSpore: r.Spore });
+  const before = s.names(), readerBefore = r.names();
+  // Strict, as on the page, whose script begins "use strict", and inside the
+  // recording scope, so any name it looks up from the rest of the page or the
+  // browser (houses, navigation, performance) is recorded.
+  const api = vm.runInContext(enclose('"use strict";\n' + block,
+    "{ state: () => visit, own: [READS, applyVisit, sporeStatus, forgetSpore] }"), s.context);
+  const ownKeys = () => JSON.stringify(api.own.map(o => Reflect.ownKeys(o).map(String).sort()));
+  const ownBefore = ownKeys();
+  // After any step: no trap touched, nothing asked of the stand-in page
+  // beyond its business, no listener but the block's three, nothing new on
+  // the sandbox or the block's own names, and a state of only a density.
+  const clean = () => {
+    assert.deepEqual(s.touched, []);
+    assert.deepEqual(fake.asked, []);
+    assert.deepEqual(fake.added.slice().sort(), ["#spore-forget click", "#spore-use click", "window pagehide"]);
+    assert.deepEqual(s.unknown, [], "the block looks up no name but the built-ins and what it is handed");
+    assert.deepEqual(s.names(), before);
+    // Nor on the reader's sandbox, reached through the reader's functions,
+    // nor on this file's built-ins, reached through the stand-ins.
+    assert.deepEqual([r.touched, r.unknown], [[], []]);
+    assert.equal(r.names(), readerBefore);
+    assert.equal(hereNames(), HERE_AT_START);
+    assert.equal(ownKeys(), ownBefore);
+    // Frozen, so nothing can be hung on them or put behind them.
+    for (const o of api.own) assert.ok(Object.isFrozen(o), "the block's own words and functions are frozen");
+    for (const fn of [fake.els["spore-use"].handlers.click, fake.els["spore-forget"].handlers.click, fake.listeners.pagehide]) {
+      assert.ok(Object.isFrozen(fn), "its listeners are frozen");
+    }
+    const v = api.state();
+    if (v !== null) {
+      assert.deepEqual(Reflect.ownKeys(v), ["density"]);
+      assert.equal(Object.getPrototypeOf(v), vm.runInContext("Object.prototype", s.context));
+    }
+  };
+  // The functions that outlive the block's run: its own and its three
+  // listeners (once added).
+  const lasting = () => [...api.own.filter(o => typeof o === "function"), fake.els["spore-use"].handlers.click,
+    fake.els["spore-forget"].handlers.click, fake.listeners.pagehide];
+  return { fake, s, before, api, clean, lasting };
+}
+const code = name => vectors.valid.find(v => v.name.startsWith(name)).code;
+// What the stand-in page holds after a step: the lists' marks are empty,
+// the body holds a reading depth or nothing, and the four elements hold
+// only what they show.
+function holdsOnly(fake) {
+  for (const d of fake.details) for (const v of Object.values(d.dataset)) assert.equal(v, "", "a list's mark holds nothing");
+  assert.deepEqual(Object.keys(fake.body.dataset).filter(k => k !== "density"), []);
+  assert.ok([undefined, "concise", "balanced", "deep"].includes(fake.body.dataset.density));
+  for (const [id, e] of Object.entries(fake.els)) {
+    assert.deepEqual(Object.keys(e).sort(), ["addEventListener", "className", "handlers", "textContent", "value"], id);
+    assert.ok(["", "status", "status bad"].includes(e.className), id);
+    assert.equal(e.value, "", id + " holds no value: the field is empty after every step");
+  }
+}
+
 test("the map's Spore code is cut whole from the page, and declares only its own names", () => {
   assert.ok(blockAt > 0 && blockEnd > blockAt, "both markers are on the page");
   assert.match(block, /let visit = null;/);
   assert.match(block, /addEventListener\("pagehide"/);
   plainCode(block, "the map's Spore code");
-  declaresOnly(codeOnly(block), ["READS", "applyVisit", "forgetSpore", "sporeStatus", "visit"], "the map's Spore code");
+  declaresOnly(codeOnly(block), ["READS", "applyVisit", "forgetSpore", "sporeStatus", "visit"], "the map's Spore code", ["visit"]);
   // The page's script is strict, as the test runs the block.
   assert.match(page, /<script>\n"use strict";\n\(function \(\) \{/);
   // It uses none of the names the rest of the page's script declares,
@@ -151,7 +210,7 @@ test("nothing else on the page names the Spore's field or the reader, or listens
   // these parts, no other way listed here to find the field, and no
   // listening for what is typed. These are spellings in the text; a name
   // the rest of the page's script computes as it runs is left to review.
-  assert.equal(rest.split("<textarea").length - 1, 1, "one textarea, the Spore's own");
+  assert.equal(rest.split(/<textarea/i).length - 1, 1, "one textarea, the Spore's own");
   assert.doesNotMatch(rest, /<input|<select|contenteditable/i, "and no other field");
   for (const k of ['"spore-"', "'spore-'", "#spore", "getElementsBy", ".forms", "activeElement",
     "querySelector(\"textarea", "elements[", "oninput", "onchange", "onpaste", "onkey"]) {
@@ -162,6 +221,11 @@ test("nothing else on the page names the Spore's field or the reader, or listens
   // finding or walking to an element, every $() and getElementById() an id
   // written out, and no property looked up by a name built with +.
   const script = rest.slice(rest.lastIndexOf("<script>"));
+  // (HTML-like comments, which a script may also hold, are refused here and
+  // in the block and the reader, so the scanner never has to read them.)
+  for (const [what, text] of [["the page's script", script], ["the map's Spore code", block], ["the reader", source]]) {
+    assert.doesNotMatch(text, /<!--|-->/, what + " holds an HTML-like comment");
+  }
   const uncommented = withoutComments(script);
   assert.ok(!/spore/i.test(uncommented), "the script outside the block names the Spore");
   for (const k of ["textarea", "querySelector", "closest(", "children", "childNodes", "firstChild", "firstElementChild",
@@ -170,7 +234,7 @@ test("nothing else on the page names the Spore's field or the reader, or listens
     "createNodeIterator", "elementFromPoint", "elementsFromPoint", "getElementsBy"]) {
     assert.ok(!uncommented.includes(k), "the script outside the block uses " + k);
   }
-  assert.deepEqual([...uncommented.matchAll(/\$\s*\(([^)]*)\)/g)].map(m => m[1]).filter(a => !/^"[a-z-]+"$/.test(a) && a !== "id"), [], "every $() names an id");
+  assert.deepEqual([...uncommented.matchAll(/\$\s*\(([^)]*)\)/g)].map(m => m[1]).filter(a => !/^"[a-z-]+"$/.test(a)), [], "every $() names an id");
   assert.deepEqual([...uncommented.matchAll(/getElementById\s*\(([^)]*)\)/g)].map(m => m[1]), ["id", '"garden"'], "getElementById only in $ and for the garden");
   assert.match(uncommented, /\n {2}const \$ = Object\.freeze\(id => document\.getElementById\(id\)\);\n/, "$ is frozen");
   // (A lookup is a bracket after a name, ) or ]; a list made with + is fine,
@@ -192,6 +256,7 @@ test("nothing else on the page names the Spore's field or the reader, or listens
   assert.equal(uncommented.match(/\bhouse\b/g).length, HOUSE_USES, "house is used where it was");
   assert.equal(uncommented.match(/\bpick\b/g).length, PICK_USES, "pick is used where it was");
   assert.doesNotMatch(rest, /\.on[a-z]+\s*=(?!=)/, "no on… handlers");
+  assert.doesNotMatch(page, /[\s"'/]on[a-z]+\s*=/i, "no on… attribute anywhere on the page");
   assert.doesNotMatch(script, /["'`]on[a-z]+["'`]|\bon[a-z]+\s*:/, "no on… handler set as an attribute");
   // The page's one fetch reads the vectors it names, inside fetchJson.
   assert.equal(rest.split("fetch(").length - 1, 1, "one fetch");

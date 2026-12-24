@@ -235,19 +235,16 @@ body[data-density="concise"] #ur dl, body[data-density="concise"] #cards dl { di
     balanced: "you read at a middle pace, so the cards are shown as they are for everyone",
     deep: "you read in depth, so each card also opens what this page checked",
   });
-  function applyVisit() {
+  const applyVisit = Object.freeze(function applyVisit() {
     const density = visit ? visit.density : null;
     if (density) document.body.dataset.density = density; else delete document.body.dataset.density;
     for (const d of document.querySelectorAll("#ur details, #cards details")) {
       if (density === "deep") { if (!d.open) { d.open = true; d.dataset.openedForVisit = ""; } }
       else if ("openedForVisit" in d.dataset) { d.open = false; delete d.dataset.openedForVisit; }
     }
-  }
-  function sporeStatus(msg, bad) { const n = $("spore-status"); n.textContent = msg; n.className = "status" + (bad ? " bad" : ""); }
-  function forgetSpore() { visit = null; $("spore-code").value = ""; applyVisit(); }
-  Object.freeze(applyVisit);
-  Object.freeze(sporeStatus);
-  Object.freeze(forgetSpore);
+  });
+  const sporeStatus = Object.freeze(function sporeStatus(msg, bad) { const n = $("spore-status"); n.textContent = msg; n.className = "status" + (bad ? " bad" : ""); });
+  const forgetSpore = Object.freeze(function forgetSpore() { visit = null; $("spore-code").value = ""; applyVisit(); });
   $("spore-use").addEventListener("click", Object.freeze(() => {
     let read = null;
     try { read = OpenWorldsSpore.meet(OpenWorldsSpore.decode($("spore-code").value)); } catch (_e) { read = null; }

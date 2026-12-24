@@ -26,7 +26,7 @@ const OpenWorldsSpore = (function () {
   // (src/spore-store.js at c4bd627). Where Living Society writes
   // `Number(x) || d`, a zero reads as the default; that is kept, so that a
   // Spore reads the same in both places.
-  function decode(code) {
+  const decode = Object.freeze(function decode(code) {
     const text = String(code == null ? "" : code).trim();
     if (!text || text.length > MAX) throw new Error("A Spore is between 1 and " + MAX + " characters long.");
     let obj;
@@ -50,17 +50,17 @@ const OpenWorldsSpore = (function () {
       tonic: clamp(Number(obj.nt) / 100 || 0.55, 0.15, 0.95),
       phasic: clamp(Number(obj.np) / 100 || 0.35, 0.15, 0.95),
     });
-  }
+  });
 
   // How the visitor reads, as Living Society's defaultDirectivesFor puts
   // it (src/organisms.js): deep when the slow measure is high, concise
   // when the fast one is, balanced otherwise. A Spore carries no chosen
   // density of its own, so this is always worked out. `explore` is the same
   // file's exploreMode; the World Map doesn't use it yet.
-  function meet(s) {
+  const meet = Object.freeze(function meet(s) {
     const density = s.gSlow >= 0.58 ? "deep" : (s.eFast >= 0.68 ? "concise" : "balanced");
     return Object.freeze({ density, explore: s.phasic > s.tonic });
-  }
+  });
 
   // Frozen too, so nothing can be hung on them between calls.
   return Object.freeze({ VERSION, MAX, decode: Object.freeze(decode), meet: Object.freeze(meet) });

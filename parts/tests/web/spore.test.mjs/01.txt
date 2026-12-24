@@ -23,18 +23,19 @@ Made by docs/parts.py from the file. To change it, change the file.
 //      frozen functions and plain, frozen results, and keeps, in the
 //      variables its functions hold as V8 lists them, only its own names;
 //   3. the map's own Spore code, cut from the page and run in strict mode in
-//      the same kind of sandbox with a strict, frozen stand-in page, its
-//      handlers called as a browser calls them, does what the page says (use,
+//      the same kind of sandbox with a strict stand-in page (its functions and
+//      list frozen), its handlers called as a browser calls them, does what
+//      the page says (use,
 //      forget, leave), touches no trap and no property it has no business
 //      with, looks up no bare name but the built-ins and what it is handed,
 //      adds no listener of its own, leaves nothing on the stand-in page, the
-//      reader's sandbox or this file's built-ins, freezes its own words,
+//      reader's sandbox or this file's global and built-ins, freezes its own words,
 //      functions and listeners, and keeps, as V8 lists it, only its five
 //      names; outside it, the page's script, its comments taken out by a pass
 //      that knows strings, doesn't spell the Spore, the field or the reader in
 //      any of the ways listed, and listens only on its houses and pickers.
 // The reader and the block are also checked as text: one name to each
-// declaration, no template or regular expression, no / but the reader's
+// declaration, each a const (the block's visit a let), no template or regular expression, no / but the reader's
 // divisions by 100, and no globalThis. What is checked is listed in each
 // test. These checks are meant to catch ordinary mistakes. Code written to
 // get round them (a name the rest of the page computes as it runs, a regular
@@ -143,12 +144,15 @@ function closureBody(code) {
   for (; i < code.length && depth > 0; i++) { if (code[i] === "{") depth++; else if (code[i] === "}") depth--; }
   return code.slice(at, i - 1);
 }
-function declaresOnly(code, names, what) {
+function declaresOnly(code, names, what, lets = []) {
   // var reaches out of blocks to the closure's level, so none is allowed.
   assert.doesNotMatch(code, /(?<![\w$.])var(?![\w$])/, what + " uses var");
   const decls = topDeclarations(code);
   assert.deepEqual(decls.map(d => d.name).sort(), names.slice().sort(), what + " declares only its own names");
   for (const d of decls) assert.ok(!d.several && d.name, what + ": " + (d.name || d.kw) + " declares one name, without destructuring");
+  // Each is a const, so it can't be given something else to hold later,
+  // except the ones named in lets.
+  for (const d of decls) assert.equal(d.kw, lets.includes(d.name) ? "let" : "const", what + ": " + d.name + " is a " + (lets.includes(d.name) ? "let" : "const"));
 }
 // The variables some functions keep, as V8 itself lists them in each
 // function's [[Scopes]], through the inspector: every closure, block or
@@ -181,12 +185,12 @@ async function keptNames(fns) {
   }
   return [...names].sort();
 }
-// This file's own built-ins, which the functions and stand-ins it hands to
-// a sandbox lead back to (an atob wrapper's prototype is this file's
-// Function.prototype, say): nothing may be hung on them either.
+// This file's own global and built-ins, which the stand-ins it hands to a
+// sandbox lead back to (a stand-in's constructor is this file's Function,
+// say): nothing may be hung on them either.
 const HERE = [Object, Object.prototype, Function, Function.prototype, Array, Array.prototype, String.prototype,
   Number.prototype, Boolean.prototype, Error.prototype, JSON, Math, Reflect];
-const hereNames = () => JSON.stringify(HERE.map(o => Reflect.ownKeys(o).map(String).sort()));
+const hereNames = () => JSON.stringify([globalThis, ...HERE].map(o => Reflect.ownKeys(o).map(String).sort()));
 // Taken once, before any test runs the reader or the block.
 const HERE_AT_START = hereNames();
 
@@ -209,7 +213,7 @@ const BUILTINS = "[globalThis, Math, JSON, Reflect, Object, Object.prototype, Ar
 const BUILTIN_NAMES = vm.runInContext("Object.getOwnPropertyNames(globalThis)", vm.createContext({}));
 function sandbox(extra) {
   const touched = [];
-  const box = { atob: Object.freeze(text => atob(text)), ...extra };
+  const box = { atob: undefined, ...extra };
   // Code run through enclose() looks up every name it doesn't declare
   // itself through this scope first, which records any name outside the
   // built-ins and what the sandbox hands in (a typeof check included), and
@@ -224,6 +228,10 @@ function sandbox(extra) {
     });
   }
   const context = vm.createContext(box);
+  // atob is the sandbox's own function, so what can be reached through it
+  // (its constructor, its prototype) is the sandbox's, which names() checks;
+  // the real atob it calls is out of reach in its closure.
+  box.atob = vm.runInContext("(f => Object.freeze(text => f(text)))", context)(text => atob(text));
   // Its own names, and those of the built-ins a script could hang things
   // on, symbols and hidden properties included.
   const names = () => JSON.stringify(vm.runInContext(BUILTINS, context).map(o => Reflect.ownKeys(o).map(String).sort()));
@@ -300,7 +308,7 @@ test("the reader keeps nothing: no trap touched, nothing left in its sandbox", a
   // What its two functions keep, as V8 lists it: only the reader's own
   // names, whatever the text says.
   const kept = await keptNames([Spore.decode, Spore.meet]);
-  assert.ok(kept.length > 0, "the closures are listed");
+  assert.ok(kept.includes("MAX"), "the closures are listed");
   assert.deepEqual(kept.filter(n => !["MAX", "VERSION", "VOICES", "clamp", "decode", "meet", "OpenWorldsSpore"].includes(n)), [], "the reader's functions keep only its own names");
   // Nothing remembered between calls, and nothing handed out that can be changed.
   const [a, b] = vectors.valid;
@@ -326,6 +334,13 @@ test("the declaration check catches what it says it does", () => {
     ["with var, in a block", "  { var KEPT = []; }\n"]]) {
     assert.throws(() => declaresOnly(body + extra, ["MAX", "VERSION", "VOICES", "clamp", "decode", "meet"], what), assert.AssertionError, what);
   }
+  // A function declared, not held in a const, could be rebound later.
+  const asFunction = codeOnly(source).replace("const decode = Object.freeze(function decode(code) {", "function decode(code) {");
+  assert.notEqual(asFunction, codeOnly(source));
+  assert.throws(() => declaresOnly(closureBody(asFunction), ["MAX", "VERSION", "VOICES", "clamp", "decode", "meet"], "decode as a function"), assert.AssertionError);
+  const blockAsFunction = codeOnly(block).replace("const applyVisit = Object.freeze(function applyVisit() {", "function applyVisit() {");
+  assert.notEqual(blockAsFunction, codeOnly(block));
+  assert.throws(() => declaresOnly(blockAsFunction, ["READS", "applyVisit", "forgetSpore", "sporeStatus", "visit"], "applyVisit as a function", ["visit"]), assert.AssertionError);
   // What the scanner can't read reliably is refused outright.
   for (const [what, extra] of [["a template", "  const T = `x`;\n"], ["a regular expression after =", "  const R = /'/;\n"],
     ["a regular expression after )", "  if (VOICES) /'/.test(\"\");\n"], ["a / that isn't a division by 100", "  const H = MAX / 2;\n"],
@@ -390,65 +405,6 @@ function fakePage() {
 // called on the (strict) element or window, with a (strict) event.
 const press = (fake, id) => fake.els[id].handlers.click.call(fake.$(id), fake.event("click event"));
 const leave = fake => fake.listeners.pagehide.call(fake.window, fake.event("pagehide event"));
-
-function runBlock() {
-  const fake = fakePage();
-  const r = reader();
-  const s = sandbox({ document: fake.document, window: fake.window, $: fake.$, OpenWorldsSpore: r.Spore });
-  const before = s.names(), readerBefore = r.names();
-  // Strict, as on the page, whose script begins "use strict", and inside the
-  // recording scope, so any name it looks up from the rest of the page or the
-  // browser (houses, navigation, performance) is recorded.
-  const api = vm.runInContext(enclose('"use strict";\n' + block,
-    "{ state: () => visit, own: [READS, applyVisit, sporeStatus, forgetSpore] }"), s.context);
-  const ownKeys = () => JSON.stringify(api.own.map(o => Reflect.ownKeys(o).map(String).sort()));
-  const ownBefore = ownKeys();
-  // After any step: no trap touched, nothing asked of the stand-in page
-  // beyond its business, no listener but the block's three, nothing new on
-  // the sandbox or the block's own names, and a state of only a density.
-  const clean = () => {
-    assert.deepEqual(s.touched, []);
-    assert.deepEqual(fake.asked, []);
-    assert.deepEqual(fake.added.slice().sort(), ["#spore-forget click", "#spore-use click", "window pagehide"]);
-    assert.deepEqual(s.unknown, [], "the block looks up no name but the built-ins and what it is handed");
-    assert.deepEqual(s.names(), before);
-    // Nor on the reader's sandbox, reached through the reader's functions,
-    // nor on this file's built-ins, reached through the stand-ins.
-    assert.deepEqual([r.touched, r.unknown], [[], []]);
-    assert.equal(r.names(), readerBefore);
-    assert.equal(hereNames(), HERE_AT_START);
-    assert.equal(ownKeys(), ownBefore);
-    // Frozen, so nothing can be hung on them or put behind them.
-    for (const o of api.own) assert.ok(Object.isFrozen(o), "the block's own words and functions are frozen");
-    for (const fn of [fake.els["spore-use"].handlers.click, fake.els["spore-forget"].handlers.click, fake.listeners.pagehide]) {
-      assert.ok(Object.isFrozen(fn), "its listeners are frozen");
-    }
-    const v = api.state();
-    if (v !== null) {
-      assert.deepEqual(Reflect.ownKeys(v), ["density"]);
-      assert.equal(Object.getPrototypeOf(v), vm.runInContext("Object.prototype", s.context));
-    }
-  };
-  // The functions that outlive the block's run: its own and its three
-  // listeners (once added).
-  const lasting = () => [...api.own.filter(o => typeof o === "function"), fake.els["spore-use"].handlers.click,
-    fake.els["spore-forget"].handlers.click, fake.listeners.pagehide];
-  return { fake, s, before, api, clean, lasting };
-}
-const code = name => vectors.valid.find(v => v.name.startsWith(name)).code;
-// What the stand-in page holds after a step: the lists' marks are empty,
-// the body holds a reading depth or nothing, and the four elements hold
-// only what they show.
-function holdsOnly(fake) {
-  for (const d of fake.details) for (const v of Object.values(d.dataset)) assert.equal(v, "", "a list's mark holds nothing");
-  assert.deepEqual(Object.keys(fake.body.dataset).filter(k => k !== "density"), []);
-  assert.ok([undefined, "concise", "balanced", "deep"].includes(fake.body.dataset.density));
-  for (const [id, e] of Object.entries(fake.els)) {
-    assert.deepEqual(Object.keys(e).sort(), ["addEventListener", "className", "handlers", "textContent", "value"], id);
-    assert.ok(["", "status", "status bad"].includes(e.className), id);
-    assert.equal(e.value, "", id + " holds no value: the field is empty after every step");
-  }
-}
 
 
 ------------------------------------------------------------------------
