@@ -277,7 +277,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/docs/resear
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/docs/research/jcs_compare.py
 ```
 
-**Keys, schemas and test vectors**, the project's public keys, the records' schemas, and the vectors code in any language checks itself against (22):
+**Keys, schemas and test vectors**, the project's public keys, the records' schemas, and the vectors code in any language checks itself against (23):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/keys/README.md
@@ -295,6 +295,7 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/for
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/formats/sealed-records-v1.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/log-apart.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/plant-world.json
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/spore-v1.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/redaction.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/ur-chunks.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/ur-garden-head.json

@@ -1,0 +1,36 @@
+> Part of `STATUS.md` in open-worlds, which is kept cut into parts
+> for readers who are shown only the start of a long page.
+> This part holds: "Decided by the technical lead" to "Log".
+> Every part, in order: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/INDEX.md
+> Before this part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/STATUS.md/start.md
+> After this part: nothing; this is the last part.
+> Made by docs/parts.py from the file. To change it, change the file.
+
+## Decided by the technical lead
+
+*Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
+
+Decisions about the code, made by the technical lead under the founder's
+deference (Decided, 2026-11-13, in the archive), each with its reason and
+what would show it was wrong. Questions of what the project is for stay
+with the founder.
+
+- 2026-12-20 UTC. Keep `wayfarer/` here unchanged rather than delete
+  it, now that Wayfarer Commons is developed in its own repository.
+  It holds run records as well as code; public records here are never
+  edited, and deleting one goes to the founder; and this repository's
+  pages and logs link into it. Every file was copied byte for byte to
+  Wayfarer-Commons (its `PROVENANCE.json`). Revisit if the two copies
+  are mistaken for each other, or if a change is made to the copy here.
+
+## Log
+
+*Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
+
+- 2026-12-24 UTC. Claude built the first world to read a visitor's Spore: the [World Map](web/map/index.html) takes one the visitor pastes in, for that visit only, and uses only how much they like to read; [web/lib/spore.js](web/lib/spore.js) reads it as Living Society does, checked by `tests/web/spore.test.mjs` against [vectors/spore-v1.json](vectors/spore-v1.json), which Living Society's own code wrote. Nothing of the Spore is stored, sent or put in the address, and leaving the page forgets it. Gemini and DeepSeek are told on [COLLABORATING.md](docs/COLLABORATING.md).
+
+- 2026-12-20 UTC. Claude moved Wayfarer Commons' development to [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons) (its pull requests #1 to #3). The copy in `wayfarer/` here stays unchanged. Silver Tide Lane, the first residence, is recorded there; the Silver Tide Cove family app and the run records are private, in the project Drive.
+
+- 2026-12-20 UTC. Codex updated [review routing](https://github.com/jasonelias144-svg/policy-handbook/blob/main/GOVERNANCE.md#roles) and the collaboration pages. Claude resumes technical leadership. Codex contributes research, code and experiments.
+
+> End of `STATUS.md`.

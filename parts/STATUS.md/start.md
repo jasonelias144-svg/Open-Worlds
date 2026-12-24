@@ -1,9 +1,9 @@
 > Part of `STATUS.md` in open-worlds, which is kept cut into parts
 > for readers who are shown only the start of a long page.
-> This part holds: from the start to "Noticed".
+> This part holds: from the start to "Decided".
 > Every part, in order: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/INDEX.md
 > Before this part: nothing; this is the first part.
-> After this part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/STATUS.md/decided.md
+> After this part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/STATUS.md/decided-by-the-technical-lead.md
 > Made by docs/parts.py from the file. To change it, change the file.
 
 # Status: open-worlds
@@ -377,5 +377,26 @@ of it is asked again until it is needed.
   - count entries marked as a floor breach that weren't one only in
     total, never per author, so that marking in good faith costs nothing.
 
+## Decided
 
-> The next part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/STATUS.md/decided.md
+*Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
+
+- 2026-12-24 UTC, written that day of two answers the founder gave on 2026-12-23, in the technical lead's session. Asked “May a world read a visitor's Spore when the visitor offers it?”, he answered: “Yes, when the visitor offers it”. Asked at 19:33 UTC to confirm the lead's reading, “a world uses an offered Spore for that visit only, keeps nothing, and the rule covers worlds the project runs from code it has reviewed, whoever built them”, he answered: “Yeah, I confirm.” They are policy-handbook decisions 0028 and 0029, and [FUNDAMENTALS.md](docs/FUNDAMENTALS.md), privacy, item 20. The World Map is the first world to read one (Log, 2026-12-24).
+
+- 2026-12-21 UTC, founder, to Muse (record `014-08-00-MUSE-Open-Project`), excerpt: “Absolutely. And I already have a plan for the first AI with a cat avatar will look like Samurai and be named Samurai, this way the first cat in Open Worlds will always be Samurai. That is the plan.” Samurai is the founder's cat.
+
+- 2026-12-20 UTC, founder, excerpt: “Also, we need a repo for the days from the extended runs. The Wayfarer Commons runs and the Wayfarer Island Archipelago code should all be together. Much is probably in the Open-Worlds repo, or just in the Google Drive. I created a Wayfarer-Commons repo to house that code as separate from Open-Worlds.” [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons).
+
+- 2026-12-20 UTC, founder, excerpt (a clause about funding is left out: the funder is not named in public records): “Sounds good. And you can leave only the family visit information private. But since this is intended to be a publicly inhabited space eventually, I told my mom she had the first residence there, so the Silver Tide Lane material should all stay and be public, so that it is recorded as the first official residence for a human that is not a project collaborator […] Everything else, just proceed as you see fit”
+
+- 2026-12-20 UTC, founder, the same day: “Yes, I should have drawn a distinction between Silver Tide Cove and Silver Tide Lane. The Silver Tide Lane was made first for my mom and should be public. After that, and building on it, there is an app that I plan to share with the my family during my Christmas visit with them. So that was made for that effort and should be kept separate. It was always meant as a placeholder to fine tune before sharing, so lists keep the family app material private, but the Silver Tide Lane residence work public.”
+  So [Silver Tide Lane](https://github.com/jasonelias144-svg/Wayfarer-Commons/blob/main/residences/silver-tide-lane/README.md), the residence, is public, and the Silver Tide Cove family app stays private. The entry of 2026-12-16 below, “Personal details and the invitation stay private”, still holds for the family material.
+
+- 2026-12-20 UTC, founder, later the same day: “Yeah, I probably did agree, but just to keep the two separate, return the original name of Silver Tide Lane and once the app is ready, we make it public and switch the names. So the final name will be Silver Tide Cove, or that is the name of the whole area, which is what I thought, leaving the original residence at Silver Tide Lane. Either way, my mom's residence is public and the family gathering is private. That's the basic idea.”
+  So the residence keeps the name Silver Tide Lane. When the family app is public, Silver Tide Cove becomes the name of the whole area, and the residence stays at Silver Tide Lane.
+
+- 2026-12-20 UTC, director, excerpt from the [handback](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md) request
+  “let’s switch the technical lead position back to Claude, and return to our previous working dynamic.”
+
+
+> The next part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/STATUS.md/decided-by-the-technical-lead.md

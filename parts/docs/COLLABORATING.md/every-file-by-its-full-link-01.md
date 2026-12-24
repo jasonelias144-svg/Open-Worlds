@@ -129,17 +129,18 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/experiments
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/experiments/corridor.py
 ```
 
-**The web pages**, the multiversal map and Plant Watch (5):
+**The web pages**, the multiversal map and Plant Watch (6):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/README.md
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/lib/checks.js
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/lib/spore.js
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/lib/wasi.js
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/map/index.html
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/plant/index.html
 ```
 
-**Tests in Python**, with the two checks for the web pages (49):
+**Tests in Python**, with the web pages' checks in Node (51):
 
 ```text
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/__init__.py
@@ -190,6 +191,8 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_web_pages.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/test_world.py
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/web/checks.test.mjs
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/web/make-spore-vectors.mjs
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/web/spore.test.mjs
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/tests/web/wasi.test.mjs
 ```
 
