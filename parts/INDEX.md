@@ -393,6 +393,13 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/tests
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/tests/test_redact.py/02.txt
 ```
 
+## `tests/web/spore.test.mjs`, in 2 parts
+
+```text
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/tests/web/spore.test.mjs/01.txt
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/tests/web/spore.test.mjs/02.txt
+```
+
 ## `web/map/index.html`, in 2 parts
 
 ```text

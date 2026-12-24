@@ -6,6 +6,10 @@ Before this part: https://raw.githubusercontent.com/jasonelias144-svg/open-world
 After this part: nothing; this is the last part.
 Made by docs/parts.py from the file. To change it, change the file.
 ------------------------------------------------------------------------
+      rows.push(["Template", (typeof t.name === "string" ? t.name : "?") + " (by hash)"]);
+      const set = Object.entries(b.dials || {});
+      rows.push(["Dials set", set.length ? set.map(([k, v]) => words(k) + " " + v + " (template " + t.parameters[k].value + ")").join("; ") : "none: the template's own"]);
+    }
     if (w.headOk) {
       const log = w.pub.log, last = Array.isArray(log) && log[log.length - 1];
       const done = w.logOk && last && last.kind === "finished";

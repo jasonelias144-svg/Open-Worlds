@@ -90,10 +90,11 @@ The plan is in [../docs/FRACTALS.md](../docs/FRACTALS.md).
   against `vectors/spore-v1.json`: 45 cases, 30 read and 15 refused,
   each as Living Society's own decoder read or refused it. Some its
   encoder wrote; the rest are written by hand to reach every clamp,
-  default and the length limit. The reader runs in a sandbox where 32
-  named ways to keep or send (storage, `fetch`, `window`, timers and
-  others) are traps; the test also runs the map's own Spore code, in
-  strict mode as on the page, on a strict stand-in page.
+  default and the length limit. The reader runs in a sandbox where 34
+  named ways to keep or send (storage, `fetch`, `window`, `navigation`,
+  timers and others) are traps and any other name it looks up beyond the
+  built-ins is recorded; the test also runs the map's own Spore code the
+  same way, in strict mode as on the page, on a strict stand-in page.
 - **[`lib/wasi.js`](lib/wasi.js), the WASI shim:** runs a WebAssembly
   command, such as the plant world's, giving it the five calls it uses
   (standard input and output, an empty environment, exit) and nothing

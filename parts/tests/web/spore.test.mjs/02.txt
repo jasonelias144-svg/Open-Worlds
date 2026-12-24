@@ -1,0 +1,85 @@
+Part of `tests/web/spore.test.mjs` in open-worlds, which is kept cut into parts
+for readers who are shown only the start of a long page.
+This part holds: piece 2.
+Every part, in order: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/INDEX.md
+Before this part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/tests/web/spore.test.mjs/01.txt
+After this part: nothing; this is the last part.
+Made by docs/parts.py from the file. To change it, change the file.
+------------------------------------------------------------------------
+// How often the rest of the page's script says house and pick, as written.
+const HOUSE_USES = 8, PICK_USES = 8;
+test("nothing else on the page names the Spore's field or the reader, or listens to the field", () => {
+  // Outside the cut block, the field's id appears only in its label and the
+  // field itself, and the reader and the other controls not at all.
+  assert.equal(rest.split("spore-code").length - 1, 2);
+  for (const id of ["OpenWorldsSpore", "spore-use", "spore-forget", "spore-status"]) {
+    const n = rest.split(id).length - 1;
+    assert.ok(id === "OpenWorldsSpore" ? n === 0 : n === 1, id + " appears " + n + " times outside the block");
+  }
+  assert.match(page, /<script src="\.\.\/lib\/spore\.js"><\/script>/);
+  const field = page.match(/<textarea[^>]*id="spore-code"[^>]*>/);
+  for (const attr of ['autocomplete="off"', 'spellcheck="false"', 'autocorrect="off"']) assert.ok(field[0].includes(attr), attr);
+  assert.doesNotMatch(field[0], /maxlength/, "a cut paste would read differently from Living Society");
+  // Never from the address, never Living Society's own storage, and no way
+  // of keeping or sending anywhere on the page. (The page's fetch reads the
+  // garden's vectors; it is outside the block, which can't reach it.)
+  for (const k of ["open_project_living_society", "localStorage", "sessionStorage", "indexedDB",
+    "document.cookie", "sendBeacon", "WebSocket", "postMessage", "caches", "history.", "new Image",
+    "window.name", "searchParams", "location.hash", "location.search", "navigation", "performance",
+    "setTimeout", "setInterval", "requestAnimationFrame", "requestIdleCallback", "queueMicrotask"]) {
+    assert.ok(!page.includes(k), "the map page uses " + k);
+  }
+  assert.doesNotMatch(page, /\.name\s*=(?!=)/);
+  // Nor the plain ways round the names: no other field, no id built from
+  // these parts, no other way listed here to find the field, and no
+  // listening for what is typed. These are spellings in the text; a name
+  // the rest of the page's script computes as it runs is left to review.
+  assert.equal(rest.split("<textarea").length - 1, 1, "one field, the Spore's own");
+  for (const k of ['"spore-"', "'spore-'", "#spore", "getElementsBy", ".forms", "activeElement",
+    "querySelector(\"textarea", "elements[", "oninput", "onchange", "onpaste", "onkey"]) {
+    assert.ok(!rest.includes(k), "outside the block, the page uses " + k);
+  }
+  // The page's script outside the block, its comments set aside: no
+  // "spore" in any letter case, no textarea, none of the listed ways of
+  // finding or walking to an element, every $() and getElementById() an id
+  // written out, and no property looked up by a name built with +.
+  const script = rest.slice(rest.lastIndexOf("<script>"));
+  const uncommented = script.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:"'\\])\/\/[^\n]*/g, "$1");
+  assert.ok(!/spore/i.test(uncommented), "the script outside the block names the Spore");
+  for (const k of ["textarea", "querySelector", "closest(", "children", "childNodes", "firstChild", "firstElementChild",
+    "lastChild", "lastElementChild", "nextSibling", "nextElementSibling", "previousSibling", "previousElementSibling",
+    "parentNode", "parentElement", "ownerDocument", "getRootNode", "document.all", "createTreeWalker",
+    "createNodeIterator", "elementFromPoint", "elementsFromPoint", "getElementsBy"]) {
+    assert.ok(!uncommented.includes(k), "the script outside the block uses " + k);
+  }
+  assert.deepEqual([...uncommented.matchAll(/\$\(([^)]*)\)/g)].map(m => m[1]).filter(a => !/^"[a-z-]+"$/.test(a) && a !== "id"), [], "every $() names an id");
+  assert.deepEqual([...uncommented.matchAll(/getElementById\(([^)]*)\)/g)].map(m => m[1]), ["id", '"garden"'], "getElementById only in $ and for the garden");
+  assert.match(uncommented, /\n {2}const \$ = Object\.freeze\(id => document\.getElementById\(id\)\);\n/, "$ is frozen");
+  // (A lookup is a bracket after a name, ) or ]; a list made with + is fine,
+  // as after return.)
+  const built = [...codeOnly(uncommented).matchAll(/([\w$]+|[)\]])\s*\[[^\]]*\+[^\]]*\]/g)]
+    .filter(m => !/^(?:return|typeof|case|in|of|void|delete|new|throw|else|do|yield|await)$/.test(m[1]));
+  assert.deepEqual(built.map(m => m[0]), [], "no property looked up by a name built with +");
+  // Every listener outside the block is one of the map's own three, on a
+  // house or the picker: none on the window, the document or the field, and
+  // none that could hear what is typed or pasted. The names are pinned to
+  // what they are: each house a <g> in the garden, each picker a button.
+  const listeners = [...rest.matchAll(/([\w$]+)\.addEventListener\(\s*"(\w+)"/g)].map(m => m[1] + " " + m[2]).sort();
+  assert.deepEqual(listeners, ["house click", "house keydown", "pick click"]);
+  assert.equal(rest.split("addEventListener").length - 1, listeners.length, "no listener added any other way");
+  assert.deepEqual([...uncommented.matchAll(/\b(house|pick)\s*=(?![=>])\s*([^;\n]{0,24})/g)].map(m => m[1] + " = " + m[2]),
+    ['house = svg("g", { class: "house', "pick = () => select(i, true)", 'pick = el("button", { class: "p'],
+    "house is a <g> made by svg(), pick a handler or a button made by el(), and nothing else");
+  // Every use of the two names, so neither can be declared again another way.
+  assert.equal(uncommented.match(/\bhouse\b/g).length, HOUSE_USES, "house is used where it was");
+  assert.equal(uncommented.match(/\bpick\b/g).length, PICK_USES, "pick is used where it was");
+  assert.doesNotMatch(rest, /\.on[a-z]+\s*=(?!=)/, "no on… handlers");
+  assert.doesNotMatch(script, /["'`]on[a-z]+["'`]|\bon[a-z]+\s*:/, "no on… handler set as an attribute");
+  // The page's one fetch reads the vectors it names, inside fetchJson.
+  assert.equal(rest.split("fetch(").length - 1, 1, "one fetch");
+  assert.match(rest, /async function fetchJson\(path\) \{\n\s*const r = await fetch\(path, \{ credentials: "omit", referrerPolicy: "no-referrer" \}\);/);
+  assert.ok([...rest.matchAll(/fetchJson\(([^)]*)\)/g)].map(m => m[1]).filter(a => a !== "path").every(a => /^SOURCES\.(log|head|hosted)$/.test(a)), "fetchJson reads only SOURCES");
+});
+
+------------------------------------------------------------------------
+End of `tests/web/spore.test.mjs`.

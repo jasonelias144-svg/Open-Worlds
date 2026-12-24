@@ -201,7 +201,7 @@ body[data-density="concise"] #ur dl, body[data-density="concise"] #cards dl { di
   const LAYOUT = { rules: ["ur-world/0.4", "ur-world/0.5"], radius: 8, spring: [2, 3] };
   const isqrt = n => Math.floor(Math.sqrt(n));
 
-  const $ = id => document.getElementById(id);
+  const $ = Object.freeze(id => document.getElementById(id));
   function el(tag, attrs, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
@@ -219,13 +219,14 @@ body[data-density="concise"] #ur dl, body[data-density="concise"] #cards dl { di
   // ---- A Spore the visitor offers (decisions 0028 and 0029): read from
   // the field only when they press "Use it", used only for how much the
   // cards show, held only in this variable, and forgotten when they say so
-  // or leave the page. It is never put in the address, stored or sent.
+  // or leave the page. It is never put in the address, stored or sent. Its
+  // functions and words are frozen, so nothing can be hung on them.
   let visit = null;
-  const READS = {
+  const READS = Object.freeze({
     concise: "you read concisely, so each card shows its name and what it is, without its facts",
     balanced: "you read at a middle pace, so the cards are shown as they are for everyone",
     deep: "you read in depth, so each card also opens what this page checked",
-  };
+  });
   function applyVisit() {
     const density = visit ? visit.density : null;
     if (density) document.body.dataset.density = density; else delete document.body.dataset.density;
@@ -236,7 +237,10 @@ body[data-density="concise"] #ur dl, body[data-density="concise"] #cards dl { di
   }
   function sporeStatus(msg, bad) { const n = $("spore-status"); n.textContent = msg; n.className = "status" + (bad ? " bad" : ""); }
   function forgetSpore() { visit = null; $("spore-code").value = ""; applyVisit(); }
-  $("spore-use").addEventListener("click", () => {
+  Object.freeze(applyVisit);
+  Object.freeze(sporeStatus);
+  Object.freeze(forgetSpore);
+  $("spore-use").addEventListener("click", Object.freeze(() => {
     let read = null;
     try { read = OpenWorldsSpore.meet(OpenWorldsSpore.decode($("spore-code").value)); } catch (_e) { read = null; }
     if (!read) {
@@ -251,11 +255,11 @@ body[data-density="concise"] #ur dl, body[data-density="concise"] #cards dl { di
     $("spore-code").value = "";
     applyVisit();
     sporeStatus("Read for this visit: " + READS[read.density] + ". Nothing else in your Spore is used, and nothing is kept.", false);
-  });
-  $("spore-forget").addEventListener("click", () => { forgetSpore(); sporeStatus("Forgotten. The map is shown as it is for everyone.", false); });
+  }));
+  $("spore-forget").addEventListener("click", Object.freeze(() => { forgetSpore(); sporeStatus("Forgotten. The map is shown as it is for everyone.", false); }));
   // Leaving the page forgets it, so a page brought back from the browser's
   // back-and-forward cache starts as it does for everyone.
-  window.addEventListener("pagehide", () => { forgetSpore(); sporeStatus("", false); });
+  window.addEventListener("pagehide", Object.freeze(() => { forgetSpore(); sporeStatus("", false); }));
 
   function notice(msg, bad) { const n = $("notice"); n.hidden = !msg; n.textContent = msg || ""; n.className = "notice" + (bad ? " bad" : ""); }
   const short = key => typeof key === "string" ? key.slice(0, 18) + "…" + key.slice(-6) : "?";

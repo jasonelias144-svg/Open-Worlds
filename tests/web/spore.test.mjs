@@ -7,22 +7,26 @@
 //      Society's own decodeSpore did, read or refused (some of the cases
 //      its encoder wrote, the rest were written by hand;
 //      tests/web/make-spore-vectors.mjs);
-//   2. the reader, run in a sandbox where the 30 names listed in KEEPERS and
-//      the page's two (window, document) are traps, touches none of them,
-//      leaves no new name or property behind on the sandbox, the built-ins
-//      listed in BUILTINS or the one function handed in, hands out only
-//      frozen functions and results, and declares at the top of its closure
-//      only its six names, one to a statement;
+//   2. the reader, run in a sandbox where the 32 names listed in KEEPERS and
+//      the page's two (window, document) are traps, and where every name it
+//      looks up beyond the built-ins and atob is recorded, touches none of
+//      them, leaves no new name or property behind on the sandbox, the
+//      built-ins listed in BUILTINS or the one function handed in, hands out
+//      only frozen functions and plain, frozen results, and declares at the
+//      top of its closure only its six names, one to a statement;
 //   3. the map's own Spore code, cut from the page and run in strict mode in
-//      a sandbox with a strict stand-in page, does what the page says (use,
-//      forget, leave), touches no trap and no property it has no business
-//      with, adds no listener of its own, leaves nothing on the stand-in page
-//      or its own names, declares at its top only its five names, and uses
-//      none of the rest of the page's names but $; outside it, the page's
-//      script doesn't name the Spore, the field or the reader, and listens
-//      only on its houses and pickers. What is checked is listed in each
-//      test; a way of keeping something that none of them looks for (inside
-//      a closure made in an expression, say) is left to review.
+//      the same kind of sandbox with a strict stand-in page, its handlers
+//      called as a browser calls them, does what the page says (use, forget,
+//      leave), touches no trap and no property it has no business with,
+//      looks up no name but the built-ins and what it is handed, adds no
+//      listener of its own, leaves nothing on the stand-in page, freezes its
+//      own words, functions and listeners, and declares at its top only its
+//      five names; outside it, the page's script doesn't spell the Spore, the
+//      field or the reader in any of the ways listed, and listens only on its
+//      houses and pickers. What is checked is listed in each test. A name the
+//      rest of the page computes as it runs, or a way of keeping something
+//      that none of these looks for (inside a closure made in an expression,
+//      say), is left to review.
 // Run with `node --test tests/web/`.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -35,22 +39,47 @@ const source = read("web/lib/spore.js");
 const vectors = JSON.parse(read("vectors/spore-v1.json"));
 const page = read("web/map/index.html");
 
-// The code of a script with its comments and strings taken out (strings
-// left as ""), so that brackets and commas can be counted.
-function codeOnly(src) {
+// The code of a script with its comments, strings and regular expressions
+// taken out (strings left as "", a regular expression as /r/), so that
+// brackets and commas can be counted. A regular expression is told from a
+// division by what comes before it. It also says which kinds of literal it
+// met, so that a test can refuse code it can't read reliably.
+function scan(src) {
   let out = "", i = 0;
+  const met = { template: false, regex: false };
   while (i < src.length) {
     const c = src[i], d = src[i + 1];
     if (c === "/" && d === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
     if (c === "/" && d === "*") { const j = src.indexOf("*/", i + 2); i = j < 0 ? src.length : j + 2; out += " "; continue; }
     if (c === '"' || c === "'" || c === "`") {
+      if (c === "`") met.template = true;
       let j = i + 1;
       while (j < src.length && src[j] !== c) j += src[j] === "\\" ? 2 : 1;
       out += '""'; i = j + 1; continue;
     }
+    if (c === "/" && /(^|[(,=:[!&|?{};+\-*%<>~^]|\b(?:return|typeof|case|do|else|in|of|new|delete|void|throw))\s*$/.test(out)) {
+      met.regex = true;
+      let j = i + 1, inClass = false;
+      while (j < src.length && (inClass || src[j] !== "/") && src[j] !== "\n") {
+        if (src[j] === "\\") j++;
+        else if (src[j] === "[") inClass = true;
+        else if (src[j] === "]") inClass = false;
+        j++;
+      }
+      j++;
+      while (/[a-z]/.test(src[j] || "")) j++;
+      out += "/r/"; i = j; continue;
+    }
     out += c; i++;
   }
-  return out;
+  return { code: out, met };
+}
+const codeOnly = src => scan(src).code;
+// Code the declaration check reads must hold no template or regular
+// expression, which it would have to trust a simple scanner with.
+function plainCode(src, what) {
+  const { met } = scan(src);
+  assert.ok(!met.template && !met.regex, what + " holds a template literal or a regular expression, which the declaration check can't read");
 }
 // The declarations at the top level of some code: each const, let, var,
 // function or class at bracket depth 0, with its name, and whether it
@@ -67,8 +96,9 @@ function topDeclarations(code) {
     if (!m) continue;
     const d = { kw: m[1], name: m[2] || null, several: false };
     if (m[1] === "const" || m[1] === "let" || m[1] === "var") {
-      // To the end of the statement: a ; or a line end at depth 0 after
-      // the value has begun.
+      // To the end of the statement: a ; at depth 0 (every declaration in
+      // these files ends with one; one that doesn't runs on into the next
+      // and is caught as several names).
       let k = i + m[0].length, dd = 0;
       for (; k < code.length; k++) {
         const ch = code[k];
@@ -76,7 +106,6 @@ function topDeclarations(code) {
         else if (")]}".includes(ch)) dd--;
         else if (dd === 0 && ch === ",") d.several = true;
         else if (dd === 0 && ch === ";") break;
-        else if (dd === 0 && ch === "\n" && !/[=,(\[{+\-*/?:&|.]\s*$/.test(code.slice(i, k))) break;
       }
       i = k;
     }
@@ -92,6 +121,8 @@ function closureBody(code) {
   return code.slice(at, i - 1);
 }
 function declaresOnly(code, names, what) {
+  // var reaches out of blocks to the closure's level, so none is allowed.
+  assert.doesNotMatch(code, /(?<![\w$.])var(?![\w$])/, what + " uses var");
   const decls = topDeclarations(code);
   assert.deepEqual(decls.map(d => d.name).sort(), names.slice().sort(), what + " declares only its own names");
   for (const d of decls) assert.ok(!d.several && d.name, what + ": " + (d.name || d.kw) + " declares one name, without destructuring");
@@ -104,7 +135,7 @@ const KEEPERS = ["localStorage", "sessionStorage", "indexedDB", "caches", "cooki
   "fetch", "XMLHttpRequest", "WebSocket", "EventSource", "navigator", "Image", "Worker",
   "SharedWorker", "BroadcastChannel", "postMessage", "location", "history", "opener",
   "parent", "top", "self", "frames", "name", "setTimeout", "setInterval",
-  "requestAnimationFrame", "queueMicrotask", "console", "alert", "open"];
+  "requestAnimationFrame", "queueMicrotask", "console", "alert", "open", "navigation", "performance"];
 
 // Each sandbox has its own built-ins (Math, JSON, Object, String and the
 // rest); only atob is handed in from outside, as a frozen wrapper.
@@ -112,9 +143,18 @@ const BUILTINS = "[globalThis, Math, JSON, Reflect, Object, Object.prototype, Ar
   "Number, Number.prototype, Function, Function.prototype, Error, Error.prototype, TypeError, TypeError.prototype, " +
   "RegExp, RegExp.prototype, Symbol, Symbol.prototype, Boolean.prototype, Map.prototype, Set.prototype, WeakMap.prototype, " +
   "Promise, Promise.prototype, Date, Date.prototype, atob]";
+// The JavaScript built-ins any sandbox has.
+const BUILTIN_NAMES = vm.runInContext("Object.getOwnPropertyNames(globalThis)", vm.createContext({}));
 function sandbox(extra) {
   const touched = [];
   const box = { atob: Object.freeze(text => atob(text)), ...extra };
+  // Code run through enclose() looks up every name it doesn't declare
+  // itself through this scope first, which records any name outside the
+  // built-ins and what the sandbox hands in (a typeof check included), and
+  // then lets the lookup go on as it would.
+  const unknown = [];
+  const allowed = new Set([...BUILTIN_NAMES, ...Object.keys(box)]);
+  box.__scope = new Proxy({}, { has(_t, k) { if (typeof k === "string" && !allowed.has(k)) unknown.push(k); return false; } });
   for (const name of KEEPERS) {
     Object.defineProperty(box, name, {
       get() { touched.push(name); return undefined; },
@@ -125,8 +165,11 @@ function sandbox(extra) {
   // Its own names, and those of the built-ins a script could hang things
   // on, symbols and hidden properties included.
   const names = () => JSON.stringify(vm.runInContext(BUILTINS, context).map(o => Reflect.ownKeys(o).map(String).sort()));
-  return { context, touched, names };
+  return { context, touched, names, unknown };
 }
+// Runs body, strict, inside the recording scope, and returns what result
+// names.
+const enclose = (body, result) => "(function () { with (__scope) { return (function () {\n" + body + "\n;return " + result + ";\n})(); } })()";
 // An error thrown in a sandbox is that sandbox's Error, not this file's;
 // anything else thrown (null, a plain object) is not a refusal.
 const refused = e => Object.prototype.toString.call(e) === "[object Error]";
@@ -138,12 +181,13 @@ function reader() {
   for (const name of PAGE) {
     Object.defineProperty(s.context, name, { get() { s.touched.push(name); return undefined; } });
   }
-  const Spore = vm.runInContext(source + "\n;OpenWorldsSpore", s.context);
+  const Spore = vm.runInContext(enclose(source, "OpenWorldsSpore"), s.context);
   return { Spore, ...s };
 }
 
 test("reads every case as Living Society's own decoder did, read or refused", () => {
-  const { Spore } = reader();
+  const { Spore, context, unknown } = reader();
+  const OBJECT = vm.runInContext("Object.prototype", context), ARRAY = vm.runInContext("Array.prototype", context);
   assert.equal(Spore.MAX, 1024);
   assert.equal(vectors.limit, Spore.MAX);
   assert.ok(vectors.valid.length >= 30, "the cases read");
@@ -157,6 +201,8 @@ test("reads every case as Living Society's own decoder did, read or refused", ()
     }
     assert.deepEqual(Reflect.ownKeys(s).map(String).sort(), Object.keys(v.decoded).sort(), v.name + ": fields, and nothing hidden");
     assert.deepEqual(Reflect.ownKeys(s.conductance).map(String), ["0", "1", "2", "3", "4", "5", "6", "7", "8", "length"], v.name + ": conductance");
+    assert.equal(Object.getPrototypeOf(s), OBJECT, v.name + ": a plain object, nothing hidden behind it");
+    assert.equal(Object.getPrototypeOf(s.conductance), ARRAY, v.name + ": a plain list");
     assert.equal(Spore.meet(s).density, v.density, v.name + ": density");
     assert.equal(Spore.meet(s).explore, v.explore, v.name + ": explore");
   }
@@ -165,6 +211,7 @@ test("reads every case as Living Society's own decoder did, read or refused", ()
     assert.throws(() => Spore.decode(v.code), refused, v.name);
   }
   for (const bad of [undefined, null, 0, false, {}, []]) assert.throws(() => Spore.decode(bad), refused);
+  assert.deepEqual(unknown, [], "the reader looks up no name but the built-ins and atob");
 });
 
 test("the vectors check both sides of the length limit with codes that are otherwise valid", () => {
@@ -180,11 +227,12 @@ test("the vectors check both sides of the length limit with codes that are other
 });
 
 test("the reader keeps nothing: no trap touched, nothing left in its sandbox", () => {
-  const { Spore, touched, names } = reader();
+  const { Spore, touched, names, unknown } = reader();
   const before = names();
   for (const v of vectors.valid) Spore.meet(Spore.decode(v.code));
   for (const v of vectors.invalid) { try { Spore.decode(v.code); } catch (_e) { /* refused */ } }
   assert.deepEqual(touched, []);
+  assert.deepEqual(unknown, []);
   assert.deepEqual(names(), before);
   // Nothing remembered between calls, and nothing handed out that can be changed.
   const [a, b] = vectors.valid;
@@ -197,6 +245,7 @@ test("the reader keeps nothing: no trap touched, nothing left in its sandbox", (
   // The top of its closure declares only what it needs, one name to a
   // statement: no list or object to keep things in. And outside the
   // closure, the file declares only OpenWorldsSpore.
+  plainCode(source, "the reader");
   declaresOnly(closureBody(codeOnly(source)), ["MAX", "VERSION", "VOICES", "clamp", "decode", "meet"], "the reader's closure");
   declaresOnly(codeOnly(source).replace(closureBody(codeOnly(source)), ""), ["OpenWorldsSpore"], "the reader's file");
 });
@@ -256,17 +305,25 @@ function fakePage() {
     ["body", "querySelectorAll"]);
   const window = strict("window", { addEventListener(type, fn) { added.push("window " + type); listeners[type] = fn; } }, ["addEventListener"]);
   const $ = id => { if (!(id in els)) asked.push("$(" + id + ")"); return els[id]; };
-  return { els: plain, details: rawDetails, body: rawBody, listeners, asked, added, document, window, $ };
+  // An event as a handler gets it: nothing on it is the handler's business.
+  const event = name => strict(name, {}, []);
+  return { els: plain, details: rawDetails, body: rawBody, listeners, asked, added, document, window, $, event };
 }
+// A button pressed, or the page left, as a browser does it: the handler is
+// called on the (strict) element or window, with a (strict) event.
+const press = (fake, id) => fake.els[id].handlers.click.call(fake.$(id), fake.event("click event"));
+const leave = fake => fake.listeners.pagehide.call(fake.window, fake.event("pagehide event"));
 
 function runBlock() {
   const fake = fakePage();
   const { Spore } = reader();
   const s = sandbox({ document: fake.document, window: fake.window, $: fake.$, OpenWorldsSpore: Spore });
   const before = s.names();
-  // Strict, as on the page, whose script begins "use strict".
-  const api = vm.runInContext('"use strict";\n(function () {\n' + block +
-    "\nreturn { state: () => visit, own: [READS, applyVisit, sporeStatus, forgetSpore] };\n})()", s.context);
+  // Strict, as on the page, whose script begins "use strict", and inside the
+  // recording scope, so any name it looks up from the rest of the page or the
+  // browser (houses, navigation, performance) is recorded.
+  const api = vm.runInContext(enclose('"use strict";\n' + block,
+    "{ state: () => visit, own: [READS, applyVisit, sporeStatus, forgetSpore] }"), s.context);
   const ownKeys = () => JSON.stringify(api.own.map(o => Reflect.ownKeys(o).map(String).sort()));
   const ownBefore = ownKeys();
   // After any step: no trap touched, nothing asked of the stand-in page
@@ -275,9 +332,15 @@ function runBlock() {
   const clean = () => {
     assert.deepEqual(s.touched, []);
     assert.deepEqual(fake.asked, []);
-    assert.deepEqual(fake.added, ["#spore-use click", "#spore-forget click", "window pagehide"]);
+    assert.deepEqual(fake.added.slice().sort(), ["#spore-forget click", "#spore-use click", "window pagehide"]);
+    assert.deepEqual(s.unknown, [], "the block looks up no name but the built-ins and what it is handed");
     assert.deepEqual(s.names(), before);
     assert.equal(ownKeys(), ownBefore);
+    // Frozen, so nothing can be hung on them or put behind them.
+    for (const o of api.own) assert.ok(Object.isFrozen(o), "the block's own words and functions are frozen");
+    for (const fn of [fake.els["spore-use"].handlers.click, fake.els["spore-forget"].handlers.click, fake.listeners.pagehide]) {
+      assert.ok(Object.isFrozen(fn), "its listeners are frozen");
+    }
     const v = api.state();
     if (v !== null) {
       assert.deepEqual(Reflect.ownKeys(v), ["density"]);
@@ -305,12 +368,17 @@ test("the map's Spore code is cut whole from the page, and declares only its own
   assert.ok(blockAt > 0 && blockEnd > blockAt, "both markers are on the page");
   assert.match(block, /let visit = null;/);
   assert.match(block, /addEventListener\("pagehide"/);
+  plainCode(block, "the map's Spore code");
   declaresOnly(codeOnly(block), ["READS", "applyVisit", "forgetSpore", "sporeStatus", "visit"], "the map's Spore code");
+  // The page's script is strict, as the test runs the block.
+  assert.match(page, /<script>\n"use strict";\n\(function \(\) \{/);
   // It uses none of the names the rest of the page's script declares,
   // except $, so it can't leave anything with them (in the sandbox they
   // don't exist, so a test couldn't see it).
   const script = rest.slice(rest.lastIndexOf("<script>"));
-  const pageNames = topDeclarations(closureBody(codeOnly(script))).map(d => d.name).filter(n => n && n !== "$");
+  const top = closureBody(codeOnly(script));
+  const destructured = [...top.matchAll(/(?<![\w$.])(?:const|let)\s*\{([^}]*)\}/g)].flatMap(m => m[1].split(",").map(x => x.split(":").pop().trim()));
+  const pageNames = [...topDeclarations(top).map(d => d.name), ...destructured].filter(n => n && n !== "$");
   assert.ok(pageNames.length > 20, "the page's own names are found");
   const used = new Set([...codeOnly(block).matchAll(/(?<![\w$.])([A-Za-z_$][\w$]*)/g)].map(m => m[1]));
   assert.deepEqual(pageNames.filter(n => used.has(n)), [], "names from the rest of the page");
@@ -326,7 +394,7 @@ test("Use reads the field once, clears it, and changes only how much the cards s
   const { fake, api, clean } = runBlock();
   const { els, body, details } = fake;
   els["spore-code"].value = code("concise reader");
-  els["spore-use"].handlers.click();
+  press(fake, "spore-use");
   assert.equal(body.dataset.density, "concise");
   assert.equal(els["spore-code"].value, "", "the field is cleared once read");
   assert.equal(els["spore-status"].textContent, said("concise"), "the status says what was read, word for word");
@@ -338,13 +406,13 @@ test("Use reads the field once, clears it, and changes only how much the cards s
   // Deep opens the checks; Forget closes only what it opened.
   details[0].open = true; // opened by the visitor
   els["spore-code"].value = code("deep reader");
-  els["spore-use"].handlers.click();
+  press(fake, "spore-use");
   assert.equal(body.dataset.density, "deep");
   assert.equal(els["spore-status"].textContent, said("deep"));
   assert.ok(details.every(d => d.open));
   holdsOnly(fake);
   clean();
-  els["spore-forget"].handlers.click();
+  press(fake, "spore-forget");
   assert.equal(body.dataset.density, undefined);
   assert.equal(api.state(), null);
   assert.deepEqual(details.map(d => d.open), [true, false, false, false]);
@@ -354,7 +422,7 @@ test("Use reads the field once, clears it, and changes only how much the cards s
   // A balanced Spore, as every new Living Society visitor's reads: the page
   // as it is for everyone, said so, with nothing opened.
   els["spore-code"].value = code("baseline");
-  els["spore-use"].handlers.click();
+  press(fake, "spore-use");
   assert.equal(body.dataset.density, "balanced");
   assert.equal(els["spore-code"].value, "");
   assert.equal(els["spore-status"].textContent, said("balanced"));
@@ -367,15 +435,19 @@ test("a code it can't read changes nothing but forgetting, and says what to do",
   const { fake, api, clean } = runBlock();
   const { els, body } = fake;
   els["spore-code"].value = code("deep reader");
-  els["spore-use"].handlers.click();
+  press(fake, "spore-use");
+  let first = true; // the first refusal comes after a Spore in use
   for (const bad of ["not a spore at all", "{\"v\":2,\"g\":[]}", "  ", { toString() { throw new Error("raw engine text"); } }]) {
     els["spore-code"].value = bad;
-    els["spore-use"].handlers.click();
+    press(fake, "spore-use");
     assert.equal(api.state(), null);
     assert.equal(body.dataset.density, undefined);
     assert.equal(els["spore-code"].value, "");
     assert.equal(els["spore-status"].className, "status bad");
-    assert.match(els["spore-status"].textContent, /^That isn't a Spore this map can read, so the map is shown as it is for everyone/);
+    assert.equal(els["spore-status"].textContent, first
+      ? "That isn't a Spore this map can read, so the map is shown as it is for everyone, and the Spore you used before is forgotten too. Copy your Spore from Living Society again and paste it here."
+      : "That isn't a Spore this map can read, so the map is shown as it is for everyone. Copy your Spore from Living Society again and paste it here.", "the refusal word for word");
+    first = false;
     assert.doesNotMatch(els["spore-status"].textContent, /raw engine text|primitive|Unexpected/);
     holdsOnly(fake);
     clean();
@@ -386,10 +458,10 @@ test("leaving the page forgets it", () => {
   const { fake, api, clean } = runBlock();
   const { els, body, listeners } = fake;
   els["spore-code"].value = code("deep reader");
-  els["spore-use"].handlers.click();
+  press(fake, "spore-use");
   els["spore-code"].value = "something typed after";
   assert.equal(typeof listeners.pagehide, "function");
-  listeners.pagehide({ persisted: true });
+  leave(fake);
   assert.equal(api.state(), null);
   assert.equal(body.dataset.density, undefined);
   assert.equal(els["spore-code"].value, "");
@@ -398,6 +470,8 @@ test("leaving the page forgets it", () => {
   clean();
 });
 
+// How often the rest of the page's script says house and pick, as written.
+const HOUSE_USES = 8, PICK_USES = 8;
 test("nothing else on the page names the Spore's field or the reader, or listens to the field", () => {
   // Outside the cut block, the field's id appears only in its label and the
   // field itself, and the reader and the other controls not at all.
@@ -415,26 +489,41 @@ test("nothing else on the page names the Spore's field or the reader, or listens
   // garden's vectors; it is outside the block, which can't reach it.)
   for (const k of ["open_project_living_society", "localStorage", "sessionStorage", "indexedDB",
     "document.cookie", "sendBeacon", "WebSocket", "postMessage", "caches", "history.", "new Image",
-    "window.name", "searchParams", "location.hash", "location.search"]) {
+    "window.name", "searchParams", "location.hash", "location.search", "navigation", "performance",
+    "setTimeout", "setInterval", "requestAnimationFrame", "requestIdleCallback", "queueMicrotask"]) {
     assert.ok(!page.includes(k), "the map page uses " + k);
   }
   assert.doesNotMatch(page, /\.name\s*=(?!=)/);
-  // Nor any way round the names: no other field, no building the id from
-  // parts, no other way to find the field, no listening for what is typed.
+  // Nor the plain ways round the names: no other field, no id built from
+  // these parts, no other way listed here to find the field, and no
+  // listening for what is typed. These are spellings in the text; a name
+  // the rest of the page's script computes as it runs is left to review.
   assert.equal(rest.split("<textarea").length - 1, 1, "one field, the Spore's own");
   for (const k of ['"spore-"', "'spore-'", "#spore", "getElementsBy", ".forms", "activeElement",
     "querySelector(\"textarea", "elements[", "oninput", "onchange", "onpaste", "onkey"]) {
     assert.ok(!rest.includes(k), "outside the block, the page uses " + k);
   }
-  // The page's script outside the block doesn't name the Spore, the field or
-  // the reader in any way: not "spore" in any spelling, no textarea, no
-  // query selector, and every $() names an id written out.
+  // The page's script outside the block, its comments set aside: no
+  // "spore" in any letter case, no textarea, none of the listed ways of
+  // finding or walking to an element, every $() and getElementById() an id
+  // written out, and no property looked up by a name built with +.
   const script = rest.slice(rest.lastIndexOf("<script>"));
-  assert.ok(!/spore/i.test(script), "the script outside the block names the Spore");
-  for (const k of ["textarea", "querySelector", "closest(", "children", "firstChild", "firstElementChild", "nextSibling", "parentNode", "parentElement"]) {
-    assert.ok(!script.includes(k), "the script outside the block uses " + k);
+  const uncommented = script.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:"'\\])\/\/[^\n]*/g, "$1");
+  assert.ok(!/spore/i.test(uncommented), "the script outside the block names the Spore");
+  for (const k of ["textarea", "querySelector", "closest(", "children", "childNodes", "firstChild", "firstElementChild",
+    "lastChild", "lastElementChild", "nextSibling", "nextElementSibling", "previousSibling", "previousElementSibling",
+    "parentNode", "parentElement", "ownerDocument", "getRootNode", "document.all", "createTreeWalker",
+    "createNodeIterator", "elementFromPoint", "elementsFromPoint", "getElementsBy"]) {
+    assert.ok(!uncommented.includes(k), "the script outside the block uses " + k);
   }
-  assert.deepEqual([...script.matchAll(/\$\(([^)]*)\)/g)].map(m => m[1]).filter(a => !/^"[a-z-]+"$/.test(a) && a !== "id"), [], "every $() names an id");
+  assert.deepEqual([...uncommented.matchAll(/\$\(([^)]*)\)/g)].map(m => m[1]).filter(a => !/^"[a-z-]+"$/.test(a) && a !== "id"), [], "every $() names an id");
+  assert.deepEqual([...uncommented.matchAll(/getElementById\(([^)]*)\)/g)].map(m => m[1]), ["id", '"garden"'], "getElementById only in $ and for the garden");
+  assert.match(uncommented, /\n {2}const \$ = Object\.freeze\(id => document\.getElementById\(id\)\);\n/, "$ is frozen");
+  // (A lookup is a bracket after a name, ) or ]; a list made with + is fine,
+  // as after return.)
+  const built = [...codeOnly(uncommented).matchAll(/([\w$]+|[)\]])\s*\[[^\]]*\+[^\]]*\]/g)]
+    .filter(m => !/^(?:return|typeof|case|in|of|void|delete|new|throw|else|do|yield|await)$/.test(m[1]));
+  assert.deepEqual(built.map(m => m[0]), [], "no property looked up by a name built with +");
   // Every listener outside the block is one of the map's own three, on a
   // house or the picker: none on the window, the document or the field, and
   // none that could hear what is typed or pasted. The names are pinned to
@@ -442,9 +531,12 @@ test("nothing else on the page names the Spore's field or the reader, or listens
   const listeners = [...rest.matchAll(/([\w$]+)\.addEventListener\(\s*"(\w+)"/g)].map(m => m[1] + " " + m[2]).sort();
   assert.deepEqual(listeners, ["house click", "house keydown", "pick click"]);
   assert.equal(rest.split("addEventListener").length - 1, listeners.length, "no listener added any other way");
-  assert.deepEqual([...script.matchAll(/\b(house|pick)\s*=(?![=>])\s*([^;\n]{0,24})/g)].map(m => m[1] + " = " + m[2]),
+  assert.deepEqual([...uncommented.matchAll(/\b(house|pick)\s*=(?![=>])\s*([^;\n]{0,24})/g)].map(m => m[1] + " = " + m[2]),
     ['house = svg("g", { class: "house', "pick = () => select(i, true)", 'pick = el("button", { class: "p'],
     "house is a <g> made by svg(), pick a handler or a button made by el(), and nothing else");
+  // Every use of the two names, so neither can be declared again another way.
+  assert.equal(uncommented.match(/\bhouse\b/g).length, HOUSE_USES, "house is used where it was");
+  assert.equal(uncommented.match(/\bpick\b/g).length, PICK_USES, "pick is used where it was");
   assert.doesNotMatch(rest, /\.on[a-z]+\s*=(?!=)/, "no on… handlers");
   assert.doesNotMatch(script, /["'`]on[a-z]+["'`]|\bon[a-z]+\s*:/, "no on… handler set as an attribute");
   // The page's one fetch reads the vectors it names, inside fetchJson.
