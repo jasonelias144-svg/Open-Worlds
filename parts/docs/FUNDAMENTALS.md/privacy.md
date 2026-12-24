@@ -330,7 +330,8 @@ A moderator audition in two synthetic Commons rooms tested what reaches the mode
     encoder, the rest by hand), and touches none of 34 named ways to
     keep or send; and that the map's own Spore code, run on a stand-in
     page, uses, forgets and lets go as the page says, touching none of
-    the 32 of those ways it is given.
+    the 32 of those ways it is given. For both, the variables their
+    functions keep, as V8 lists them, are only their own.
 
 ## Transparency, beside privacy
 

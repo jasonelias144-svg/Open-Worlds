@@ -95,6 +95,9 @@ The plan is in [../docs/FRACTALS.md](../docs/FRACTALS.md).
   timers and others) are traps and any other name it looks up beyond the
   built-ins is recorded; the test also runs the map's own Spore code the
   same way, in strict mode as on the page, on a strict stand-in page.
+  What the functions of each keep is read from V8 itself, through the
+  inspector, and must be only their own names. These checks catch
+  ordinary mistakes; code written to get round them is left to review.
 - **[`lib/wasi.js`](lib/wasi.js), the WASI shim:** runs a WebAssembly
   command, such as the plant world's, giving it the five calls it uses
   (standard input and output, an empty environment, exit) and nothing
