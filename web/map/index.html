@@ -131,8 +131,9 @@ details summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
   border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: inherit; resize: vertical;
 }
 .spore .row { display: flex; flex-wrap: wrap; gap: 8px; }
-.spore button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--panel); color: var(--accent); cursor: pointer; }
-.spore button.use { background: var(--accent); color: var(--panel); }
+/* --ok, not --accent: 5.1:1 on the panel in daylight, 9.3:1 at night. */
+.spore button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--ok); background: var(--panel); color: var(--ok); cursor: pointer; }
+.spore button.use { background: var(--ok); color: var(--panel); }
 .spore button:focus-visible, .spore textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .spore .status { margin: 0; font-size: 0.875rem; }
 .spore .status.bad { color: var(--bad); }
@@ -150,7 +151,7 @@ body[data-density="concise"] #ur dl, body[data-density="concise"] #cards dl { di
     <summary>Bring your Spore (optional)</summary>
     <p class="sub">If you use the project's Living Society layer, you can paste the Spore it gives you, and the map will show as much as you like to read. It is used for this visit only: it isn't stored, sent anywhere or written to any log, and leaving or reloading the page forgets it.</p>
     <label for="spore-code">Your Spore</label>
-    <textarea id="spore-code" rows="2" maxlength="1024" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <textarea id="spore-code" rows="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
     <div class="row">
       <button type="button" class="use" id="spore-use">Use it for this visit</button>
       <button type="button" id="spore-forget">Forget it</button>
@@ -236,9 +237,16 @@ body[data-density="concise"] #ur dl, body[data-density="concise"] #cards dl { di
   function sporeStatus(msg, bad) { const n = $("spore-status"); n.textContent = msg; n.className = "status" + (bad ? " bad" : ""); }
   function forgetSpore() { visit = null; $("spore-code").value = ""; applyVisit(); }
   $("spore-use").addEventListener("click", () => {
-    let read;
-    try { read = OpenWorldsSpore.meet(OpenWorldsSpore.decode($("spore-code").value)); }
-    catch (e) { visit = null; applyVisit(); sporeStatus(String(e && e.message || e) + " Nothing was used.", true); return; }
+    let read = null;
+    try { read = OpenWorldsSpore.meet(OpenWorldsSpore.decode($("spore-code").value)); } catch (_e) { read = null; }
+    if (!read) {
+      const had = visit !== null;
+      forgetSpore();
+      sporeStatus("That isn't a Spore this map can read, so the map is shown as it is for everyone" +
+        (had ? ", and the Spore you used before is forgotten too" : "") +
+        ". Copy your Spore from Living Society again and paste it here.", true);
+      return;
+    }
     visit = { density: read.density };
     $("spore-code").value = "";
     applyVisit();

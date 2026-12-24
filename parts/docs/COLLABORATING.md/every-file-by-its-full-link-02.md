@@ -295,8 +295,8 @@ https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/for
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/formats/sealed-records-v1.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/log-apart.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/plant-world.json
-https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/spore-v1.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/redaction.json
+https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/spore-v1.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/ur-chunks.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/ur-garden-head.json
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/vectors/ur-garden-hosted.json

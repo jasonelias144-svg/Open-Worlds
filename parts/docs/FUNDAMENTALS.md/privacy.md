@@ -312,8 +312,9 @@ A moderator audition in two synthetic Commons rooms tested what reaches the mode
     from code it has reviewed, whoever built them, the founder confirmed
     the same day: "Yeah, I confirm." ([decision 0028](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0028-a-world-reads-an-offered-spore.md),
     [decision 0029](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0029-the-reading-of-0028-confirmed.md)).
-    So a world reads a Spore only when the visitor pastes it in, never
-    the layer's own storage, even where the two share a site; and it
+    So a world reads a Spore only by the visitor's own act, such as
+    pasting the code, or pressing a button that gives it, and never the
+    layer's own storage, even where the two share a site; and it
     keeps nothing: nothing in storage of its own, nothing sent to a
     server, nothing shown to anyone else, nothing in its log. A world
     run by someone else, such as a neighbor joined by federation, can't
@@ -321,10 +322,14 @@ A moderator audition in two synthetic Commons rooms tested what reaches the mode
     reads an offered Spore ([web/map/](../web/map/index.html), with
     [web/lib/spore.js](../web/lib/spore.js)) and uses only how much the
     visitor likes to read, to show each card with fewer facts or with
-    its checks open; leaving or reloading the page forgets it.
-    `tests/web/spore.test.mjs` checks that the reader touches no
-    storage, network or page at all, and reads every Spore exactly as
-    Living Society's own code does.
+    its checks open; leaving or reloading the page forgets it. The
+    visitor's act there is pasting the Spore and pressing "Use it for
+    this visit". `tests/web/spore.test.mjs` checks that the reader reads
+    each of the 41 cases in `vectors/spore-v1.json` as Living Society's
+    own decoder did, read or refused, and touches none of 32 named ways
+    to keep or send; and that the map's own Spore code, run on a
+    stand-in page, uses, forgets and lets go as the page says, touching
+    none of them either.
 
 ## Transparency, beside privacy
 

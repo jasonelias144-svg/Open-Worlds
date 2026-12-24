@@ -72,8 +72,8 @@ The plan is in [../docs/FRACTALS.md](../docs/FRACTALS.md).
     [../docs/FUNDAMENTALS.md](../docs/FUNDAMENTALS.md), privacy, item
     20): the short code the project's Living Society layer gives its
     visitors. The map reads it only when the visitor pastes it and
-    presses "Use it for this visit", and uses only how much they like
-    to read: concise hides each card's facts, deep opens what the page
+    presses "Use it for this visit" (the visitor's own act), and uses
+    only how much they like to read: concise hides each card's facts, deep opens what the page
     checked, balanced leaves the cards as they are. It is held in the
     page's memory only: never in the address, never stored, never
     sent, and leaving the page forgets it. Nothing else a Spore holds
@@ -87,9 +87,12 @@ The plan is in [../docs/FRACTALS.md](../docs/FRACTALS.md).
   Society's `decodeSpore` and its reading-depth rule, field for field,
   as a pure function: it stores nothing, sends nothing and holds no
   state between calls. `tests/web/spore.test.mjs` runs it in Node
-  against `vectors/spore-v1.json`, which Living Society's own code
-  wrote, with every storage, network and page name made a trap that
-  fails the test if touched.
+  against `vectors/spore-v1.json`: 41 cases, among them Spores written
+  by hand to reach every clamp, default and the length limit, each read
+  or refused as Living Society's own decoder did when it wrote them.
+  The reader runs in a sandbox where 32 named ways to keep or send
+  (storage, `fetch`, `window`, timers and others) are traps; the test
+  also runs the map's own Spore code on a stand-in page.
 - **[`lib/wasi.js`](lib/wasi.js), the WASI shim:** runs a WebAssembly
   command, such as the plant world's, giving it the five calls it uses
   (standard input and output, an empty environment, exit) and nothing

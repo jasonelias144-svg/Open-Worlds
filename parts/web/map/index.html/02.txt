@@ -6,6 +6,11 @@ Before this part: https://raw.githubusercontent.com/jasonelias144-svg/open-world
 After this part: nothing; this is the last part.
 Made by docs/parts.py from the file. To change it, change the file.
 ------------------------------------------------------------------------
+    if (w.headOk) {
+      const log = w.pub.log, last = Array.isArray(log) && log[log.length - 1];
+      const done = w.logOk && last && last.kind === "finished";
+      rows.push(["Grown", w.pub.head.length + " entries, to tick " + w.pub.head.tick + (done ? ": finished" : "")]);
+    }
     rows.push(["Tended", w.h.steps + " steps of its time, by the garden" + (w.h.untended ? "; then left untended: " + w.h.untended : "")]);
     facts(dl, rows);
     const list = el("ul", { class: "checks" });

@@ -15,6 +15,26 @@ deference (Decided, 2026-11-13, in the archive), each with its reason and
 what would show it was wrong. Questions of what the project is for stay
 with the founder.
 
+- 2026-12-24 UTC. How the World Map reads a Spore (decisions 0028 and
+  0029), four choices:
+  - **A port, not an import.** `web/lib/spore.js` follows Living
+    Society's decoder field for field instead of loading its file, so
+    the map loads nothing from another repository and its CSP stays
+    `'self'`; `vectors/spore-v1.json`, written by Living Society's own
+    code, keeps the two in step. Wrong if they drift: the vectors then
+    fail, and a new version of the format is the time to look again.
+  - **Reading depth only.** Of all a Spore holds, the map uses only how
+    much the visitor likes to read, the one value a card can honour
+    without guessing at what the rest means for a world. Wrong if
+    visitors find the change too small to notice.
+  - **Paste and press is the offer.** The visitor's act is pasting the
+    code and pressing "Use it for this visit"; nothing is read on its
+    own, from the address or from storage. Wrong if an easier act that
+    is still plainly the visitor's own turns up.
+  - **Unknown versions are refused.** A Spore the map can't read is
+    refused whole, with a message, rather than read in part. Wrong if a
+    later version keeps v1's fields and visitors carry it here.
+
 - 2026-12-20 UTC. Keep `wayfarer/` here unchanged rather than delete
   it, now that Wayfarer Commons is developed in its own repository.
   It holds run records as well as code; public records here are never
@@ -22,6 +42,7 @@ with the founder.
   pages and logs link into it. Every file was copied byte for byte to
   Wayfarer-Commons (its `PROVENANCE.json`). Revisit if the two copies
   are mistaken for each other, or if a change is made to the copy here.
+
 
 ## Log
 

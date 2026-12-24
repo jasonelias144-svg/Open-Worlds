@@ -260,9 +260,11 @@ for being quiet.
 **Built, 2026-12-24:** the map meets a visitor who offers their Living
 Society Spore, for that visit only, showing each card with fewer facts
 or with its checks open, as they like to read; it keeps nothing
-([FUNDAMENTALS.md](FUNDAMENTALS.md), privacy, item 20). What else a
-Spore holds, the parts of the project a visitor opens most, isn't used
-yet: how a map might use it, and still keep nothing, is open.
+([FUNDAMENTALS.md](FUNDAMENTALS.md), privacy, item 20). The rest of what
+a Spore holds isn't used yet: how often the visitor has come, where they
+left the site's slider, a weight for each of the nine voices, and
+whether they lean to going deeper or to the opposite. How a map might
+use any of it, and still keep nothing, is open.
 
 **Send back:** what a card and a lobby are, for three different kinds of
 world; how a map nests; what the brochure says, as text a mind can read;

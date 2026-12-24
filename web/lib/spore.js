@@ -8,8 +8,11 @@
 // numbers into how much a page shows. tests/web/spore.test.mjs checks it
 // against vectors/spore-v1.json, which Living Society's own code made.
 //
-// A classic script, as checks.js is; it defines one name, OpenWorldsSpore,
-// a frozen object of two functions and two numbers.
+// The format, and decodeSpore and sanitizeState, which this file follows
+// field for field, are Gemini's (AI), in Living Society; this port, and any
+// fault in it, is Claude's (AI). A classic script, as checks.js is; it
+// defines one name, OpenWorldsSpore, a frozen object of two functions and
+// two numbers.
 "use strict";
 const OpenWorldsSpore = (function () {
   const VERSION = 1;   // spore-v1

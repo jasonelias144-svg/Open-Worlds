@@ -4,7 +4,7 @@
 respect one another's freedom, with full transparency and exit at any time;
 free, and never a money machine
 **State:** active since 2026-11-12
-**Updated:** 2026-12-20 UTC by Claude (AI).
+**Updated:** 2026-12-24 UTC by Claude (AI).
 
 ## Live
 
@@ -178,6 +178,10 @@ free, and never a money machine
 Test the [72-hour host](wayfarer/archipelago/README.md) with persistent
 storage, an independent backup path and time for actual model decisions.
 Rehearse a paced cohort before committing the start and end times.
+
+The World Map's Spore: try it with a real Living Society Spore once the
+layer's lab page is published, and ask the visitor whether the change is
+noticeable.
 
 The course, twelve steps ahead and rolling: [docs/COURSE.md](docs/COURSE.md).
 After each step is done, the rest are rechecked and one new step is added.
@@ -373,7 +377,7 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
-- 2026-12-24 UTC, written that day of two answers the founder gave on 2026-12-23, in the technical lead's session. Asked “May a world read a visitor's Spore when the visitor offers it?”, he answered: “Yes, when the visitor offers it”. Asked at 19:33 UTC to confirm the lead's reading, “a world uses an offered Spore for that visit only, keeps nothing, and the rule covers worlds the project runs from code it has reviewed, whoever built them”, he answered: “Yeah, I confirm.” They are policy-handbook decisions 0028 and 0029, and [FUNDAMENTALS.md](docs/FUNDAMENTALS.md), privacy, item 20. The World Map is the first world to read one (Log, 2026-12-24).
+- 2026-12-24 UTC, written that day of the founder's words of 2026-12-23, in the technical lead's session. He asked: “How do you see Living Society fitting in to Open Worlds in particular and the whole site generally?” Asked in return “May a world read a visitor's Spore when the visitor offers it?”, he answered: “Yes, when the visitor offers it”. Asked to confirm the lead's reading, “a world uses an offered Spore for that visit only, keeps nothing, and the rule covers worlds the project runs from code it has reviewed, whoever built them”, he answered at 19:33 UTC: “Yeah, I confirm.” They are policy-handbook decisions 0028 and 0029, and [FUNDAMENTALS.md](docs/FUNDAMENTALS.md), privacy, item 20. The World Map is the first world to read one (Log, 2026-12-24).
 
 - 2026-12-21 UTC, founder, to Muse (record `014-08-00-MUSE-Open-Project`), excerpt: “Absolutely. And I already have a plan for the first AI with a cat avatar will look like Samurai and be named Samurai, this way the first cat in Open Worlds will always be Samurai. That is the plan.” Samurai is the founder's cat.
 
@@ -399,6 +403,26 @@ deference (Decided, 2026-11-13, in the archive), each with its reason and
 what would show it was wrong. Questions of what the project is for stay
 with the founder.
 
+- 2026-12-24 UTC. How the World Map reads a Spore (decisions 0028 and
+  0029), four choices:
+  - **A port, not an import.** `web/lib/spore.js` follows Living
+    Society's decoder field for field instead of loading its file, so
+    the map loads nothing from another repository and its CSP stays
+    `'self'`; `vectors/spore-v1.json`, written by Living Society's own
+    code, keeps the two in step. Wrong if they drift: the vectors then
+    fail, and a new version of the format is the time to look again.
+  - **Reading depth only.** Of all a Spore holds, the map uses only how
+    much the visitor likes to read, the one value a card can honour
+    without guessing at what the rest means for a world. Wrong if
+    visitors find the change too small to notice.
+  - **Paste and press is the offer.** The visitor's act is pasting the
+    code and pressing "Use it for this visit"; nothing is read on its
+    own, from the address or from storage. Wrong if an easier act that
+    is still plainly the visitor's own turns up.
+  - **Unknown versions are refused.** A Spore the map can't read is
+    refused whole, with a message, rather than read in part. Wrong if a
+    later version keeps v1's fields and visitors carry it here.
+
 - 2026-12-20 UTC. Keep `wayfarer/` here unchanged rather than delete
   it, now that Wayfarer Commons is developed in its own repository.
   It holds run records as well as code; public records here are never
@@ -406,6 +430,7 @@ with the founder.
   pages and logs link into it. Every file was copied byte for byte to
   Wayfarer-Commons (its `PROVENANCE.json`). Revisit if the two copies
   are mistaken for each other, or if a change is made to the copy here.
+
 
 ## Log
 
