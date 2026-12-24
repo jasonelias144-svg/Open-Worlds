@@ -62,16 +62,25 @@ const hand = [
   ["fractions", { v: 1, s: 3.7, a: 49.5, u: 12.34, e: 33.333, gs: 57.99, nt: 54.6, np: 35.5, g: [10.4,10.5,10.6,25.25,98.9,99.1,0.1,9.99,50.5] }],
   ["half-way slider, rounded up", { ...base1, a: 50.5 }],
   ["strings, numeric strings and other values", { v: 1, s: "7", a: "x", u: null, e: "55", gs: [], nt: {}, np: true, g: [null, "x", "42", "", [], {}, true, false, "  12 "] }],
-  ["numbers too large to hold", { v: 1, s: 1e400, a: -1e400, u: 1e400, e: -1e400, gs: 1e400, nt: 1e400, np: -1e400, g: [1e400,-1e400,1e400,-1e400,1e400,-1e400,1e400,-1e400,1e400] }],
+  ["nulls where numbers go", { v: 1, s: null, a: null, u: null, e: null, gs: null, nt: null, np: null, g: [null,null,null,null,null,null,null,null,null] }],
   ["slow measure just at the deep boundary", { ...base1, gs: 58 }],
   ["fast measure just at the concise boundary", { ...base1, e: 68, gs: 57 }],
   ["phasic equal to tonic", { ...base1, nt: 50, np: 50 }],
   ["an unknown field beside the known ones", { ...base1, extra: "kept out" }],
 ];
 const cases = hand.map(([name, obj]) => [name, JSON.stringify(obj)]);
+// Written as text, since JSON.stringify would write 1e400 as null and -0 as 0.
+// (A visit count of 1e400 decodes to Infinity, which JSON can't hold, so that
+// one branch is left to a differential test rather than these vectors.)
+cases.push(["numbers too large to hold, written as text",
+  '{"v":1,"s":2,"a":1e400,"u":"x","e":1e400,"gs":-1e400,"nt":55,"np":35,"g":[1e400,-1e400,25,25,25,25,25,25,25]}']);
+cases.push(["negative zero and a slider just below zero, written as text",
+  '{"v":1,"s":2,"a":-0.4,"u":-0,"e":30,"gs":25,"nt":55,"np":35,"g":[-0,25,25,25,25,25,25,25,25]}']);
+cases.push(["a very large visit count", JSON.stringify({ ...base1, s: 1e15 })]);
 cases.push(["JSON with spaces and a newline around it", "\n  " + JSON.stringify(base1) + "  \n"]);
 cases.push(["base64 without its padding", valid[1].code.replace(/=+$/, "")]);
 cases.push(["base64 with a space inside it", valid[1].code.slice(0, 20) + " " + valid[1].code.slice(20)]);
+cases.push(["base64 with a stray character inside it", valid[1].code.slice(0, 20) + "!" + valid[1].code.slice(20)]);
 { // The length limit, on both sides, with codes that are otherwise valid.
   const padded = JSON.stringify({ ...base1, pad: "" });
   const exact = padded.replace('"pad":""', '"pad":"' + "p".repeat(1024 - padded.length) + '"');
@@ -93,6 +102,6 @@ for (const [name, code] of cases) {
   else rejected.push({ name, code, rejected: true });
 }
 console.log(JSON.stringify({
-  about: "spore-v1 vectors made by Living Society's own code (src/spore-store.js encodeSpore and decodeSpore, src/organisms.js defaultDirectivesFor), so that Open Worlds' reader (web/lib/spore.js) reads a Spore exactly as Living Society writes it. Written by tests/web/make-spore-vectors.mjs.",
+  about: "spore-v1 cases, each read or refused by Living Society's own decoder (src/spore-store.js decodeSpore; the density and explore from src/organisms.js defaultDirectivesFor): some written by its encoder (encodeSpore), the rest by hand to reach what the encoder never writes. Open Worlds' reader (web/lib/spore.js) must read each as Living Society did. Written by tests/web/make-spore-vectors.mjs.",
   source: { repository: "jasonelias144-svg/Living-Society", commit: COMMIT, files: { "src/spore-store.js": sha("src/spore-store.js"), "src/organisms.js": sha("src/organisms.js") } },
   limit: 1024, valid, invalid: rejected }, null, 1));

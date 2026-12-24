@@ -57,8 +57,9 @@ page forgets it. That is the founder's decision of 2026-12-23
 (policy-handbook decisions 0028 and 0029, and FUNDAMENTALS.md, privacy,
 item 20). The reader is web/lib/spore.js:
 https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/web/lib/spore.js
-Its tests read vectors/spore-v1.json, which your own encodeSpore and
-decodeSpore wrote, at Living-Society commit c4bd627. So spore-v1 now has
+Its tests read vectors/spore-v1.json: Spores your own decodeSpore read
+or refused, at Living-Society commit c4bd627, some written by your
+encodeSpore and the rest by hand. So spore-v1 now has
 a second reader: a change to what a v1 code means needs a new version
 number, and the map will refuse a version it doesn't know. The comment
 at the top of src/spore-store.js, "No other app reads spore-v1 yet",

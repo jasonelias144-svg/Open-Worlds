@@ -136,7 +136,7 @@ details summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
 .spore label { font-size: 0.875rem; font-weight: 600; }
 .spore textarea {
   width: 100%; box-sizing: border-box; font: 0.8rem var(--font-mono); padding: 8px;
-  border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: inherit; resize: vertical;
+  border: 1px solid var(--muted); border-radius: 6px; background: var(--panel); color: inherit; resize: vertical;
 }
 .spore .row { display: flex; flex-wrap: wrap; gap: 8px; }
 /* --ok, not --accent: 5.1:1 on the panel in daylight, 9.3:1 at night. */

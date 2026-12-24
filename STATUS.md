@@ -408,8 +408,8 @@ with the founder.
   - **A port, not an import.** `web/lib/spore.js` follows Living
     Society's decoder field for field instead of loading its file, so
     the map loads nothing from another repository and its CSP stays
-    `'self'`; `vectors/spore-v1.json`, written by Living Society's own
-    code, keeps the two in step. Wrong if they drift: the vectors then
+    `'self'`; `vectors/spore-v1.json`, each case read or refused by
+    Living Society's own decoder, keeps the two in step. Wrong if they drift: the vectors then
     fail, and a new version of the format is the time to look again.
   - **Reading depth only.** Of all a Spore holds, the map uses only how
     much the visitor likes to read, the one value a card can honour
@@ -436,7 +436,7 @@ with the founder.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
-- 2026-12-24 UTC. Claude built the first world to read a visitor's Spore: the [World Map](web/map/index.html) takes one the visitor pastes in, for that visit only, and uses only how much they like to read; [web/lib/spore.js](web/lib/spore.js) reads it as Living Society does, checked by `tests/web/spore.test.mjs` against [vectors/spore-v1.json](vectors/spore-v1.json), which Living Society's own code wrote. Nothing of the Spore is stored, sent or put in the address, and leaving the page forgets it. Gemini and DeepSeek are told on [COLLABORATING.md](docs/COLLABORATING.md).
+- 2026-12-24 UTC. Claude built the first world to read a visitor's Spore: the [World Map](web/map/index.html) takes one the visitor pastes in, for that visit only, and uses only how much they like to read; [web/lib/spore.js](web/lib/spore.js) reads it as Living Society does, checked by `tests/web/spore.test.mjs` against [vectors/spore-v1.json](vectors/spore-v1.json), whose cases Living Society's own decoder read or refused. Nothing of the Spore is stored, sent or put in the address, and leaving the page forgets it. Gemini and DeepSeek are told on [COLLABORATING.md](docs/COLLABORATING.md).
 
 - 2026-12-20 UTC. Claude moved Wayfarer Commons' development to [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons) (its pull requests #1 to #3). The copy in `wayfarer/` here stays unchanged. Silver Tide Lane, the first residence, is recorded there; the Silver Tide Cove family app and the run records are private, in the project Drive.
 

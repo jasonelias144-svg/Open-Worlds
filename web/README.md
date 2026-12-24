@@ -87,12 +87,13 @@ The plan is in [../docs/FRACTALS.md](../docs/FRACTALS.md).
   Society's `decodeSpore` and its reading-depth rule, field for field,
   as a pure function: it stores nothing, sends nothing and holds no
   state between calls. `tests/web/spore.test.mjs` runs it in Node
-  against `vectors/spore-v1.json`: 41 cases, among them Spores written
-  by hand to reach every clamp, default and the length limit, each read
-  or refused as Living Society's own decoder did when it wrote them.
-  The reader runs in a sandbox where 32 named ways to keep or send
-  (storage, `fetch`, `window`, timers and others) are traps; the test
-  also runs the map's own Spore code on a stand-in page.
+  against `vectors/spore-v1.json`: 45 cases, 30 read and 15 refused,
+  each as Living Society's own decoder read or refused it. Some its
+  encoder wrote; the rest are written by hand to reach every clamp,
+  default and the length limit. The reader runs in a sandbox where 32
+  named ways to keep or send (storage, `fetch`, `window`, timers and
+  others) are traps; the test also runs the map's own Spore code on a
+  strict stand-in page.
 - **[`lib/wasi.js`](lib/wasi.js), the WASI shim:** runs a WebAssembly
   command, such as the plant world's, giving it the five calls it uses
   (standard input and output, an empty environment, exit) and nothing

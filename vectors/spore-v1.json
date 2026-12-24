@@ -1,5 +1,5 @@
 {
- "about": "spore-v1 vectors made by Living Society's own code (src/spore-store.js encodeSpore and decodeSpore, src/organisms.js defaultDirectivesFor), so that Open Worlds' reader (web/lib/spore.js) reads a Spore exactly as Living Society writes it. Written by tests/web/make-spore-vectors.mjs.",
+ "about": "spore-v1 cases, each read or refused by Living Society's own decoder (src/spore-store.js decodeSpore; the density and explore from src/organisms.js defaultDirectivesFor): some written by its encoder (encodeSpore), the rest by hand to reach what the encoder never writes. Open Worlds' reader (web/lib/spore.js) must read each as Living Society did. Written by tests/web/make-spore-vectors.mjs.",
  "source": {
   "repository": "jasonelias144-svg/Living-Society",
   "commit": "c4bd627",
@@ -453,7 +453,7 @@
    "explore": false
   },
   {
-   "name": "numbers too large to hold",
+   "name": "nulls where numbers go",
    "code": "{\"v\":1,\"s\":null,\"a\":null,\"u\":null,\"e\":null,\"gs\":null,\"nt\":null,\"np\":null,\"g\":[null,null,null,null,null,null,null,null,null]}",
    "decoded": {
     "sessions": 1,
@@ -561,6 +561,84 @@
    "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25],\"extra\":\"kept out\"}",
    "decoded": {
     "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "numbers too large to hold, written as text",
+   "code": "{\"v\":1,\"s\":2,\"a\":1e400,\"u\":\"x\",\"e\":1e400,\"gs\":-1e400,\"nt\":55,\"np\":35,\"g\":[1e400,-1e400,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.98,
+    "gSlow": 0.12,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "negative zero and a slider just below zero, written as text",
+   "code": "{\"v\":1,\"s\":2,\"a\":-0.4,\"u\":-0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[-0,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 0,
+    "conductance": [
+     0.1,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "a very large visit count",
+   "code": "{\"v\":1,\"s\":1000000000000000,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 1000000000000000,
     "axis": 50,
     "conductance": [
      0.25,
@@ -714,6 +792,11 @@
   }
  ],
  "invalid": [
+  {
+   "name": "base64 with a stray character inside it",
+   "code": "eyJ2IjoxLCJzIjo3LCJh!IjoyMCwidSI6MCwiZSI6NDAsImdzIjo3MCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "rejected": true
+  },
   {
    "name": "1,025 characters, otherwise valid",
    "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25],\"pad\":\"pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\"}",

@@ -463,11 +463,12 @@ A moderator audition in two synthetic Commons rooms tested what reaches the mode
     its checks open; leaving or reloading the page forgets it. The
     visitor's act there is pasting the Spore and pressing "Use it for
     this visit". `tests/web/spore.test.mjs` checks that the reader reads
-    each of the 41 cases in `vectors/spore-v1.json` as Living Society's
-    own decoder did, read or refused, and touches none of 32 named ways
-    to keep or send; and that the map's own Spore code, run on a
-    stand-in page, uses, forgets and lets go as the page says, touching
-    none of them either.
+    each of the 45 cases in `vectors/spore-v1.json` as Living Society's
+    own decoder did, 30 read and 15 refused (some written by its
+    encoder, the rest by hand), and touches none of 32 named ways to
+    keep or send; and that the map's own Spore code, run on a stand-in
+    page, uses, forgets and lets go as the page says, touching none of
+    the 30 of those ways it is given.
 
 ## Transparency, beside privacy
 

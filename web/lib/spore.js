@@ -6,7 +6,8 @@
 // decisions 0028 and 0029). So this file stores nothing, sends nothing and
 // remembers nothing between calls: it turns a code into numbers, and the
 // numbers into how much a page shows. tests/web/spore.test.mjs checks it
-// against vectors/spore-v1.json, which Living Society's own code made.
+// against vectors/spore-v1.json: cases each read or refused by Living
+// Society's own decoder, some written by its encoder, the rest by hand.
 //
 // The format, and decodeSpore and sanitizeState, which this file follows
 // field for field, are Gemini's (AI), in Living Society; this port, and any
@@ -19,7 +20,7 @@ const OpenWorldsSpore = (function () {
   const VOICES = 9;    // one conductance for each of the nine voices
   const MAX = 1024;    // the longest code Living Society reads
 
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const clamp = Object.freeze((v, lo, hi) => Math.max(lo, Math.min(hi, v)));
 
   // Living Society's decodeSpore, then its sanitizeState, field for field
   // (src/spore-store.js at c4bd627). Where Living Society writes
@@ -61,5 +62,6 @@ const OpenWorldsSpore = (function () {
     return Object.freeze({ density, explore: s.phasic > s.tonic });
   }
 
-  return Object.freeze({ VERSION, MAX, decode, meet });
+  // Frozen too, so nothing can be hung on them between calls.
+  return Object.freeze({ VERSION, MAX, decode: Object.freeze(decode), meet: Object.freeze(meet) });
 })();
