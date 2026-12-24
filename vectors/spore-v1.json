@@ -1,0 +1,871 @@
+{
+ "about": "spore-v1 cases, each read or refused by Living Society's own decoder (src/spore-store.js decodeSpore; the density and explore from src/organisms.js defaultDirectivesFor): some written by its encoder (encodeSpore), the rest by hand to reach what the encoder never writes. Open Worlds' reader (web/lib/spore.js) must read each as Living Society did. Written by tests/web/make-spore-vectors.mjs.",
+ "source": {
+  "repository": "jasonelias144-svg/Living-Society",
+  "commit": "c4bd627",
+  "files": {
+   "src/spore-store.js": "bce1930045900218105a3afa380cd3a4b136c7cd71ac3adc91757d05c50ccfe9",
+   "src/organisms.js": "cbdc08e61ccde4716a231f475765d89e6209aee90cd530a8c639b7b3aab7c3c7"
+  }
+ },
+ "limit": 1024,
+ "valid": [
+  {
+   "name": "baseline",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6MzAsImdzIjoyNSwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "deep reader (slow glia high)",
+   "code": "eyJ2IjoxLCJzIjo3LCJhIjoyMCwidSI6MCwiZSI6NDAsImdzIjo3MCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 7,
+    "axis": 20,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.4,
+    "gSlow": 0.7,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "concise reader (fast glia high)",
+   "code": "eyJ2IjoxLCJzIjozLCJhIjo4MCwidSI6MCwiZSI6NzUsImdzIjozMCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 3,
+    "axis": 80,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.75,
+    "gSlow": 0.3,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "both high: deep wins",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6OTAsImdzIjo5MCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.9,
+    "gSlow": 0.9,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "boundary: gSlow exactly 0.58",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6MjAsImdzIjo1OCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.2,
+    "gSlow": 0.58,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "boundary: eFast exactly 0.68",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6NjgsImdzIjozMCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.68,
+    "gSlow": 0.3,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "just below both boundaries",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6MCwiZSI6NjcsImdzIjo1NywibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.67,
+    "gSlow": 0.57,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "explore (phasic above tonic)",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjo1MCwidSI6NDIsImUiOjMwLCJncyI6MjUsIm50IjozMCwibnAiOjgwLCJnIjpbOTAsMjAsMzAsNDAsNTAsNjAsNzAsODAsMTBdfQ==",
+   "decoded": {
+    "sessions": 1,
+    "axis": 50,
+    "conductance": [
+     0.9,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.1
+    ],
+    "shuttleU": 0.42,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.3,
+    "phasic": 0.8
+   },
+   "density": "balanced",
+   "explore": true
+  },
+  {
+   "name": "out of range everywhere, as encodeSpore clamps it",
+   "code": "eyJ2IjoxLCJzIjoxLCJhIjoxMDAsInUiOi0xMDAsImUiOjk4LCJncyI6MTIsIm50Ijo5NSwibnAiOjM1LCJnIjpbOTksMTAsNTAsNTAsNTAsNTAsNTAsNTAsNTBdfQ==",
+   "decoded": {
+    "sessions": 1,
+    "axis": 100,
+    "conductance": [
+     0.99,
+     0.1,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "shuttleU": -1,
+    "eFast": 0.98,
+    "gSlow": 0.12,
+    "tonic": 0.95,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "as JSON text",
+   "code": "{\"v\":1,\"s\":7,\"a\":20,\"u\":0,\"e\":40,\"gs\":70,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 7,
+    "axis": 20,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.4,
+    "gSlow": 0.7,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "with spaces and a newline around it",
+   "code": "  eyJ2IjoxLCJzIjozLCJhIjo4MCwidSI6MCwiZSI6NzUsImdzIjozMCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19\n",
+   "decoded": {
+    "sessions": 3,
+    "axis": 80,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.75,
+    "gSlow": 0.3,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "zeros",
+   "code": "{\"v\":1,\"s\":2,\"a\":0,\"u\":0,\"e\":0,\"gs\":0,\"nt\":0,\"np\":0,\"g\":[0,0,0,0,0,0,0,0,0]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 0,
+    "conductance": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "negative everywhere",
+   "code": "{\"v\":1,\"s\":-5,\"a\":-3,\"u\":-250,\"e\":-40,\"gs\":-10,\"nt\":-1,\"np\":-99,\"g\":[-1,-50,-100,-0.5,-200,-3,-7,-9,-25]}",
+   "decoded": {
+    "sessions": 1,
+    "axis": 0,
+    "conductance": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "shuttleU": -1,
+    "eFast": 0.08,
+    "gSlow": 0.12,
+    "tonic": 0.15,
+    "phasic": 0.15
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "above every limit",
+   "code": "{\"v\":1,\"s\":1000000000,\"a\":101,\"u\":250,\"e\":150,\"gs\":99,\"nt\":96,\"np\":500,\"g\":[100,150,99.5,1000,1000000,101,200,300,400]}",
+   "decoded": {
+    "sessions": 1000000000,
+    "axis": 100,
+    "conductance": [
+     0.99,
+     0.99,
+     0.99,
+     0.99,
+     0.99,
+     0.99,
+     0.99,
+     0.99,
+     0.99
+    ],
+    "shuttleU": 1,
+    "eFast": 0.98,
+    "gSlow": 0.98,
+    "tonic": 0.95,
+    "phasic": 0.95
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "fractions",
+   "code": "{\"v\":1,\"s\":3.7,\"a\":49.5,\"u\":12.34,\"e\":33.333,\"gs\":57.99,\"nt\":54.6,\"np\":35.5,\"g\":[10.4,10.5,10.6,25.25,98.9,99.1,0.1,9.99,50.5]}",
+   "decoded": {
+    "sessions": 3,
+    "axis": 50,
+    "conductance": [
+     0.10400000000000001,
+     0.105,
+     0.106,
+     0.2525,
+     0.9890000000000001,
+     0.99,
+     0.1,
+     0.1,
+     0.505
+    ],
+    "shuttleU": 0.1234,
+    "eFast": 0.33332999999999996,
+    "gSlow": 0.5799,
+    "tonic": 0.546,
+    "phasic": 0.355
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "half-way slider, rounded up",
+   "code": "{\"v\":1,\"s\":2,\"a\":50.5,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 51,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "strings, numeric strings and other values",
+   "code": "{\"v\":1,\"s\":\"7\",\"a\":\"x\",\"u\":null,\"e\":\"55\",\"gs\":[],\"nt\":{},\"np\":true,\"g\":[null,\"x\",\"42\",\"\",[],{},true,false,\"  12 \"]}",
+   "decoded": {
+    "sessions": 7,
+    "axis": 50,
+    "conductance": [
+     0.1,
+     0.25,
+     0.42,
+     0.1,
+     0.1,
+     0.25,
+     0.1,
+     0.1,
+     0.12
+    ],
+    "shuttleU": 0,
+    "eFast": 0.55,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.15
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "nulls where numbers go",
+   "code": "{\"v\":1,\"s\":null,\"a\":null,\"u\":null,\"e\":null,\"gs\":null,\"nt\":null,\"np\":null,\"g\":[null,null,null,null,null,null,null,null,null]}",
+   "decoded": {
+    "sessions": 1,
+    "axis": 0,
+    "conductance": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "slow measure just at the deep boundary",
+   "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":58,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.58,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "fast measure just at the concise boundary",
+   "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":68,\"gs\":57,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.68,
+    "gSlow": 0.57,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "phasic equal to tonic",
+   "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":50,\"np\":50,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.5,
+    "phasic": 0.5
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "an unknown field beside the known ones",
+   "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25],\"extra\":\"kept out\"}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "numbers too large to hold, written as text",
+   "code": "{\"v\":1,\"s\":2,\"a\":1e400,\"u\":\"x\",\"e\":1e400,\"gs\":-1e400,\"nt\":55,\"np\":35,\"g\":[1e400,-1e400,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.98,
+    "gSlow": 0.12,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "concise",
+   "explore": false
+  },
+  {
+   "name": "negative zero and a slider just below zero, written as text",
+   "code": "{\"v\":1,\"s\":2,\"a\":-0.4,\"u\":-0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[-0,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 0,
+    "conductance": [
+     0.1,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "a very large visit count",
+   "code": "{\"v\":1,\"s\":1000000000000000,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "decoded": {
+    "sessions": 1000000000000000,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "JSON with spaces and a newline around it",
+   "code": "\n  {\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}  \n",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "base64 without its padding",
+   "code": "eyJ2IjoxLCJzIjo3LCJhIjoyMCwidSI6MCwiZSI6NDAsImdzIjo3MCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 7,
+    "axis": 20,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.4,
+    "gSlow": 0.7,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "base64 with a space inside it",
+   "code": "eyJ2IjoxLCJzIjo3LCJh IjoyMCwidSI6MCwiZSI6NDAsImdzIjo3MCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "decoded": {
+    "sessions": 7,
+    "axis": 20,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.4,
+    "gSlow": 0.7,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "deep",
+   "explore": false
+  },
+  {
+   "name": "exactly 1,024 characters",
+   "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25],\"pad\":\"ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\"}",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  },
+  {
+   "name": "1,024 characters with spaces around it",
+   "code": "  {\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25],\"pad\":\"ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\"}  ",
+   "decoded": {
+    "sessions": 2,
+    "axis": 50,
+    "conductance": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "shuttleU": 0,
+    "eFast": 0.3,
+    "gSlow": 0.25,
+    "tonic": 0.55,
+    "phasic": 0.35
+   },
+   "density": "balanced",
+   "explore": false
+  }
+ ],
+ "invalid": [
+  {
+   "name": "base64 with a stray character inside it",
+   "code": "eyJ2IjoxLCJzIjo3LCJh!IjoyMCwidSI6MCwiZSI6NDAsImdzIjo3MCwibnQiOjU1LCJucCI6MzUsImciOlsyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNSwyNV19",
+   "rejected": true
+  },
+  {
+   "name": "1,025 characters, otherwise valid",
+   "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25],\"pad\":\"pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp\"}",
+   "rejected": true
+  },
+  {
+   "name": "empty",
+   "code": "",
+   "rejected": true
+  },
+  {
+   "name": "only spaces",
+   "code": "   ",
+   "rejected": true
+  },
+  {
+   "name": "not base64 or JSON",
+   "code": "%%%not a spore%%%",
+   "rejected": true
+  },
+  {
+   "name": "a JSON array, not an object",
+   "code": "[1,2,3]",
+   "rejected": true
+  },
+  {
+   "name": "null",
+   "code": "null",
+   "rejected": true
+  },
+  {
+   "name": "a number",
+   "code": "5",
+   "rejected": true
+  },
+  {
+   "name": "version 2",
+   "code": "{\"v\":2,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "rejected": true
+  },
+  {
+   "name": "version as a string",
+   "code": "{\"v\":\"1\",\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":[25,25,25,25,25,25,25,25,25]}",
+   "rejected": true
+  },
+  {
+   "name": "eight voices",
+   "code": "{\"v\":1,\"g\":[25,25,25,25,25,25,25,25]}",
+   "rejected": true
+  },
+  {
+   "name": "ten voices",
+   "code": "{\"v\":1,\"g\":[25,25,25,25,25,25,25,25,25,25]}",
+   "rejected": true
+  },
+  {
+   "name": "voices not a list",
+   "code": "{\"v\":1,\"s\":2,\"a\":50,\"u\":0,\"e\":30,\"gs\":25,\"nt\":55,\"np\":35,\"g\":\"25,25\"}",
+   "rejected": true
+  },
+  {
+   "name": "no voices",
+   "code": "{\"v\":1}",
+   "rejected": true
+  },
+  {
+   "name": "base64 of something that isn't JSON",
+   "code": "bm90IGpzb24gYXQgYWxs",
+   "rejected": true
+  }
+ ]
+}

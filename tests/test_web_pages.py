@@ -7,8 +7,9 @@
   outside address, or a way to send one (a beacon, a socket, an event
   stream).
 - A script a page loads is a file of the web app, named by a relative
-  path: the shared checks (web/lib/checks.js) and the WASI shim
-  (web/lib/wasi.js), which tests/web/ runs. A page may compile
+  path: the shared checks (web/lib/checks.js), the WASI shim
+  (web/lib/wasi.js) and the Spore reader (web/lib/spore.js), which
+  tests/web/ runs. A page may compile
   WebAssembly ('wasm-unsafe-eval'), but never evaluate text as script
   ('unsafe-eval').
 - The plant page reads the shared vectors by default, from where they are
@@ -66,7 +67,7 @@ class WebPages(unittest.TestCase):
                 self.assertTrue(target.is_file(), src)
                 loaded.add(target)
         self.assertEqual(loaded, {(WEB / "lib" / name).resolve()
-                                  for name in ("checks.js", "wasi.js")})
+                                  for name in ("checks.js", "wasi.js", "spore.js")})
 
     def test_no_page_evaluates_text_as_script(self):
         for page in self.pages():

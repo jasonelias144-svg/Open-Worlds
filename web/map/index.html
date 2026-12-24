@@ -121,6 +121,24 @@ details summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
 }
 .watch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .none { color: var(--muted); font-size: 0.875rem; margin: 0; }
+/* An offered Spore (web/lib/spore.js): used for this visit only. */
+.spore { display: grid; gap: 8px; }
+.spore summary { font-weight: 600; color: inherit; font-size: 1rem; }
+.spore[open] summary { margin-bottom: 4px; }
+.spore label { font-size: 0.875rem; font-weight: 600; }
+.spore textarea {
+  width: 100%; box-sizing: border-box; font: 0.8rem var(--font-mono); padding: 8px;
+  border: 1px solid var(--muted); border-radius: 6px; background: var(--panel); color: inherit; resize: vertical;
+}
+.spore .row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* --ok, not --accent: 5.1:1 on the panel in daylight, 9.3:1 at night. */
+.spore button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--ok); background: var(--panel); color: var(--ok); cursor: pointer; }
+.spore button.use { background: var(--ok); color: var(--panel); }
+.spore button:focus-visible, .spore textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.spore .status { margin: 0; font-size: 0.875rem; }
+.spore .status.bad { color: var(--bad); }
+/* A visitor who reads concisely sees each card without its facts. */
+body[data-density="concise"] #ur dl, body[data-density="concise"] #cards dl { display: none; }
 </style>
 </head>
 <body>
@@ -129,6 +147,17 @@ details summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
     <h1>World Map</h1>
     <p class="sub">Each world is shown from what it publishes, and checked here before it is shown.</p>
   </header>
+  <details class="card spore" id="spore">
+    <summary>Bring your Spore (optional)</summary>
+    <p class="sub">If you use the project's Living Society layer, you can paste the Spore it gives you, and the map will show as much as you like to read. It is used for this visit only: it isn't stored, sent anywhere or written to any log, and leaving or reloading the page forgets it.</p>
+    <label for="spore-code">Your Spore</label>
+    <textarea id="spore-code" rows="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    <div class="row">
+      <button type="button" class="use" id="spore-use">Use it for this visit</button>
+      <button type="button" id="spore-forget">Forget it</button>
+    </div>
+    <p class="status" id="spore-status" role="status"></p>
+  </details>
   <p class="notice" id="notice" role="status" hidden></p>
   <section class="card" id="ur" aria-labelledby="ur-name">
     <div class="title"><h2 id="ur-name">The Ur-world</h2><span class="kind" id="ur-kind">Reading its log…</span></div>
@@ -151,6 +180,7 @@ details summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
   </div>
 </div>
 <script src="../lib/checks.js"></script>
+<script src="../lib/spore.js"></script>
 <script>
 "use strict";
 (function () {
@@ -171,7 +201,7 @@ details summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
   const LAYOUT = { rules: ["ur-world/0.4", "ur-world/0.5"], radius: 8, spring: [2, 3] };
   const isqrt = n => Math.floor(Math.sqrt(n));
 
-  const $ = id => document.getElementById(id);
+  const $ = Object.freeze(id => document.getElementById(id));
   function el(tag, attrs, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
@@ -186,6 +216,48 @@ details summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
     for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, String(v));
     return e;
   }
+  // ---- A Spore the visitor offers (decisions 0028 and 0029): read from
+  // the field only when they press "Use it", used only for how much the
+  // cards show, held only in this variable, and forgotten when they say so
+  // or leave the page. It is never put in the address, stored or sent. Its
+  // functions and words are frozen, so nothing can be hung on them.
+  let visit = null;
+  const READS = Object.freeze({
+    concise: "you read concisely, so each card shows its name and what it is, without its facts",
+    balanced: "you read at a middle pace, so the cards are shown as they are for everyone",
+    deep: "you read in depth, so each card also opens what this page checked",
+  });
+  const applyVisit = Object.freeze(function applyVisit() {
+    const density = visit ? visit.density : null;
+    if (density) document.body.dataset.density = density; else delete document.body.dataset.density;
+    for (const d of document.querySelectorAll("#ur details, #cards details")) {
+      if (density === "deep") { if (!d.open) { d.open = true; d.dataset.openedForVisit = ""; } }
+      else if ("openedForVisit" in d.dataset) { d.open = false; delete d.dataset.openedForVisit; }
+    }
+  });
+  const sporeStatus = Object.freeze(function sporeStatus(msg, bad) { const n = $("spore-status"); n.textContent = msg; n.className = "status" + (bad ? " bad" : ""); });
+  const forgetSpore = Object.freeze(function forgetSpore() { visit = null; $("spore-code").value = ""; applyVisit(); });
+  $("spore-use").addEventListener("click", Object.freeze(() => {
+    let read = null;
+    try { read = OpenWorldsSpore.meet(OpenWorldsSpore.decode($("spore-code").value)); } catch (_e) { read = null; }
+    if (!read) {
+      const had = visit !== null;
+      forgetSpore();
+      sporeStatus("That isn't a Spore this map can read, so the map is shown as it is for everyone" +
+        (had ? ", and the Spore you used before is forgotten too" : "") +
+        ". Copy your Spore from Living Society again and paste it here.", true);
+      return;
+    }
+    visit = { density: read.density };
+    $("spore-code").value = "";
+    applyVisit();
+    sporeStatus("Read for this visit: " + READS[read.density] + ". Nothing else in your Spore is used, and nothing is kept.", false);
+  }));
+  $("spore-forget").addEventListener("click", Object.freeze(() => { forgetSpore(); sporeStatus("Forgotten. The map is shown as it is for everyone.", false); }));
+  // Leaving the page forgets it, so a page brought back from the browser's
+  // back-and-forward cache starts as it does for everyone.
+  window.addEventListener("pagehide", Object.freeze(() => { forgetSpore(); sporeStatus("", false); }));
+
   function notice(msg, bad) { const n = $("notice"); n.hidden = !msg; n.textContent = msg || ""; n.className = "notice" + (bad ? " bad" : ""); }
   const short = key => typeof key === "string" ? key.slice(0, 18) + "…" + key.slice(-6) : "?";
   const words = k => k.replace(/([A-Z])/g, " $1").toLowerCase();
@@ -462,6 +534,7 @@ details summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); }
     const list = $("cards"); list.textContent = "";
     if (!worlds.length) { const p = el("p", { class: "none" }); p.textContent = "It hosts no worlds yet."; list.append(p); }
     worlds.forEach((w, i) => list.append(card(i, w, file || {})));
+    applyVisit();
   }
   main().catch(e => notice("Something went wrong while reading the worlds: " + String(e && e.message || e), true));
 })();

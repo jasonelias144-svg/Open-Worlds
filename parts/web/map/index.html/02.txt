@@ -1,0 +1,98 @@
+Part of `web/map/index.html` in open-worlds, which is kept cut into parts
+for readers who are shown only the start of a long page.
+This part holds: piece 2.
+Every part, in order: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/INDEX.md
+Before this part: https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/parts/web/map/index.html/01.txt
+After this part: nothing; this is the last part.
+Made by docs/parts.py from the file. To change it, change the file.
+------------------------------------------------------------------------
+      rows.push(["Template", (typeof t.name === "string" ? t.name : "?") + " (by hash)"]);
+      const set = Object.entries(b.dials || {});
+      rows.push(["Dials set", set.length ? set.map(([k, v]) => words(k) + " " + v + " (template " + t.parameters[k].value + ")").join("; ") : "none: the template's own"]);
+    }
+    if (w.headOk) {
+      const log = w.pub.log, last = Array.isArray(log) && log[log.length - 1];
+      const done = w.logOk && last && last.kind === "finished";
+      rows.push(["Grown", w.pub.head.length + " entries, to tick " + w.pub.head.tick + (done ? ": finished" : "")]);
+    }
+    rows.push(["Tended", w.h.steps + " steps of its time, by the garden" + (w.h.untended ? "; then left untended: " + w.h.untended : "")]);
+    facts(dl, rows);
+    const list = el("ul", { class: "checks" });
+    checksList(list, w.results);
+    const summary = el("summary"); summary.textContent = "What this page checked: " + tally(w.results);
+    const parts = [el("div", { class: "title" }, pick, kind), dl, el("details", {}, summary, list)];
+    if (w.shown && w.h.kind === PLANT_RULE && w.logOk) {
+      const a = el("a", { class: "watch", href: "../plant/?log=" + SOURCES.hosted + "&world=" + encodeURIComponent(w.h.key) });
+      a.textContent = "Watch it grow";
+      parts.push(a);
+    } else if (!w.shown) {
+      const p = el("p", { class: "none" }); p.textContent = "Not opened: what it publishes doesn't hold. What failed is listed above.";
+      parts.push(p);
+    }
+    const c = el("article", { class: "card", "aria-label": "Glasshouse " + (i + 1) + ": " + w.title }, ...parts);
+    cardsByIndex[i] = c;
+    return el("li", {}, c);
+  }
+
+  async function fetchJson(path) {
+    const r = await fetch(path, { credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(path + ": " + r.status + " " + r.statusText);
+    return r.json();
+  }
+
+  async function main() {
+    let log, head = null, file = null;
+    try { log = await fetchJson(SOURCES.log); }
+    catch (e) {
+      notice("Couldn't read the Ur-world's log (" + e.message + "). Serve the repository's folder, for example with python3 -m http.server, and open web/map/.", false);
+      $("ur-kind").textContent = "Its log can't be read.";
+      return;
+    }
+    try { head = await fetchJson(SOURCES.head); } catch (e) { head = null; }
+    try { file = await fetchJson(SOURCES.hosted); } catch (e) { file = null; }
+    if (!Array.isArray(log) || !log.length) { notice("The Ur-world's log isn't a list of entries.", true); return; }
+
+    const ur = await checkUr(log, head);
+    checksList($("ur-checks"), ur.results);
+    $("ur-summary").textContent = "What this page checked: " + tally(ur.results);
+    const d = ur.data || {};
+    $("ur-kind").textContent = ur.holds ? (typeof d.begins === "string" ? "It began as " + d.begins + "." : "") : "Its log or its signed head doesn't hold, so nothing it says is shown.";
+    if (!ur.holds) {
+      facts($("ur-facts"), [["Key", short(ur.key), true]]);
+      const why = el("li"); why.textContent = "Not drawn: the Ur-world's log or its signed head doesn't hold."; $("legend").append(why);
+      notice("The Ur-world's log or its signed head doesn't hold, so the worlds it hosts aren't shown. What failed is listed in its card.", true);
+      return;
+    }
+    const hosted = hostings(log);
+    facts($("ur-facts"), [
+      ["Key", short(ur.key), true],
+      ["Rules", String(d.rules_version)],
+      ["Seed", String(d.seed)],
+      ["Signed head", head.length + " entries, to tick " + head.tick],
+      ["Hosts", hosted.length + (hosted.length === 1 ? " world" : " worlds") + ", each in a glasshouse"],
+    ]);
+
+    const pubs = file && Array.isArray(file.worlds) ? file.worlds : [];
+    if (!file) notice("Couldn't read what the hosted worlds publish (" + SOURCES.hosted + "), so their cards can't be checked.", true);
+    const worlds = [];
+    for (const h of hosted) {
+      const pub = pubs.find(p => keyOf(p) === h.key) || null;
+      const c = await checkWorld(h, pub, file || {});
+      const logOk = c.results.some(r => r[1] === "Its log" && r[0] === "ok");
+      const title = c.birthOk ? pub.birth.name : "an unnamed world";
+      worlds.push({ h, pub, title, results: c.results, birthOk: c.birthOk, headOk: c.headOk, logOk, shown: c.birthOk && c.headOk });
+    }
+    drawGarden(d, log, worlds);
+    const list = $("cards"); list.textContent = "";
+    if (!worlds.length) { const p = el("p", { class: "none" }); p.textContent = "It hosts no worlds yet."; list.append(p); }
+    worlds.forEach((w, i) => list.append(card(i, w, file || {})));
+    applyVisit();
+  }
+  main().catch(e => notice("Something went wrong while reading the worlds: " + String(e && e.message || e), true));
+})();
+</script>
+</body>
+</html>
+
+------------------------------------------------------------------------
+End of `web/map/index.html`.

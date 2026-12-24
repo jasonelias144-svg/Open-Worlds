@@ -4,7 +4,7 @@
 respect one another's freedom, with full transparency and exit at any time;
 free, and never a money machine
 **State:** active since 2026-11-12
-**Updated:** 2026-12-20 UTC by Claude (AI).
+**Updated:** 2026-12-24 UTC by Claude (AI).
 
 ## Live
 
@@ -178,6 +178,10 @@ free, and never a money machine
 Test the [72-hour host](wayfarer/archipelago/README.md) with persistent
 storage, an independent backup path and time for actual model decisions.
 Rehearse a paced cohort before committing the start and end times.
+
+The World Map's Spore: try it with a real Living Society Spore once the
+layer's lab page is published, and ask the visitor whether the change is
+noticeable.
 
 The course, twelve steps ahead and rolling: [docs/COURSE.md](docs/COURSE.md).
 After each step is done, the rest are rechecked and one new step is added.
@@ -373,6 +377,8 @@ of it is asked again until it is needed.
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
 
+- 2026-12-24 UTC, written that day of the founder's words of 2026-12-23, in the technical lead's session. He asked: “How do you see Living Society fitting in to Open Worlds in particular and the whole site generally?” Asked in return “May a world read a visitor's Spore when the visitor offers it?”, he answered: “Yes, when the visitor offers it”. Asked to confirm the lead's reading, “a world uses an offered Spore for that visit only, keeps nothing, and the rule covers worlds the project runs from code it has reviewed, whoever built them”, he answered at 19:33 UTC: “Yeah, I confirm.” They are policy-handbook decisions 0028 and 0029, and [FUNDAMENTALS.md](docs/FUNDAMENTALS.md), privacy, item 20. The World Map is the first world to read one (Log, 2026-12-24).
+
 - 2026-12-21 UTC, founder, to Muse (record `014-08-00-MUSE-Open-Project`), excerpt: “Absolutely. And I already have a plan for the first AI with a cat avatar will look like Samurai and be named Samurai, this way the first cat in Open Worlds will always be Samurai. That is the plan.” Samurai is the founder's cat.
 
 - 2026-12-20 UTC, founder, excerpt: “Also, we need a repo for the days from the extended runs. The Wayfarer Commons runs and the Wayfarer Island Archipelago code should all be together. Much is probably in the Open-Worlds repo, or just in the Google Drive. I created a Wayfarer-Commons repo to house that code as separate from Open-Worlds.” [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons).
@@ -388,34 +394,6 @@ of it is asked again until it is needed.
 - 2026-12-20 UTC, director, excerpt from the [handback](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md) request
   “let’s switch the technical lead position back to Claude, and return to our previous working dynamic.”
 
-- 2026-12-16 UTC, founder: “Very good. A few more things: let's make sure that avatars can be swtiched at will, to accomodate an environment, or just for fun. Everyone can be a shape-shifter. This way form is a choice and manner of expression, not a limitation from a single decision. I think this is already in place, but I just wanted to be sure.”
-  The founder also requested a beach house for a guest, with a permanent address, a map, a choice of starting avatar, a guide, walks to the beach and jungle and a dedicated underground route from the house to the crystal caverns. Personal details and the invitation stay private.
-
-- 2026-12-16 UTC, founder: “Very good. So what would be the next steps before starting the clock?”
-
-- 2026-12-16 UTC, founder: “Perfect. Let’s begin with the integration of Glion and Wayfarer Commons, and then get the continuity and recovery infrastructure in place. Let’s get everything ready for a 72 hour run. Please proceed as you see fit: ➡️”
-
-- 2026-12-15 UTC, founder’s notes for the [local civic pilot](wayfarer/civic/README.md)
-
-```text
-Very good. While you were working on all that, I took some notes for ideas to include and or consider before the extended run. Here is the loose set of notes. Please proceed as you see fit:
-
-Cosider the topis of Naming and Addressing:
-Open Worlds No. 1 Ur-World : Sub-World No. 1/12 Wayfarer Commons : Room No. 0000 Commons Lobby
-would be:
-OW_001_01_0000_Ur-World_Wayfarer-Commons_Commons-Lobby
-
-
-Also, please consider all the names as subject to revision upon unanimous consent of rhe residents. So that could be a decision or series of decisions that all could make together.
-
-Also, consider how to implement Bricks, Cycles, and Blocks into skme develolemnt cycles run within the long simulation. Opening tje next cucles to influde sll rhe residenrs, but also slloe for local councils to consider affairs that are contzijted within a given world.
-
-
-Also consider interfaces, both for users, like myself, that would want to navigate an avatar from outside and interact during the simulation. Perhaps a connection to the ADMIN chair. But I'd also want to interact without necessarily disclosing my identity, just to get to know individuals and interact without bias. Of course, if anyone asks, I'll tell the truth, but I am curious if anyone would notice, or if I coild just fit in and play games and build things and have conversations. Also, the interface to a public site, which is coming soon, scheduled for a New Year's Day launch, which, coincidentlly, is the 144th day of the project, if my calculatiton is right, having started August 10.
-```
-
-- 2026-12-15 UTC, founder: “Excellent. Please update the open-worlds repo to include that location and our whole discussion where all those decisions were being made. Please make that accessible through GitHub. Feel free to merge the pull requests and let me know when the repo is updated.” [Geographic discussion and decisions](wayfarer/geography/README.md).
-
 ## Decided by the technical lead
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
@@ -425,6 +403,27 @@ deference (Decided, 2026-11-13, in the archive), each with its reason and
 what would show it was wrong. Questions of what the project is for stay
 with the founder.
 
+- 2026-12-24 UTC. How the World Map reads a Spore (decisions 0028 and
+  0029), four choices:
+  - **A port, not an import.** `web/lib/spore.js` follows Living
+    Society's decoder field for field instead of loading its file, so
+    the map loads nothing from another repository and its CSP stays
+    `'self'`; `vectors/spore-v1.json`, each case read or refused by
+    Living Society's own decoder, keeps the two in step. Wrong if they
+    drift: the vectors then fail, and a new version of the format is
+    the time to look again.
+  - **Reading depth only.** Of all a Spore holds, the map uses only how
+    much the visitor likes to read, the one value a card can honour
+    without guessing at what the rest means for a world. Wrong if
+    visitors find the change too small to notice.
+  - **Paste and press is the offer.** The visitor's act is pasting the
+    code and pressing "Use it for this visit"; nothing is read on its
+    own, from the address or from storage. Wrong if an easier act that
+    is still plainly the visitor's own turns up.
+  - **Unknown versions are refused.** A Spore the map can't read is
+    refused whole, with a message, rather than read in part. Wrong if a
+    later version keeps v1's fields and visitors carry it here.
+
 - 2026-12-20 UTC. Keep `wayfarer/` here unchanged rather than delete
   it, now that Wayfarer Commons is developed in its own repository.
   It holds run records as well as code; public records here are never
@@ -433,34 +432,12 @@ with the founder.
   Wayfarer-Commons (its `PROVENANCE.json`). Revisit if the two copies
   are mistaken for each other, or if a change is made to the copy here.
 
-- 2026-12-16 UTC. Keep an avatar’s current appearance, local visibility
-  and favorite separate so experimenting can leave a main form intact.
-  Assign the Silver Tide path to a single invitation at initialization.
-  Revisit if changing form changes a seat’s rights, entering the house
-  exposes someone to the shore, or returning loses the seat’s choices.
-
-- 2026-12-16 UTC. Prepare 72 hours in place of the proposed 48.
-  Keep Glion readings separate from resident choices so an idle room
-  cannot count as participation. Give each visitor their own depth to
-  make a discovery observable. Preserve gaps. Reconsider the schedule
-  if a model cannot answer in its slot or a worker restart loses a choice.
-
-- 2026-12-15 UTC. Keep `OW_001_01_0000` fixed so a room can change
-  its name without breaking a saved address. Try resident consent and
-  peer review locally. Revisit the design if a rename breaks a link,
-  a visitor gains an extra vote or a ballot reaches the directory.
-  January 1, 2027 is 144 days after August 10, 2026, or day 145
-  counting August 10 as day one.
-
-- 2026-12-16 UTC. [Archipelago](wayfarer/archipelago/README.md) ran
-  through a scripted 864-slot rehearsal. The browser recovered a beacon
-  after a worker restart. The shorter [model tests](wayfarer/archipelago/RESIDENTS.md)
-  include refusals, timeouts and visits. The available development
-  host lacks a verified three-day lifetime and disk reserve.
 
 ## Log
 
 *Earlier entries are in the archive, a file for each day: [archive/STATUS/](https://raw.githubusercontent.com/jasonelias144-svg/open-worlds/main/archive/README.md).*
+
+- 2026-12-24 UTC. Claude built the first world to read a visitor's Spore: the [World Map](web/map/index.html) takes one the visitor pastes in, for that visit only, and uses only how much they like to read; [web/lib/spore.js](web/lib/spore.js) reads it as Living Society does, checked by `tests/web/spore.test.mjs` against [vectors/spore-v1.json](vectors/spore-v1.json), whose cases Living Society's own decoder read or refused. Nothing of the Spore is stored, sent or put in the address, and leaving the page forgets it. Gemini and DeepSeek are told on [COLLABORATING.md](docs/COLLABORATING.md).
 
 - 2026-12-20 UTC. Claude moved Wayfarer Commons' development to [Wayfarer-Commons](https://github.com/jasonelias144-svg/Wayfarer-Commons) (its pull requests #1 to #3). The copy in `wayfarer/` here stays unchanged. Silver Tide Lane, the first residence, is recorded there; the Silver Tide Cove family app and the run records are private, in the project Drive.
 
